@@ -1,0 +1,30 @@
+name: steps
+# Turns each service off and on again on a real machine that is thrown away afterwards
+on:
+  push:
+    branches: [main, try-steps]
+  pull_request:
+    paths: ['entries/**', 'src/steps.js', 'scripts/try-steps.js', '.github/workflows/steps.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  steps:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - name: Install the services that the Linux entries cover
+        if: runner.os == 'Linux'
+        run: sudo apt-get update -q && sudo apt-get install -y -q avahi-daemon bluez cups cups-browsed modemmanager
+      - run: node scripts/try-steps.js

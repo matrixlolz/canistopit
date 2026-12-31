@@ -21,9 +21,14 @@ export function steps(e) {
     const units = e.units.join(' ');
     return {
       where: 'Run these in a terminal. They are for systems that use systemd.',
-      before: { run: `systemctl is-enabled ${units}`, why: 'See what is switched on now, so that you can go back to it' },
-      off: [{ run: `sudo systemctl disable --now ${units}`, why: 'Stop it and keep it from starting again' }],
-      on: [{ run: `sudo systemctl enable --now ${units}`, why: 'Start it and let it start as usual' }],
+      before: { run: `systemctl is-enabled ${units}`, why: 'See whether it is switched on now' },
+      // "disable" isn't enough: another service can still start a disabled one, as cups-browsed does with cups at every boot.
+      // "mask" blocks that, and it leaves the old setting in place, so "unmask" brings back exactly what was there.
+      off: [{ run: `sudo systemctl mask --now ${units}`, why: 'Stop it and keep it from starting again' }],
+      on: [
+        { run: `sudo systemctl unmask ${units}`, why: 'Let it start as usual' },
+        { run: `sudo systemctl start ${units}`, why: 'Start it now' },
+      ],
     };
   }
   return { off: e.turn_off.map((why) => ({ why })), on: e.turn_on.map((why) => ({ why })) };

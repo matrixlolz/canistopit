@@ -18,10 +18,10 @@ test('a Windows service gets the commands that Microsoft documents, and goes bac
   assert.deepEqual(s.on.map((x) => x.run), ['sc.exe config WSearch start= delayed-auto', 'net start WSearch']);
 });
 
-test('a Linux service is turned back on with the same units', () => {
+test('a Linux service is blocked, so that no other service can start it, and comes back with the same units', () => {
   const s = steps(entry('linux/cups'));
-  assert.equal(s.off[0].run, 'sudo systemctl disable --now cups.service cups.socket cups.path');
-  assert.equal(s.on[0].run, 'sudo systemctl enable --now cups.service cups.socket cups.path');
+  assert.deepEqual(s.off.map((x) => x.run), ['sudo systemctl mask --now cups.service cups.socket cups.path']);
+  assert.deepEqual(s.on.map((x) => x.run), ['sudo systemctl unmask cups.service cups.socket cups.path', 'sudo systemctl start cups.service cups.socket cups.path']);
 });
 
 test('an entry that says to leave it running never shows a way to stop it', () => {
