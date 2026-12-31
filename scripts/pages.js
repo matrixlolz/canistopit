@@ -31,6 +31,7 @@ function page(e, entries) {
 <title>${esc(heading)} ${esc(e.name)} on ${SYSTEM[e.system]}</title>
 <meta name="description" content="${esc(`${VERDICT[e.stop]}. ${e.what}`.replaceAll('`', ''))}">
 <link rel="canonical" href="${SITE}${e.id}/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='%231f4fa8'/%3E%3Crect x='5' y='5' width='6' height='6' rx='1' fill='white'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../../style.css">
 </head>
 <body>

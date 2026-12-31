@@ -59,6 +59,7 @@ for (const e of loadChecked().filter((x) => x.system === system && x.stop !== 'n
   const off = look();
   show('Off', off);
   if (!off.every((s) => s.off)) failed.push(`${e.name}: the steps did not turn it off`);
+  if (!before.some((s) => s.run)) console.log('  It never ran on this machine, so this only checks its setting.');
   run(steps(e).on);
   const after = look();
   show('Back on', after);

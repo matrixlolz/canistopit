@@ -59,8 +59,9 @@ The tool writes the commands for services, so please don't add any. A service th
 A wrong "you can stop it" could break someone's computer.
 
 1. The checks compare the entry with `rules/`. `protected.yaml` lists what must always say no. `sources.yaml` lists the official sites. `commands.yaml` lists the few commands that an entry may mention.
-2. A maintainer opens each source and compares it with the answer.
-3. A maintainer merges it. Nothing merges on its own.
+2. For a service, GitHub's Windows or Ubuntu machine runs the steps to turn it off and on again, if it has that service.
+3. A maintainer opens each source and compares it with the answer.
+4. A maintainer merges it. Nothing merges on its own.
 
 If the maker's site isn't in `rules/sources.yaml` yet, add it in the same pull request and say why it is official.
 

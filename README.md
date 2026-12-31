@@ -82,7 +82,7 @@ You don't write any commands. The tool makes them from the service's name.
 
 - **Whether a program is genuine.** Malware can use any name. In Windows, right-click the process in Task Manager, choose Open file location, and check the file's digital signature.
 - **What your computer depends on.** A program that you installed may need a service that most people don't.
-- **Whether the steps work on your version.** The first entries were written from official pages, and their steps haven't been tried on real computers yet. Please [tell us](../../issues/new/choose) how it went.
+- **Whether the steps work on your version.** GitHub's Windows Server and Ubuntu machines turn the services that they have off and on again with every change. Your computer may behave differently, so please [tell us](../../issues/new/choose) how it went.
 
 ## How it was made
 
