@@ -47,8 +47,14 @@ for (const e of loadChecked().filter((x) => x.system === system && x.stop !== 'n
   const run = (list) => { for (const { run: cmd } of list) { const r = sh(cmd); console.log(`  > ${cmd}${r.ok ? '' : `\n    ${r.out.replace(/\s*\n\s*/g, '\n    ')}`}`); } };
 
   console.log(`\n${e.name}`);
-  const before = look();
+  let before = look();
   show('Before', before);
+  if (!before.some((s) => s.run)) {
+    // Test machines keep some services off. Turn it on first, so that the off step has something to stop.
+    run(steps(e).on);
+    before = look();
+    show('On', before);
+  }
   run(steps(e).off);
   const off = look();
   show('Off', off);
