@@ -95,4 +95,4 @@ This part is for maintainers. Make a release when there is something new in it, 
 
 1. In `CHANGELOG.md`, name the version and the day, and say in plain words what changed for people who use it. Thank everyone whose work is in it by their GitHub name.
 2. Put the same version in `package.json` with `npm version <version> --no-git-tag-version`. New entries and fixes raise the last number. New options raise the middle one. So does anything that could break another program, until version 1.0.0.
-3. Merge both, then push a tag such as `v0.1.1`. GitHub runs the tests and publishes the release with the changelog text, `entries.json` and the package.
+3. Merge both in one pull request. GitHub then runs the tests and publishes the release with the changelog text, `entries.json` and the package.
