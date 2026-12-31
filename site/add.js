@@ -22,6 +22,7 @@ function wrong(entry, system) {
     const text = m.slice('entries/new.yaml: '.length);
     const field = text.match(/"(\w+)"/)?.[1];
     if (text.endsWith('is missing')) return { field, text: `Still empty: ${LABEL[field] ?? field}` };
+    if (text.startsWith('every source needs')) return { field: entry.sources[0].url ? 'says' : 'sources', text: `Still empty: ${entry.sources[0].url ? LABEL.says : "The maker's own page"}` };
     if (text.startsWith('say how to turn it off')) return { field: system === 'windows' ? 'service' : system === 'linux' ? 'units' : 'turn_off', text: 'Say how to turn it off and back on' };
     if (text.includes('go together')) return { field: 'turn_on', text: 'Say how to turn it off and also how to turn it back on' };
     if (text.includes('is not in rules/sources.yaml')) return { field: 'url', text: `${text.split(' ')[0]} isn't on the list of official sites yet. If it is the maker's own site, press the button again and add it to rules/sources.yaml in the same pull request`, soft: true };
