@@ -1,0 +1,10 @@
+name: Avahi
+process: [avahi-daemon]
+units: [avahi-daemon.service, avahi-daemon.socket]
+what: Finds printers and other devices on your local network, and lets them find this computer.
+stop: depends
+if_stopped: Network printers and shared devices may no longer show up by themselves.
+sources:
+  - url: https://manpages.debian.org/man/avahi-daemon
+    says: It announces this computer and finds services on the local network, as Apple's Bonjour does.
+checked: 2026-12-31

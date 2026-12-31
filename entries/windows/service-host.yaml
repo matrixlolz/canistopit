@@ -1,0 +1,10 @@
+name: Service Host
+process: [svchost.exe]
+what: Runs Windows services. Many copies are normal, because most services get their own on a computer with more than 3.5 GB of memory.
+stop: no
+if_stopped: Whatever service runs inside that copy stops, and it may be one that Windows needs.
+try_first: Expand the busy Service Host in Task Manager, see which service is inside, and look that one up here.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/application-management/svchost-service-refactoring
+    says: Microsoft explains what Service Host is and why there are many copies.
+checked: 2026-12-31

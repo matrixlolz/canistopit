@@ -1,0 +1,10 @@
+name: kernel_task
+process: [kernel_task]
+what: Part of macOS itself. One of its jobs is to keep the processor cool by leaving less of it for busy programs.
+stop: no
+if_stopped: macOS can't run without it.
+try_first: High use means that the Mac is getting too warm. Find the busy program above or below it in Activity Monitor and quit that one.
+sources:
+  - url: https://support.apple.com/en-us/102172
+    says: It responds to heat, doesn't cause it, and calms down when the processor cools.
+checked: 2026-12-31

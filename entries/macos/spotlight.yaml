@@ -1,0 +1,13 @@
+name: Spotlight
+process: [mds, mds_stores, mdworker, mdworker_shared]
+what: Keeps an index of your files so that you can search them.
+stop: no
+if_stopped: Search doesn't work, and Time Machine needs the index on its backup disk.
+try_first: Indexing can take hours or days after setup or an update, so leave the Mac plugged in and not in use. You can also exclude folders under System Settings > Spotlight > Search Privacy.
+note: Apple's manual for it is on your Mac. To read it, run `man mds`.
+sources:
+  - url: https://support.apple.com/en-us/102321
+    says: Indexing can take hours or even days, and goes faster when the Mac isn't in use.
+  - url: https://support.apple.com/guide/mac-help/prevent-spotlight-searches-specific-folders-mchl1bb43b84/mac
+    says: How to exclude folders, and why the index on a Time Machine disk can't be turned off.
+checked: 2026-12-31

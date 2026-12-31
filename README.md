@@ -1,0 +1,93 @@
+# canistopit
+
+**Can I stop this process?** Look up a name from Task Manager, Activity Monitor or `top`, and get a checked answer.
+
+```console
+$ canistopit spoolsv.exe
+
+Print Spooler (spoolsv.exe, Windows)
+  You can stop it if you don't use it.
+  Queues print jobs and talks to your printers.
+
+  If you stop it: You can't print, and Windows doesn't show your printers.
+
+  Run these in Terminal as an administrator.
+
+  # See how it starts now, and write down START_TYPE in case yours is unusual
+  sc.exe qc Spooler
+
+  Turn it off
+  # Keep it from starting again
+  sc.exe config Spooler start= disabled
+  # Stop it now
+  net stop Spooler
+
+  Turn it back on
+  # Let it start as usual
+  sc.exe config Spooler start= auto
+  # Start it now
+  net start Spooler
+```
+
+- **Every answer has an official source.** Each entry links the maker's own page and says what that page states.
+- **It is careful.** Core parts of a system, antivirus and updates always say "leave it running". So does anything that no official page settles.
+- **It shows the way back.** An entry that lets you stop something also says how to turn it on again.
+- **It only gives advice.** It never stops or changes anything, and it sends nothing.
+
+It covers 40 processes and services on Windows, macOS and Linux so far. Adding one takes a single small file.
+
+## Try it
+
+You need Node.js 20 or newer.
+
+```sh
+npx github:matrixlolz/canistopit SearchIndexer.exe
+```
+
+| Command | What it does |
+| --- | --- |
+| `canistopit <name>` | Looks up a process or a Windows service |
+| `canistopit --running` | Explains what is running on your computer now |
+| `canistopit --missing` | Lists what is running and has no entry yet |
+| `canistopit --list` | Lists every entry |
+
+Add `--system windows`, `macos` or `linux` to ask about another computer, and `--json` for JSON.
+
+## Add a process
+
+Run `canistopit --missing`, pick a program that you know, and write one YAML file. This is all of the entry for ModemManager:
+
+```yaml
+name: ModemManager
+process: [ModemManager]
+units: [ModemManager.service]
+what: Controls mobile broadband modems, such as a SIM card slot or a 4G stick.
+stop: depends
+if_stopped: Mobile data through a modem stops working. Wi-Fi and cable aren't affected.
+sources:
+  - url: https://www.freedesktop.org/software/ModemManager/man/1.22.0/ModemManager.8.html
+    says: It manages mobile broadband modems.
+checked: 2026-12-31
+```
+
+You don't write any commands. The tool makes them from the service's name.
+
+[CONTRIBUTING.md](CONTRIBUTING.md) explains the fields, and [WANTED.md](WANTED.md) lists ideas.
+
+## Use the data
+
+`npm run build` writes every entry to `dist/entries.json`. Task managers, scripts and AI assistants are welcome to use it under the MIT license. Please show the source link next to the answer.
+
+## What it can't tell you
+
+- **Whether a program is genuine.** Malware can use any name. In Windows, right-click the process in Task Manager, choose Open file location, and check the file's digital signature.
+- **What your computer depends on.** A program that you installed may need a service that most people don't.
+- **Whether the steps work on your version.** The first entries were written from official pages, and their steps haven't been tried on real computers yet. Please [tell us](../../issues/new/choose) how it went.
+
+## How it was made
+
+Each entry links to an official page and shows the day it was checked. If you find a wrong answer, please [report it](../../issues/new/choose).
+
+## License
+
+[MIT](LICENSE)

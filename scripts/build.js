@@ -1,0 +1,21 @@
+// Bundles entries/ into dist/entries.json for the command, and dist/site/ for the website.
+import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { loadChecked } from './check.js';
+import { pages } from './pages.js';
+
+const root = fileURLToPath(new URL('..', import.meta.url));
+const entries = loadChecked();
+const json = JSON.stringify({ license: 'MIT', entries });
+rmSync(`${root}dist`, { recursive: true, force: true });
+mkdirSync(`${root}dist/site`, { recursive: true });
+writeFileSync(`${root}dist/entries.json`, json);
+cpSync(`${root}site`, `${root}dist/site`, { recursive: true });
+writeFileSync(`${root}dist/site/entries.json`, json);
+for (const f of ['lookup.js', 'links.js', 'steps.js', 'words.js']) cpSync(`${root}src/${f}`, `${root}dist/site/${f}`);
+for (const [path, contents] of pages(entries, readFileSync(`${root}site/index.html`, 'utf8'))) {
+  mkdirSync(dirname(`${root}dist/site/${path}`), { recursive: true });
+  writeFileSync(`${root}dist/site/${path}`, contents);
+}
+console.log(`Built ${entries.length} entries.`);

@@ -1,0 +1,64 @@
+// Writes one static page per entry, so that a search for "can I stop SearchIndexer.exe" can land on the answer.
+import { REPO } from '../src/links.js';
+import { isHosted, shownAs } from '../src/lookup.js';
+import { steps } from '../src/steps.js';
+import { FAKE, SYSTEM, VERDICT } from '../src/words.js';
+
+export const SITE = 'https://matrixlolz.github.io/canistopit/';
+
+export const esc = (s) => String(s).replace(/[&<>"'`]/g, (c) => `&#${c.charCodeAt(0)};`);
+// Text between backticks becomes <code>
+const rich = (s) => s.split('`').map((part, i) => (i % 2 ? `<code>${esc(part)}</code>` : esc(part))).join('');
+
+const link = (e, up) => `<li><a href="${up}${e.id}/"><span class="dot ${e.stop}" aria-hidden="true"></span>${esc(e.name)} <span class="proc">${esc(shownAs(e))}</span></a></li>`;
+
+function block(title, list) {
+  return `  <h2>${title}</h2>\n${list.map(({ run, why }) => (run
+    ? `  <p class="why">${esc(why)}</p>\n  <div class="step"><code>${esc(run)}</code></div>`
+    : `  <p>${rich(why)}</p>`)).join('\n')}\n`;
+}
+
+function page(e, entries) {
+  const heading = `Can I stop ${shownAs(e)}?`;
+  const s = steps(e);
+  const others = e.id === 'windows/service-host' ? entries.filter(isHosted) : [];
+  const fact = (label, text) => (text ? `  <p><strong>${label}</strong> ${rich(text)}</p>\n` : '');
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(heading)} ${esc(e.name)} on ${SYSTEM[e.system]}</title>
+<meta name="description" content="${esc(`${VERDICT[e.stop]}. ${e.what}`.replaceAll('`', ''))}">
+<link rel="canonical" href="${SITE}${e.id}/">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header>
+  <a class="name" href="../../">canistopit</a>
+  <a href="${REPO}">GitHub</a>
+</header>
+<main>
+  <p class="where">${esc(e.name)} on ${SYSTEM[e.system]}</p>
+  <h1>Can I stop <span class="cmd">${esc(shownAs(e))}</span>?</h1>
+  <p class="verdict ${e.stop}">${esc(VERDICT[e.stop])}</p>
+  <p>${rich(e.what)}</p>
+${e.process.length > 1 ? `  <p class="hint">This answer covers ${e.process.map((x) => `<code>${esc(x)}</code>`).join(', ')}.</p>\n` : ''}${fact('If you stop it:', e.if_stopped)}${fact('Try this first:', e.try_first)}${fact('Good to know:', e.note)}${s ? `${s.where ? `  <p class="hint">${esc(s.where)}</p>\n` : ''}${s.before ? block('Before you start', [s.before]) : ''}${block('Turn it off', s.off)}${block('Turn it back on', s.on)}` : ''}${others.length ? `  <h2>Services that can run inside it</h2>\n  <ul class="links">${others.map((o) => link(o, '../../')).join('')}</ul>\n` : ''}  <h2>Where this comes from</h2>
+  <ul class="sources">${e.sources.map((src) => `<li><a href="${esc(src.url)}">${esc(src.says)}</a></li>`).join('')}</ul>
+  <p class="hint">Checked ${esc(e.checked)}. ${esc(FAKE)} <a href="${REPO}/issues/new/choose">Report a wrong answer</a> or <a href="${REPO}/edit/main/entries/${e.id}.yaml">improve it</a>.</p>
+</main>
+</body>
+</html>
+`;
+}
+
+/** Returns [path, contents] for every generated file. `index` is site/index.html. */
+export function pages(entries, index) {
+  const list = Object.entries(SYSTEM).map(([id, title]) => `<h3>${title}</h3>\n<ul class="links">${entries.filter((e) => e.system === id).sort((a, b) => a.name.localeCompare(b.name)).map((e) => link(e, '')).join('')}</ul>`).join('\n');
+  if (!index.includes('<!-- list -->')) throw new Error('site/index.html has lost its <!-- list --> line');
+  return [
+    ['index.html', index.replace('<!-- list -->', () => list)],
+    ['sitemap.txt', `${[SITE, ...entries.map((e) => `${SITE}${e.id}/`)].join('\n')}\n`],
+    ...entries.map((e) => [`${e.id}/index.html`, page(e, entries)]),
+  ];
+}

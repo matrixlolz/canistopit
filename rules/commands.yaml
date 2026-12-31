@@ -1,0 +1,4 @@
+# The only commands that an entry's own text may mention.
+# Commands that switch a service off and on are not listed, because the tool writes those from the service's name.
+- wsl --shutdown
+- man mds

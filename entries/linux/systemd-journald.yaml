@@ -1,0 +1,9 @@
+name: systemd journal
+process: [systemd-journald]
+what: Collects and stores the messages that Linux and its services write to the log.
+stop: no
+if_stopped: You lose the log that you need when something breaks.
+sources:
+  - url: https://www.freedesktop.org/software/systemd/man/latest/systemd-journald.service.html
+    says: It collects and stores the log.
+checked: 2026-12-31

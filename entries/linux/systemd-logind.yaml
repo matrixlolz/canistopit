@@ -1,0 +1,9 @@
+name: systemd login manager
+process: [systemd-logind]
+what: Keeps track of who is signed in, and handles the power and sleep buttons.
+stop: no
+if_stopped: Signing in, sleep and shutdown can stop working properly.
+sources:
+  - url: https://www.freedesktop.org/software/systemd/man/latest/systemd-logind.service.html
+    says: It manages sign-ins, sessions, and the power and sleep keys.
+checked: 2026-12-31

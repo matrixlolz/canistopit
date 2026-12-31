@@ -1,0 +1,10 @@
+name: kworker
+process: [kworker]
+what: Does background jobs for the Linux kernel. Many copies are normal.
+stop: no
+if_stopped: It is part of the kernel, so there is no program to end.
+try_first: Give it a few minutes. If one stays busy, the page below shows how to see which job it is working on.
+sources:
+  - url: https://docs.kernel.org/core-api/workqueue.html
+    says: These threads run queued jobs for the kernel, and the page shows how to find a busy job.
+checked: 2026-12-31

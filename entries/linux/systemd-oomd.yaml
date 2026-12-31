@@ -1,0 +1,9 @@
+name: systemd out-of-memory helper
+process: [systemd-oomd]
+what: Watches memory and ends a program before the whole computer runs out of it.
+stop: no
+if_stopped: You lose this early protection, so the computer can freeze when memory runs out.
+sources:
+  - url: https://www.freedesktop.org/software/systemd/man/latest/systemd-oomd.service.html
+    says: It acts before the kernel runs out of memory.
+checked: 2026-12-31

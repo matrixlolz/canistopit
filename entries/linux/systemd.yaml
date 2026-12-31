@@ -1,0 +1,10 @@
+name: systemd
+process: [systemd]
+aliases: [init]
+what: Starts Linux and keeps its services running. A second copy does the same for each person who is signed in.
+stop: no
+if_stopped: The computer can't run its services without it.
+sources:
+  - url: https://www.freedesktop.org/software/systemd/man/latest/systemd.html
+    says: It is the first process, and it starts and looks after the services.
+checked: 2026-12-31

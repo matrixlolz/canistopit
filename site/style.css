@@ -1,0 +1,47 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f5f6f8; --ink: #161b26; --soft: #535c6d; --line: #cfd5df; --field: #fff;
+  --yes: #1a6b3f; --depends: #8a5200; --no: #1f56a8;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12151c; --ink: #e8ebf1; --soft: #a0a9ba; --line: #333b49; --field: #1b202a;
+    --yes: #73d09a; --depends: #ebb45c; --no: #8fb8f7;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 46rem; padding: 0 1.25rem 4rem; background: var(--bg); color: var(--ink); font: 1.0625rem/1.55 system-ui, sans-serif; }
+a { color: inherit; text-underline-offset: .2em; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--no); outline-offset: 2px; border-radius: 3px; }
+header { display: flex; justify-content: space-between; padding: 1.25rem 0; }
+.name { font-weight: 650; text-decoration: none; }
+h1 { font-size: clamp(1.9rem, 6.5vw, 3rem); line-height: 1.12; letter-spacing: -.02em; margin: 2.5rem 0 1.25rem; overflow-wrap: anywhere; }
+.where { color: var(--soft); margin: 2.5rem 0 0; }
+.where + h1 { margin-top: .25rem; }
+h1 .cmd { font-size: .86em; letter-spacing: -.01em; }
+h2 { font-size: 1.2rem; margin: 2.25rem 0 .5rem; }
+section > h2 { margin-top: 4rem; }
+h3 { font-size: 1rem; margin: 1.75rem 0 .25rem; }
+label { display: block; margin-bottom: .5rem; color: var(--soft); }
+input { width: 100%; background: var(--field); color: inherit; border: 2px solid var(--ink); border-radius: 8px; padding: .85rem 1rem; font: 1.125rem var(--mono); }
+input:focus { outline: 3px solid var(--no); outline-offset: 2px; }
+.hint, .why { color: var(--soft); font-size: .9375rem; }
+.why { margin: 1rem 0 .35rem; }
+main > p, article p { max-width: 65ch; }
+article { border-top: 1px solid var(--line); margin-top: 2rem; padding-top: 1.25rem; }
+article h2 { margin: 0; overflow-wrap: anywhere; }
+.cmd, code, .proc { font-family: var(--mono); overflow-wrap: anywhere; }
+code { font-size: .9375em; }
+.verdict { font-size: 1.4rem; font-weight: 650; margin: .5rem 0; }
+.yes { color: var(--yes); } .depends { color: var(--depends); } .no { color: var(--no); }
+.step { display: flex; background: var(--field); border: 1px solid var(--line); border-radius: 6px; }
+.step code { flex: 1; min-width: 0; padding: .65rem .85rem; font-size: .9375rem; }
+.key { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; font-size: .9375rem; }
+.dot { display: inline-block; width: .65rem; height: .65rem; margin-right: .5rem; border-radius: 50%; background: currentColor; }
+.dot.no { border-radius: 2px; }
+.links { list-style: none; margin: 0; padding: 0; }
+.links a { display: block; padding: .5rem 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+.links a:hover { text-decoration: underline; }
+.proc { color: var(--soft); font-size: .875rem; margin-left: .35rem; }
+.sources { padding-left: 1.1rem; margin: 0; }

@@ -1,0 +1,12 @@
+name: Local Security Authority
+process: [lsass.exe]
+aliases: [SamSs, KeyIso, Local Security Authority Process]
+what: Checks your password when you sign in and applies the computer's security rules.
+stop: no
+if_stopped: Signing in and other services that depend on it fail.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection
+    says: This process checks sign-ins and enforces the security rules.
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft marks the services inside it, SamSs and KeyIso, as Don't disable.
+checked: 2026-12-31

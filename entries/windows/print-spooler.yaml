@@ -1,0 +1,13 @@
+name: Print Spooler
+process: [spoolsv.exe]
+service: Spooler
+start: auto
+what: Queues print jobs and talks to your printers.
+stop: depends
+if_stopped: You can't print, and Windows doesn't show your printers.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft lists it as OK to disable, and says that you can't print or see your printers without it.
+  - url: https://learn.microsoft.com/en-us/windows-server/security/windows-services/security-guidelines-for-disabling-system-services-in-windows-server
+    says: On servers it is OK to disable, except on a print server or a domain controller.
+checked: 2026-12-31

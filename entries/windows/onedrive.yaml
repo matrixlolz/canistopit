@@ -1,0 +1,14 @@
+name: OneDrive
+process: [OneDrive.exe]
+what: Syncs the files in your OneDrive folder with your account online.
+stop: depends
+if_stopped: Changes don't sync between this computer and OneDrive until you open it again.
+try_first: Pause syncing for 2, 8 or 24 hours from the OneDrive icon on the taskbar.
+turn_off:
+  - Right-click the OneDrive icon on the taskbar, choose Pause syncing, then Quit OneDrive.
+turn_on:
+  - Open OneDrive from the Start menu.
+sources:
+  - url: https://support.microsoft.com/en-us/onedrive/how-to-cancel-or-stop-sync-in-onedrive
+    says: How to pause, quit and reopen OneDrive.
+checked: 2026-12-31

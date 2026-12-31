@@ -1,0 +1,9 @@
+name: systemd time sync
+process: [systemd-timesyncd]
+what: Keeps the clock right by asking a time server.
+stop: no
+if_stopped: The clock can drift, and secure websites may refuse to open when it is far off.
+sources:
+  - url: https://www.freedesktop.org/software/systemd/man/latest/systemd-timesyncd.service.html
+    says: It sets the clock from a time server.
+checked: 2026-12-31

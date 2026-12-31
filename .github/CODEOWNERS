@@ -1,0 +1,5 @@
+# The rules decide what may be called safe to stop, so the maintainer reviews every change to them.
+/rules/ @matrixlolz
+/scripts/ @matrixlolz
+/src/steps.js @matrixlolz
+/.github/ @matrixlolz

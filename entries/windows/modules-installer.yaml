@@ -1,0 +1,11 @@
+name: Windows Modules Installer
+process: [TrustedInstaller.exe]
+service: TrustedInstaller
+what: Installs and removes Windows updates and optional features.
+stop: no
+if_stopped: Installing or removing a Windows update can fail.
+try_first: It is busy while an update installs, so let it finish.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft marks it as Don't disable, and says that updates might fail without it.
+checked: 2026-12-31

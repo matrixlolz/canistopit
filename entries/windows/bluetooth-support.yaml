@@ -1,0 +1,12 @@
+name: Bluetooth Support Service
+process: [svchost.exe]
+service: bthserv
+start: demand
+what: Finds Bluetooth devices and connects to them.
+stop: depends
+if_stopped: Bluetooth headphones, mice and keyboards stop working properly, and you can't add new ones.
+note: If your mouse or keyboard uses Bluetooth, have a wired one ready before you stop this.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft lists it as OK to disable, and says that Bluetooth devices don't work properly without it.
+checked: 2026-12-31

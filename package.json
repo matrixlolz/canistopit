@@ -1,0 +1,20 @@
+{
+  "name": "canistopit",
+  "version": "0.1.0",
+  "description": "Can I stop this process? A checked answer, what you lose, and how to turn it back on.",
+  "type": "module",
+  "bin": { "canistopit": "bin/canistopit.js" },
+  "exports": { ".": "./src/lookup.js", "./entries.json": "./dist/entries.json" },
+  "files": ["bin", "src", "dist/entries.json"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "check": "node scripts/check.js",
+    "test": "npm run build && node --test",
+    "prepare": "npm run build"
+  },
+  "keywords": ["process", "task manager", "activity monitor", "services", "cli", "windows", "macos", "linux"],
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/matrixlolz/canistopit.git" },
+  "devDependencies": { "yaml": "^2.0.0" }
+}

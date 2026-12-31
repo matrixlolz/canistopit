@@ -1,0 +1,9 @@
+name: Windows core processes
+process: [csrss.exe, wininit.exe, winlogon.exe, smss.exe, services.exe, LogonUI.exe]
+what: Parts of Windows that it can't run without.
+stop: no
+if_stopped: Windows stops with a blue screen that says CRITICAL_PROCESS_DIED.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0xef--critical-process-died
+    says: Microsoft names these as critical, and says that Windows stops when one of them ends.
+checked: 2026-12-31

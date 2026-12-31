@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>canistopit: can I stop this process?</title>
+<meta name="description" content="Look up a process on Windows, macOS or Linux. See what it does, whether you can stop it, what you lose, and how to turn it back on.">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <a class="name" href="./">canistopit</a>
+  <a href="https://github.com/matrixlolz/canistopit">GitHub</a>
+</header>
+<main>
+  <h1>Can I stop this process?</h1>
+  <form role="search">
+    <label for="q">The name you see in Task Manager, Activity Monitor or top</label>
+    <input id="q" type="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="SearchIndexer.exe">
+  </form>
+  <p class="hint">The lookup happens in your browser. Nothing you type is sent anywhere.</p>
+  <div id="out" aria-live="polite"></div>
+  <section>
+    <h2>Every entry</h2>
+    <p class="key"><span><span class="dot depends" aria-hidden="true"></span>You can stop it if you don't use it</span><span><span class="dot no" aria-hidden="true"></span>Leave it running</span></p>
+    <!-- list -->
+  </section>
+</main>
+</body>
+</html>

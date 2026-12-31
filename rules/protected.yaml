@@ -1,0 +1,66 @@
+# These must always say "no". The check fails any entry that says otherwise.
+# Three kinds belong here: core parts of a system, protection against malware, and updates.
+windows:
+  - csrss.exe
+  - wininit.exe
+  - winlogon.exe
+  - smss.exe
+  - services.exe
+  - logonui.exe
+  - lsass.exe
+  - dwm.exe
+  - svchost.exe
+  - System
+  - Registry
+  - Memory Compression
+  - RpcSs
+  - DcomLaunch
+  - SamSs
+  - KeyIso
+  - ProfSvc
+  - EventLog
+  - CryptSvc
+  - Schedule
+  - Winmgmt
+  - Dhcp
+  - Dnscache
+  - BFE
+  - mpssvc
+  - WinDefend
+  - MsMpEng.exe
+  - NisSrv.exe
+  - WdNisSvc
+  - MdCoreSvc
+  - MpDefenderCoreService.exe
+  - SecurityHealthService
+  - wuauserv
+  - UsoSvc
+  - BITS
+  - DoSvc
+  - TrustedInstaller
+macos:
+  - kernel_task
+  - launchd
+  - WindowServer
+  - loginwindow
+  - XProtect
+  - syspolicyd
+  - trustd
+  - securityd
+  - softwareupdated
+linux:
+  - systemd
+  - init
+  - systemd-journald
+  - systemd-logind
+  - systemd-udevd
+  - dbus-daemon
+  - dbus-broker
+  - NetworkManager
+  - polkitd
+  - unattended-upgrades
+  - unattended-upgr
+  - snapd
+  - kworker
+  - kswapd0
+  - kthreadd

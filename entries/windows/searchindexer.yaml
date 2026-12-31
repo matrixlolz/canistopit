@@ -1,0 +1,14 @@
+name: Windows Search indexer
+process: [SearchIndexer.exe]
+service: WSearch
+start: delayed-auto
+what: Keeps an index of your files and email so that Windows can search them quickly.
+stop: depends
+if_stopped: Searches in Windows may miss files and emails.
+try_first: Leave the computer on until indexing finishes, or exclude large folders under Settings > Privacy & security > Searching Windows.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft lists Windows Search as OK to disable on Windows IoT Enterprise.
+  - url: https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/windows-search-performance-issues
+    says: Search needs this service, and its normal setting is Automatic (Delayed Start).
+checked: 2026-12-31

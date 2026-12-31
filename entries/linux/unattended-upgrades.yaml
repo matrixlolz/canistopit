@@ -1,0 +1,9 @@
+name: Automatic security updates
+process: [unattended-upgrades, unattended-upgr]
+what: Installs security updates by itself, usually once a day.
+stop: no
+if_stopped: Security fixes wait until you install them yourself.
+sources:
+  - url: https://ubuntu.com/server/docs/how-to/software/automatic-updates/
+    says: Ubuntu turns it on by default, and sees skipping security updates as the larger risk.
+checked: 2026-12-31

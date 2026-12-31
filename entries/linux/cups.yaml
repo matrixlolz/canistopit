@@ -1,0 +1,10 @@
+name: Printing (CUPS)
+process: [cupsd]
+units: [cups.service, cups.socket, cups.path]
+what: Manages printers and print jobs.
+stop: depends
+if_stopped: You can't print.
+sources:
+  - url: https://ubuntu.com/server/docs/how-to/networking/cups-print-server/
+    says: It manages print jobs and queues.
+checked: 2026-12-31

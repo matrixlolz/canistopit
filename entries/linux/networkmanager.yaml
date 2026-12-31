@@ -1,0 +1,9 @@
+name: NetworkManager
+process: [NetworkManager]
+what: Connects the computer to Wi-Fi, wired and mobile networks.
+stop: no
+if_stopped: The computer may not connect to a network, or may not reconnect.
+sources:
+  - url: https://man.archlinux.org/man/NetworkManager.8.en
+    says: It manages the main connection and the other network devices.
+checked: 2026-12-31

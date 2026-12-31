@@ -1,0 +1,10 @@
+name: Windows Error Reporting
+process: [svchost.exe]
+service: WerSvc
+what: Records details when a program crashes and reports them.
+stop: no
+if_stopped: Crash reports and the results of repair tools may not show up.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft marks it as Don't disable.
+checked: 2026-12-31

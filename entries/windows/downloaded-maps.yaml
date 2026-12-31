@@ -1,0 +1,11 @@
+name: Downloaded Maps Manager
+process: [svchost.exe]
+service: MapsBroker
+start: auto
+what: Gives apps access to maps that you downloaded to use offline.
+stop: depends
+if_stopped: Apps can't open downloaded maps.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft lists it as OK to disable, and says that apps can't open maps without it.
+checked: 2026-12-31

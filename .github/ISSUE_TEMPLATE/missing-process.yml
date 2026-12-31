@@ -1,0 +1,22 @@
+name: Missing process
+description: Ask for an entry that doesn't exist yet
+labels: [wanted]
+body:
+  - type: input
+    id: process
+    attributes:
+      label: Process or service
+      description: The name as your task manager shows it. Leave out private names and paths.
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: System
+      options: [Windows, macOS, Linux]
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official page, if you know one

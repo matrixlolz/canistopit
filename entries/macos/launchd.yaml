@@ -1,0 +1,9 @@
+name: launchd
+process: [launchd]
+what: The first process that macOS starts. It starts and manages the background programs.
+stop: no
+if_stopped: macOS can't run without it.
+sources:
+  - url: https://support.apple.com/guide/terminal/script-management-with-launchd-apdc6c1077b-5d5d-4d35-9c19-60f2397b2369/mac
+    says: macOS starts it first and uses it to manage background programs.
+checked: 2026-12-31

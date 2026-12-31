@@ -1,0 +1,11 @@
+name: Xbox Live Game Save
+process: [svchost.exe]
+service: XblGameSave
+start: demand
+what: Copies saved games to and from Xbox Live.
+stop: depends
+if_stopped: Saved games from Xbox and Game Pass titles don't sync, so you could lose progress on another device.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft advises companies to disable it, and says that game saves don't upload or download without it.
+checked: 2026-12-31

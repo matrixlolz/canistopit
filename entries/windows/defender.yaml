@@ -1,0 +1,14 @@
+name: Microsoft Defender Antivirus
+process: [MsMpEng.exe]
+service: WinDefend
+aliases: [Antimalware Service Executable]
+what: Checks files and programs for malware.
+stop: no
+if_stopped: Files aren't scanned and threats aren't removed.
+try_first: High use during a scan is normal, so let the scan finish.
+sources:
+  - url: https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-windows
+    says: Microsoft names this process and advises against turning the antivirus off.
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft marks the service as Don't disable.
+checked: 2026-12-31

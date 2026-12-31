@@ -1,0 +1,13 @@
+name: WMI Provider Host
+process: [WmiPrvSE.exe]
+aliases: [Winmgmt, Windows Management Instrumentation]
+what: Answers questions from other programs about the computer, such as its hardware and settings.
+stop: no
+if_stopped: Most Windows software that asks for this information stops working properly.
+try_first: If it stays busy, another program is asking too often. Close monitoring and hardware tools one at a time to find it.
+sources:
+  - url: https://learn.microsoft.com/en-us/troubleshoot/windows-server/system-management-components/high-cpu-usage-wmiprvse-process-regular-intervals
+    says: How to find the program behind high use of this process.
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft marks the service behind it, Winmgmt, as Don't disable.
+checked: 2026-12-31

@@ -1,0 +1,10 @@
+name: XProtect
+process: [XProtect]
+what: The antivirus that is built into macOS.
+stop: no
+if_stopped: Known malware isn't blocked or removed.
+try_first: It checks programs when they first open or change, so let it finish.
+sources:
+  - url: https://support.apple.com/guide/security/protecting-against-malware-sec469d47bd8/web
+    says: Apple describes what it checks, and when.
+checked: 2026-12-31

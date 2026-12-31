@@ -1,0 +1,9 @@
+name: Snap
+process: [snapd]
+what: Installs, updates and removes snap apps. On Ubuntu, some everyday apps come as snaps.
+stop: no
+if_stopped: Snap apps stop getting updates, and you can't install or remove them.
+sources:
+  - url: https://snapcraft.io/docs/reference/system-architecture/
+    says: It is the background service that manages, installs and removes snaps.
+checked: 2026-12-31

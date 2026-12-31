@@ -1,0 +1,10 @@
+name: ModemManager
+process: [ModemManager]
+units: [ModemManager.service]
+what: Controls mobile broadband modems, such as a SIM card slot or a 4G stick.
+stop: depends
+if_stopped: Mobile data through a modem stops working. Wi-Fi and cable aren't affected.
+sources:
+  - url: https://www.freedesktop.org/software/ModemManager/man/1.22.0/ModemManager.8.html
+    says: It manages mobile broadband modems.
+checked: 2026-12-31

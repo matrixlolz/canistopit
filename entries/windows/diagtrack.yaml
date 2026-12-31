@@ -1,0 +1,15 @@
+name: Connected User Experiences and Telemetry
+process: [svchost.exe]
+service: DiagTrack
+start: auto
+aliases: [Diagnostics Tracking Service]
+what: Collects diagnostic and usage data and sends it to Microsoft, following your privacy settings.
+stop: depends
+if_stopped: Windows stops sending this data, and features that rely on it may not work.
+try_first: Limit what it sends under Settings > Privacy & security > Diagnostics & feedback.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft lists it as OK to disable on Windows IoT Enterprise.
+  - url: https://learn.microsoft.com/en-us/windows-server/security/windows-services/security-guidelines-for-disabling-system-services-in-windows-server
+    says: For Windows Server, Microsoft gives no advice either way, which means leaving it as it is.
+checked: 2026-12-31

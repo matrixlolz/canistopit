@@ -1,0 +1,9 @@
+name: Desktop Window Manager
+process: [dwm.exe]
+what: Draws every window on your screen.
+stop: no
+if_stopped: The screen can't show your windows properly. Windows gives no way to turn it off.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/compatibility/desktop-window-manager-is-always-on
+    says: It has been always on since Windows 8, and users and apps can't disable it.
+checked: 2026-12-31

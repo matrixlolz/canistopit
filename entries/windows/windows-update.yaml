@@ -1,0 +1,12 @@
+name: Windows Update
+process: [svchost.exe]
+service: UsoSvc
+aliases: [wuauserv, Update Orchestrator Service]
+what: Finds, downloads and installs updates for Windows.
+stop: no
+if_stopped: You stop getting updates, security fixes included.
+try_first: Pause updates for a while under Settings > Windows Update.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft marks UsoSvc as Don't disable, and says that updates stop without it.
+checked: 2026-12-31

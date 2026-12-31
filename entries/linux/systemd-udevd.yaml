@@ -1,0 +1,10 @@
+name: systemd device manager
+process: [systemd-udevd]
+aliases: [udevd, udev]
+what: Notices when hardware is added or removed and applies the rules for it.
+stop: no
+if_stopped: Devices that you plug in may not be set up.
+sources:
+  - url: https://www.freedesktop.org/software/systemd/man/latest/systemd-udevd.service.html
+    says: It listens for hardware events and runs the matching rules.
+checked: 2026-12-31

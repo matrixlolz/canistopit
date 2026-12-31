@@ -1,0 +1,12 @@
+name: Geolocation Service
+process: [svchost.exe]
+service: lfsvc
+start: demand
+what: Tells apps where the computer is.
+stop: depends
+if_stopped: Apps such as maps and weather can't use your location.
+try_first: Turn location off under Settings > Privacy & security > Location.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft lists it as OK to disable, and says that apps can't use the location without it.
+checked: 2026-12-31

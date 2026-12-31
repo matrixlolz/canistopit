@@ -1,0 +1,11 @@
+name: Bluetooth (BlueZ)
+process: [bluetoothd]
+units: [bluetooth.service]
+what: Connects Bluetooth devices.
+stop: depends
+if_stopped: Bluetooth headphones, mice and keyboards stop working.
+note: If your mouse or keyboard uses Bluetooth, have a wired one ready before you stop this.
+sources:
+  - url: https://manpages.debian.org/testing/bluez/bluetoothd.8.en.html
+    says: It manages all the Bluetooth devices.
+checked: 2026-12-31

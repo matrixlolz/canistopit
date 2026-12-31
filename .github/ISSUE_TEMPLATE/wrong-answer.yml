@@ -1,0 +1,25 @@
+name: Wrong answer
+description: An entry is wrong, or its steps didn't work
+labels: [wrong answer]
+body:
+  - type: input
+    id: process
+    attributes:
+      label: Process or service
+      placeholder: SearchIndexer.exe
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System and version
+      placeholder: Windows 11 25H2
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What is wrong?
+      description: Say what you expected and what happened. Leave out private names and paths.
+    validations:
+      required: true

@@ -1,0 +1,17 @@
+name: Windows Subsystem for Linux
+process: [vmmem, VmmemWSL]
+aliases: [wsl]
+what: Runs the small virtual machine behind Linux on Windows. Its memory use is the memory that Linux is using.
+stop: depends
+if_stopped: Every open Linux window closes at once, and unsaved work in it is lost.
+turn_off:
+  - Save your work in Linux, then run `wsl --shutdown`.
+turn_on:
+  - Open your Linux distribution from the Start menu.
+note: If you don't use Linux on Windows, another virtual machine program may be using this name.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/wsl/basic-commands
+    says: The command ends all running distributions and the virtual machine at once.
+  - url: https://devblogs.microsoft.com/commandline/memory-reclaim-in-the-windows-subsystem-for-linux-2/
+    says: vmmem is the process for the virtual machine that runs WSL 2.
+checked: 2026-12-31

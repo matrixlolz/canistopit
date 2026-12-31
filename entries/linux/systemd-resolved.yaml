@@ -1,0 +1,9 @@
+name: systemd name resolver
+process: [systemd-resolved]
+what: Looks up the addresses of websites and other computers for your programs.
+stop: no
+if_stopped: On systems that use it, websites stop opening because their names can't be looked up.
+sources:
+  - url: https://www.freedesktop.org/software/systemd/man/latest/systemd-resolved.service.html
+    says: It provides name lookup for the programs on the computer.
+checked: 2026-12-31

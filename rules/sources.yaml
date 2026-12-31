@@ -1,0 +1,26 @@
+# Sites that count as an official source: the maker's own pages, or the manual that ships with the program.
+# To add an app's maker, add its site here in the same pull request.
+windows:
+  - learn.microsoft.com
+  - support.microsoft.com
+  - devblogs.microsoft.com
+macos:
+  - support.apple.com
+  - developer.apple.com
+linux:
+  - freedesktop.org
+  - docs.kernel.org
+  - ubuntu.com
+  - snapcraft.io
+  - manpages.debian.org
+  - manpages.ubuntu.com
+  - man.archlinux.org
+  - networkmanager.dev
+  - docs.fedoraproject.org
+  - docs.redhat.com
+# Forums on those sites. Anyone can post there, so they don't count.
+not_these:
+  - learn.microsoft.com/en-us/answers/
+  - learn.microsoft.com/answers/
+  - developer.apple.com/forums/
+  - discourse.ubuntu.com

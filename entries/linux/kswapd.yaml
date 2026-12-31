@@ -1,0 +1,11 @@
+name: kswapd
+process: [kswapd0]
+aliases: [kswapd]
+what: Frees memory for the Linux kernel when it runs low.
+stop: no
+if_stopped: It is part of the kernel, so there is no program to end.
+try_first: If it is busy, the computer is short of memory. Close something large.
+sources:
+  - url: https://docs.kernel.org/admin-guide/sysctl/vm.html
+    says: It wakes up when free memory runs low, and sleeps again once enough is free.
+checked: 2026-12-31

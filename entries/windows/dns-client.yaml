@@ -1,0 +1,10 @@
+name: DNS Client
+process: [svchost.exe]
+service: Dnscache
+what: Remembers the addresses of websites that you visited, so that they open faster.
+stop: no
+if_stopped: Addresses are looked up again each time, and services that depend on it don't start.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft marks it as Don't disable.
+checked: 2026-12-31

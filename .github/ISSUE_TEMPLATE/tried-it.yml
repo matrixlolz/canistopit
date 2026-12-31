@@ -1,0 +1,25 @@
+name: I tried it
+description: You turned something off and on again, and it worked
+labels: [tried it]
+body:
+  - type: input
+    id: process
+    attributes:
+      label: Process or service
+      placeholder: Spooler
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System and version
+      placeholder: Ubuntu 26.04
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What did you notice?
+      description: Say what stopped working while it was off, and whether everything came back.
+    validations:
+      required: true
