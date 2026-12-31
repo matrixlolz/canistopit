@@ -2,6 +2,8 @@
 
 **Can I stop this process?** Look up a name from Task Manager, Activity Monitor or `top`, and get a checked answer.
 
+[Look one up on the website](https://matrixlolz.github.io/canistopit/), or use the command:
+
 ```console
 $ canistopit spoolsv.exe
 
@@ -44,6 +46,8 @@ You need Node.js 20 or newer.
 npx github:matrixlolz/canistopit SearchIndexer.exe
 ```
 
+In this table, `canistopit` is short for `npx github:matrixlolz/canistopit`.
+
 | Command | What it does |
 | --- | --- |
 | `canistopit <name>` | Looks up a process or a Windows service |
@@ -55,7 +59,9 @@ Add `--system windows`, `macos` or `linux` to ask about another computer, and `-
 
 ## Add a process
 
-Run `canistopit --missing`, pick a program that you know, and write one YAML file. This is all of the entry for ModemManager:
+You don't need to write code. Pick a [good first issue](../../labels/good%20first%20issue), or any program that you know, and [fill in the form](https://matrixlolz.github.io/canistopit/add/). It writes the file and opens it on GitHub, where you send it as a pull request.
+
+This is all of the entry for ModemManager:
 
 ```yaml
 name: ModemManager
@@ -72,7 +78,7 @@ checked: 2026-12-31
 
 You don't write any commands. The tool makes them from the service's name.
 
-[CONTRIBUTING.md](CONTRIBUTING.md) explains the fields, and [WANTED.md](WANTED.md) lists ideas.
+[CONTRIBUTING.md](CONTRIBUTING.md) explains the fields and how we check them, and [WANTED.md](WANTED.md) lists more ideas.
 
 ## Use the data
 

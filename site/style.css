@@ -24,8 +24,8 @@ h2 { font-size: 1.2rem; margin: 2.25rem 0 .5rem; }
 section > h2 { margin-top: 4rem; }
 h3 { font-size: 1rem; margin: 1.75rem 0 .25rem; }
 label { display: block; margin-bottom: .5rem; color: var(--soft); }
-input { width: 100%; background: var(--field); color: inherit; border: 2px solid var(--ink); border-radius: 8px; padding: .85rem 1rem; font: 1.125rem var(--mono); }
-input:focus { outline: 3px solid var(--no); outline-offset: 2px; }
+input, textarea, select { width: 100%; background: var(--field); color: inherit; border: 2px solid var(--ink); border-radius: 8px; padding: .85rem 1rem; font: 1.125rem var(--mono); }
+input:focus, textarea:focus, select:focus { outline: 3px solid var(--no); outline-offset: 2px; }
 .hint, .why { color: var(--soft); font-size: .9375rem; }
 .why { margin: 1rem 0 .35rem; }
 main > p, article p { max-width: 65ch; }
@@ -45,3 +45,20 @@ code { font-size: .9375em; }
 .links a:hover { text-decoration: underline; }
 .proc { color: var(--soft); font-size: .875rem; margin-left: .35rem; }
 .sources { padding-left: 1.1rem; margin: 0; }
+nav a { margin-left: 1rem; }
+.fields > label, .fields div > label { margin: 1.5rem 0 .4rem; color: var(--ink); font-weight: 600; }
+.fields textarea { font: 1.0625rem/1.5 system-ui, sans-serif; resize: vertical; }
+.fields .hint { margin: .4rem 0 0; font-weight: 400; }
+fieldset { border: 0; margin: 1.5rem 0 0; padding: 0; }
+legend { padding: 0; margin-bottom: .4rem; font-weight: 600; }
+fieldset label { color: var(--ink); margin: 0; padding: .35rem 0; }
+input[type=radio] { width: auto; margin: 0 .5rem 0 0; accent-color: var(--no); }
+button[type=submit] { margin-top: 1.75rem; padding: .85rem 1.4rem; border: 0; border-radius: 8px; background: var(--ink); color: var(--bg); font: 600 1.0625rem system-ui, sans-serif; cursor: pointer; }
+.plain { border: 0; padding: .2rem 0; background: none; color: inherit; font: inherit; text-align: left; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+#problems:not(:empty) { margin-top: 1.75rem; padding: 1rem 1.25rem; border: 2px solid var(--depends); border-radius: 8px; }
+#problems p { margin: 0; font-weight: 600; }
+#problems ul { margin: .4rem 0 0; padding-left: 1.1rem; }
+details { margin-top: 1.5rem; }
+summary { cursor: pointer; }
+pre { overflow-x: auto; background: var(--field); border: 1px solid var(--line); border-radius: 6px; padding: 1rem; font: .9375rem/1.5 var(--mono); }
+[hidden] { display: none; }

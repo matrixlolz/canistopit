@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add a process to canistopit</title>
+<meta name="description" content="Fill in a form to tell people whether they can stop a process. The form writes the file and opens it on GitHub.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='%231f4fa8'/%3E%3Crect x='5' y='5' width='6' height='6' rx='1' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css">
+<script type="module" src="../add.js"></script>
+</head>
+<body>
+<header>
+  <a class="name" href="../">canistopit</a>
+  <a href="https://github.com/matrixlolz/canistopit">GitHub</a>
+</header>
+<main>
+  <h1>Add a process</h1>
+  <p>Pick one that you know, read what its maker says about it, and fill this in. The form writes the file for you. You need a GitHub account to send it.</p>
+  <p class="hint">New here? The <a href="https://github.com/matrixlolz/canistopit/labels/good%20first%20issue">good first issues</a> each name a process and its official page. Leave a comment on one to take it.</p>
+  <form id="entry" class="fields" novalidate>
+    <fieldset>
+      <legend>System</legend>
+      <label><input type="radio" name="system" value="windows" checked> Windows</label>
+      <label><input type="radio" name="system" value="macos"> macOS</label>
+      <label><input type="radio" name="system" value="linux"> Linux</label>
+    </fieldset>
+
+    <label for="name">What people call it</label>
+    <input id="name" name="name" autocomplete="off" placeholder="Print Spooler">
+
+    <label for="process">The name that the task manager shows</label>
+    <input id="process" name="process" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="spoolsv.exe" aria-describedby="process-hint">
+    <p class="hint" id="process-hint">Put commas between several names.</p>
+
+    <div data-system="windows">
+      <label for="service">Service name, if it is a Windows service</label>
+      <input id="service" name="service" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Spooler" aria-describedby="service-hint">
+      <p class="hint" id="service-hint">Open Services in Windows and double-click the service. The window shows its service name, its startup type, and the program that runs it. If that program is svchost.exe, write svchost.exe above.</p>
+    </div>
+
+    <label for="what">What it does, in one sentence</label>
+    <textarea id="what" name="what" rows="2" maxlength="260" placeholder="Queues print jobs and talks to your printers."></textarea>
+
+    <fieldset>
+      <legend>Can people stop it?</legend>
+      <label><input type="radio" name="stop" value="yes"> Yes. Most people wouldn't notice</label>
+      <label><input type="radio" name="stop" value="depends"> Only if they don't use what it provides</label>
+      <label><input type="radio" name="stop" value="no"> No, or no official page settles it</label>
+    </fieldset>
+
+    <label for="if_stopped">What stops working without it</label>
+    <textarea id="if_stopped" name="if_stopped" rows="2" maxlength="260" placeholder="You can't print, and Windows doesn't show your printers."></textarea>
+
+    <div id="ways" hidden>
+      <div id="startup" hidden>
+        <label for="start">Startup type of the service</label>
+        <select id="start" name="start">
+          <option value="auto">Automatic</option>
+          <option value="delayed-auto">Automatic (Delayed Start)</option>
+          <option value="demand">Manual</option>
+        </select>
+      </div>
+      <div data-system="linux" hidden>
+        <label for="units">systemd units, if it is a service</label>
+        <input id="units" name="units" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="cups.service, cups.socket" aria-describedby="units-hint">
+        <p class="hint" id="units-hint">List every unit that can start it. <code>systemctl list-units --all</code> shows them.</p>
+      </div>
+      <div id="by-hand">
+        <label for="turn_off">How to turn it off, one step on each line</label>
+        <textarea id="turn_off" name="turn_off" rows="2" placeholder="Open the app's settings and switch off Start at login."></textarea>
+        <label for="turn_on">How to turn it back on, one step on each line</label>
+        <textarea id="turn_on" name="turn_on" rows="2" placeholder="Switch on Start at login again."></textarea>
+      </div>
+    </div>
+
+    <label for="url">The maker's own page or manual</label>
+    <input id="url" name="url" type="url" autocomplete="off" placeholder="https://learn.microsoft.com/…" aria-describedby="url-hint">
+    <p class="hint" id="url-hint">Forums, blogs and process websites don't count.</p>
+
+    <label for="says">What that page says, in your own words</label>
+    <textarea id="says" name="says" rows="2" placeholder="Microsoft lists it as OK to disable if you don't print."></textarea>
+
+    <label for="note">Anything else people should know <span class="hint">(optional)</span></label>
+    <textarea id="note" name="note" rows="2" maxlength="260"></textarea>
+
+    <div id="problems" role="alert"></div>
+    <button type="submit">Continue on GitHub</button>
+    <p class="hint">GitHub opens in a new tab with the file filled in. Press <strong>Commit changes</strong>, then <strong>Propose changes</strong>, then <strong>Create pull request</strong>. Nothing is sent before that.</p>
+    <details>
+      <summary>See the file</summary>
+      <pre id="file"></pre>
+    </details>
+  </form>
+</main>
+</body>
+</html>

@@ -4,17 +4,26 @@ The most useful thing you can add is an entry: one YAML file that says whether p
 
 ## Add an entry
 
-1. Pick a process. `canistopit --missing` lists the ones on your computer that have no entry, and [WANTED.md](WANTED.md) has more. The [good first issues](../../labels/good%20first%20issue) are for people who are new here, so please take one of those and leave the rest for others.
-2. Find the maker's own page or manual about it. Forums, blogs and process websites don't count.
-3. Create `entries/<system>/<name>.yaml`. The system is `windows`, `macos` or `linux`. You can do this on the GitHub website.
-4. Open a pull request. The checks tell you if something is missing.
+1. **Pick a process.** The [good first issues](../../labels/good%20first%20issue) each name one and link its official page. Leave a comment on an issue to take it. They are for people who are new here, so please take one and leave the rest for others. [WANTED.md](WANTED.md) has more, and `npx github:matrixlolz/canistopit --missing` lists what runs on your computer without an entry.
+2. **Read the maker's own page or manual about it.** Forums, blogs and process websites don't count.
+3. **[Fill in the form](https://matrixlolz.github.io/canistopit/add/).** It tells you what is missing, writes the file, and opens it on GitHub.
+4. **Send it from GitHub.** Press **Commit changes**, then **Propose changes**, then **Create pull request**. GitHub makes your own copy of the project along the way.
 
-On your first pull request, GitHub holds the checks until a maintainer starts them. That happens to everyone and says nothing about your change.
+If you took an issue and there is no pull request after a week, someone else can have it. You can always pick another.
 
-To run the checks on your computer, use Node.js 20 or newer:
+On your first pull request, GitHub holds the checks until a maintainer starts them. That happens to everyone and says nothing about your change. If a check finds a problem, it shows the message on the file in your pull request. Edit the file there, and the checks run again.
+
+### With your own editor
+
+Use Node.js 20 or newer. Fork and clone the project, and run this before you change anything:
 
 ```sh
 npm install
+```
+
+Create `entries/<system>/<name>.yaml`, where the system is `windows`, `macos` or `linux`. Then check it and see how it looks:
+
+```sh
 npm test
 node bin/canistopit.js <your process>
 ```
@@ -48,7 +57,7 @@ An entry with `yes` or `depends` needs one of these. An entry with `no` has none
 
 | For | Fields |
 | --- | --- |
-| A Windows service | `service: WSearch` and `start:`, which is how it normally starts: `auto`, `delayed-auto` or `demand` (shown as Manual) |
+| A Windows service | `service: WSearch` and `start:`, which is how it normally starts. Services in Windows shows both: Automatic is `auto`, Automatic (Delayed Start) is `delayed-auto`, and Manual is `demand` |
 | A Linux service | `units: [cups.service, cups.socket]`. List every unit that can start it |
 | Anything else | `turn_off:` and `turn_on:`, each a list of short sentences |
 
@@ -78,4 +87,4 @@ Please contribute as yourself, from one account. We merge work that a person sta
 
 ## Change the code
 
-`src/lookup.js` finds the entry, and the website runs the same file. `src/steps.js` writes the commands. `bin/` holds the command, `site/` the website and `scripts/` the checks. Please open an issue before a large change.
+`src/lookup.js` finds the entry, `src/check.js` holds the rules for an entry, and `src/steps.js` writes the commands. The website runs the same files. `bin/` holds the command, `site/` the website and `scripts/` the build. Please open an issue before a large change.

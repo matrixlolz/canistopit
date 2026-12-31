@@ -37,7 +37,7 @@ function show(entries) {
   return out.replaceChildren(...[
     close.length > 0 && el('h3', { textContent: 'Close matches' }),
     close.length > 0 && links(close),
-    el('p', {}, 'No entry for that exact name yet. If you know the program, ', el('a', { href: newEntryUrl(query), textContent: 'add it' }), '. It is one small file.'),
+    el('p', {}, 'No entry for that exact name yet. If you know the program, ', el('a', { href: newEntryUrl(query), textContent: 'add it' }), '. A form writes the file for you.'),
   ].filter(Boolean));
 }
 

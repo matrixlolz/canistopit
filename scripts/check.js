@@ -1,97 +1,7 @@
-// Checks every entry. A wrong "you can stop it" could break someone's computer, so these rules are strict.
+// Checks every entry against the rules in src/check.js and rules/
 import { pathToFileURL } from 'node:url';
-import { isHosted, normalize } from '../src/lookup.js';
+import { check } from '../src/check.js';
 import { load, loadRules } from './load.js';
-
-const FIELDS = {
-  name: 'text', process: 'list', service: 'text', start: 'text', units: 'list', aliases: 'list', what: 'text', stop: 'text', if_stopped: 'text',
-  try_first: 'text', turn_off: 'list', turn_on: 'list', note: 'text', sources: 'sources', checked: 'text',
-};
-const REQUIRED = ['name', 'process', 'what', 'stop', 'if_stopped', 'sources', 'checked'];
-const TEXT = ['what', 'if_stopped', 'try_first', 'note'];
-const WAYS = ['start', 'units', 'turn_off', 'turn_on'];
-const START = ['auto', 'delayed-auto', 'demand'];
-// Commands belong between backticks, where they are compared with rules/commands.yaml
-const COMMAND = /\b(sudo|rm -|del \/|reg (add|delete)|sc(\.exe)? (config|delete|stop)|net (stop|start)|taskkill|kill(all)? -|powershell|curl|wget|chmod|launchctl|systemctl|Set-Service|Stop-Service|Stop-Process)\b/i;
-
-const isText = (v) => typeof v === 'string' && v.trim() !== '';
-
-/** True when the address is on the site, or on a part of it when the rule names a path. */
-function onSite(url, rule) {
-  const [host, ...path] = rule.split('/');
-  const sameHost = url.hostname === host || url.hostname.endsWith(`.${host}`);
-  return sameHost && `${url.pathname}/`.toLowerCase().startsWith(path.length ? `/${path.join('/')}` : '/');
-}
-
-export function check(entries, rules, today = new Date().toISOString().slice(0, 10)) {
-  const errors = [];
-  const seen = new Map();
-  for (const e of entries) {
-    const bad = (m) => errors.push(`entries/${e.id}.yaml: ${m}`);
-    const before = errors.length;
-    for (const f of REQUIRED) if (e[f] === undefined || e[f] === null) bad(`"${f}" is missing`);
-    for (const [k, v] of Object.entries(e)) {
-      if (k === 'id' || k === 'system' || v === undefined || v === null) continue;
-      const type = FIELDS[k];
-      if (!type) bad(`unknown field "${k}" (typo?)`);
-      else if (type === 'text' && !isText(v)) bad(`"${k}" must be text. Put quotes around it if it looks like a number, or like yes or no`);
-      else if (type === 'list' && !(Array.isArray(v) && v.length && v.every(isText))) bad(`"${k}" must be a list of text`);
-      else if (type === 'sources' && !(Array.isArray(v) && v.length && v.every((s) => isText(s?.url) && isText(s?.says)))) bad('every source needs "url" and "says"');
-    }
-    if (errors.length > before) continue;
-
-    // The answer
-    if (!['yes', 'depends', 'no'].includes(e.stop)) bad('"stop" must be yes, depends or no');
-    const all = [...e.process, e.service, ...(e.units ?? []).map((u) => u.replace(/\.\w+$/, '')), ...(e.aliases ?? [])].filter(Boolean);
-    const own = isHosted(e) ? all.filter((n) => normalize(n) !== 'svchost') : all;
-    const locked = own.filter((n) => (rules.protected[e.system] ?? []).some((p) => normalize(p) === normalize(n)));
-    if (locked.length && e.stop !== 'no') bad(`${locked.join(', ')} is on the protected list, so "stop" must be no`);
-
-    // The way off and back on
-    if (e.stop === 'no') {
-      const extra = WAYS.filter((k) => e[k]);
-      if (extra.length) bad(`"stop" is no, so leave out ${extra.join(', ')}`);
-    } else {
-      const ways = [Boolean(e.service || e.start), Boolean(e.units), Boolean(e.turn_off || e.turn_on)].filter(Boolean).length;
-      if (ways !== 1) bad('say how to turn it off and on in one way: "service" with "start" on Windows, "units" on Linux, or "turn_off" with "turn_on"');
-      else if (e.service || e.start) {
-        if (e.system !== 'windows') bad('"service" is for Windows. On Linux, use "units"');
-        if (!e.service || !START.includes(e.start)) bad(`"service" needs "start", which is how it normally starts: ${START.join(', ')}`);
-      } else if (e.units) {
-        if (e.system !== 'linux') bad('"units" is for Linux');
-      } else if (!e.turn_off || !e.turn_on) bad('"turn_off" and "turn_on" go together, so that people can go back');
-    }
-    if (e.service && !/^[\w.-]{1,80}$/.test(e.service)) bad('"service" must be the short service name, such as WSearch');
-    for (const u of e.units ?? []) if (!/^[\w@.-]{1,80}\.(service|socket|path|timer)$/.test(u)) bad(`"${u}" is not a unit name, such as cups.service`);
-
-    // The words
-    for (const k of TEXT) if (e[k]?.length > 260) bad(`"${k}" is too long. Keep it under 260 characters`);
-    for (const text of [...TEXT.map((k) => e[k]), ...(e.turn_off ?? []), ...(e.turn_on ?? [])].filter(Boolean)) {
-      text.split('`').forEach((part, i) => {
-        if (i % 2 && !rules.commands.includes(part)) bad(`the command \`${part}\` is not in rules/commands.yaml`);
-        if (!(i % 2) && COMMAND.test(part)) bad(`"${part.match(COMMAND)[0]}" looks like a command. For a service, give its name and the tool writes the command`);
-      });
-    }
-
-    // The sources
-    for (const { url, says } of e.sources) {
-      let link;
-      try { link = new URL(url); } catch { bad(`"${url}" is not a link`); continue; }
-      if (link.protocol !== 'https:') bad(`"${url}" must start with https://`);
-      else if (rules.sources.not_these.some((s) => onSite(link, s))) bad(`${url} is a forum, where anyone can post. Link the maker's own page`);
-      else if (!(rules.sources[e.system] ?? []).some((s) => onSite(link, s))) bad(`${link.hostname} is not in rules/sources.yaml. If it is the maker's own site, add it there`);
-      if (says.trim().split(/\s+/).length < 4) bad('"says" should state what the page says, in a short sentence');
-    }
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(e.checked) || Number.isNaN(Date.parse(e.checked)) || e.checked > today) bad('"checked" must be the day you read the source, such as 2026-12-31');
-
-    for (const n of new Set(own.map(normalize))) {
-      const key = `${e.system}/${n}`;
-      if (seen.has(key)) bad(`${n} is already in entries/${seen.get(key)}.yaml`);
-      else seen.set(key, e.id);
-    }
-  }
-  return errors;
-}
 
 /** Loads the entries, or explains what is wrong with them and stops. */
 export function loadChecked() {
@@ -99,6 +9,11 @@ export function loadChecked() {
   const all = [...errors, ...check(entries, loadRules())];
   if (all.length) {
     console.error(`${all.join('\n')}\n\n${all.length} problem(s). CONTRIBUTING.md describes the format.`);
+    // On GitHub, shows each problem on the file itself in the pull request
+    if (process.env.GITHUB_ACTIONS && process.platform === 'linux') {
+      const safe = (text) => text.replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
+      for (const m of all) console.log(`::error file=${safe(m.split(': ')[0]).replace(/[,:]/g, '')}::${safe(m)}`);
+    }
     process.exit(1);
   }
   return entries;

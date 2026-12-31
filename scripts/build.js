@@ -3,6 +3,7 @@ import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadChecked } from './check.js';
+import { loadRules } from './load.js';
 import { pages } from './pages.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -13,7 +14,8 @@ mkdirSync(`${root}dist/site`, { recursive: true });
 writeFileSync(`${root}dist/entries.json`, json);
 cpSync(`${root}site`, `${root}dist/site`, { recursive: true });
 writeFileSync(`${root}dist/site/entries.json`, json);
-for (const f of ['lookup.js', 'links.js', 'steps.js', 'words.js']) cpSync(`${root}src/${f}`, `${root}dist/site/${f}`);
+writeFileSync(`${root}dist/site/rules.json`, JSON.stringify(loadRules()));
+for (const f of ['check.js', 'draft.js', 'links.js', 'lookup.js', 'steps.js', 'words.js']) cpSync(`${root}src/${f}`, `${root}dist/site/${f}`);
 for (const [path, contents] of pages(entries, readFileSync(`${root}site/index.html`, 'utf8'))) {
   mkdirSync(dirname(`${root}dist/site/${path}`), { recursive: true });
   writeFileSync(`${root}dist/site/${path}`, contents);

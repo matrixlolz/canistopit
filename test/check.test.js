@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { check } from '../scripts/check.js';
+import { check } from '../src/check.js';
 import { load, loadRules } from '../scripts/load.js';
 
 const rules = loadRules();

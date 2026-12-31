@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { readFileSync } from 'node:fs';
 import { explain, find, hosted, suggest } from '../src/lookup.js';
-import { REPO } from '../src/links.js';
+import { SITE } from '../src/links.js';
 import { clean, renderEntry, renderList, renderMissing } from '../src/render.js';
 import { SYSTEM_OF, running } from '../src/running.js';
 import { SYSTEM } from '../src/words.js';
@@ -62,7 +62,7 @@ if (mode === '--list') {
   const { known, unknown } = explain(now.filter((p) => !p.kernel || find(p.name, entries, system).length), entries, system);
   if (mode === '--missing') {
     print(unknown, unknown.length
-      ? [...unknown.map(clean), '', `${unknown.length} without an entry. Leave out private names if you share this list.`, `Pick one and add it: ${REPO}/blob/main/CONTRIBUTING.md`].join('\n')
+      ? [...unknown.map(clean), '', `${unknown.length} without an entry. Leave out private names if you share this list.`, `Pick one that you know and add it: ${SITE}add/`].join('\n')
       : 'Everything that is running has an entry.');
   } else {
     print({ known, unknown }, [known.length ? renderList(known, color) : 'Nothing that is running has an entry yet.', '', unknown.length ? `${unknown.length} more have no entry yet. To see them: canistopit --missing` : '', known.length ? 'For one of them: canistopit <name>' : ''].filter((l, i) => i < 2 || l).join('\n'));

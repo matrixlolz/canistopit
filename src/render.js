@@ -1,4 +1,4 @@
-import { REPO } from './links.js';
+import { SITE, newEntryUrl } from './links.js';
 import { shownAs } from './lookup.js';
 import { steps } from './steps.js';
 import { FAKE, SYSTEM, VERDICT } from './words.js';
@@ -31,7 +31,7 @@ export function renderEntry(e, color) {
 export function renderMissing(name, close) {
   const out = ['', `No entry for ${clean(name)} yet.`];
   if (close.length) out.push(`  Did you mean ${close.map(shownAs).join(', ')}?`);
-  out.push(`  Know what it does? It is one small file: ${REPO}/blob/main/CONTRIBUTING.md`);
+  out.push(`  Know what it does? Add it with this form: ${SITE}${newEntryUrl(name)}`);
   return out.join('\n');
 }
 

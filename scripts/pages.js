@@ -1,10 +1,8 @@
 // Writes one static page per entry, so that a search for "can I stop SearchIndexer.exe" can land on the answer.
-import { REPO } from '../src/links.js';
+import { REPO, SITE } from '../src/links.js';
 import { isHosted, shownAs } from '../src/lookup.js';
 import { steps } from '../src/steps.js';
 import { FAKE, SYSTEM, VERDICT } from '../src/words.js';
-
-export const SITE = 'https://matrixlolz.github.io/canistopit/';
 
 export const esc = (s) => String(s).replace(/[&<>"'`]/g, (c) => `&#${c.charCodeAt(0)};`);
 // Text between backticks becomes <code>
@@ -37,7 +35,7 @@ function page(e, entries) {
 <body>
 <header>
   <a class="name" href="../../">canistopit</a>
-  <a href="${REPO}">GitHub</a>
+  <nav><a href="../../add/">Add a process</a> <a href="${REPO}">GitHub</a></nav>
 </header>
 <main>
   <p class="where">${esc(e.name)} on ${SYSTEM[e.system]}</p>
@@ -59,7 +57,7 @@ export function pages(entries, index) {
   if (!index.includes('<!-- list -->')) throw new Error('site/index.html has lost its <!-- list --> line');
   return [
     ['index.html', index.replace('<!-- list -->', () => list)],
-    ['sitemap.txt', `${[SITE, ...entries.map((e) => `${SITE}${e.id}/`)].join('\n')}\n`],
+    ['sitemap.txt', `${[SITE, `${SITE}add/`, ...entries.map((e) => `${SITE}${e.id}/`)].join('\n')}\n`],
     ...entries.map((e) => [`${e.id}/index.html`, page(e, entries)]),
   ];
 }
