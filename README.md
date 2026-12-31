@@ -59,7 +59,7 @@ Add `--system windows`, `macos` or `linux` to ask about another computer, and `-
 
 ## Add a process
 
-You don't need to write code. Pick a [good first issue](../../labels/good%20first%20issue), or any program that you know, and [fill in the form](https://matrixlolz.github.io/canistopit/add/). It writes the file and opens it on GitHub, where you send it as a pull request.
+You don't need to write code. Pick a [good first issue](https://github.com/matrixlolz/canistopit/labels/good%20first%20issue), or any program that you know, and [fill in the form](https://matrixlolz.github.io/canistopit/add/). It writes the file and opens it on GitHub, where you send it as a pull request.
 
 This is all of the entry for ModemManager:
 
@@ -80,19 +80,35 @@ You don't write any commands. The tool makes them from the service's name.
 
 [CONTRIBUTING.md](CONTRIBUTING.md) explains the fields and how we check them, and [WANTED.md](WANTED.md) lists more ideas.
 
-## Use the data
+## Use it in your own program
 
-`npm run build` writes every entry to `dist/entries.json`. Task managers, scripts and AI assistants are welcome to use it under the MIT license. Please show the source link next to the answer.
+Task managers, scripts and AI assistants are welcome to use the entries under the MIT license. Please show the source link next to the answer.
+
+**From JavaScript or TypeScript:** install it with `npm install github:matrixlolz/canistopit`, then look up a name.
+
+```js
+import { lookup, steps } from 'canistopit';
+
+const [entry] = lookup('spoolsv.exe', { system: 'windows' });
+entry.stop;              // 'depends': people can stop it if they don't use it. The others are 'yes' and 'no'.
+entry.if_stopped;        // "You can't print, and Windows doesn't show your printers."
+entry.sources[0].url;    // the maker's own page
+steps(entry).off[0].run; // 'sc.exe config Spooler start= disabled'
+```
+
+`lookup` returns a list, which is empty when there is no entry. A Windows service that runs inside `svchost.exe` goes by its service name, such as `WSearch`. `steps` returns `null` when the answer is to leave it running. `entries` holds them all. It has no dependencies, never runs a command itself, and works in browsers too.
+
+**From any other language:** read [entries.json](https://matrixlolz.github.io/canistopit/entries.json). It changes with every merged entry. For a copy that stays the same, take the one attached to a [release](https://github.com/matrixlolz/canistopit/releases). [src/index.d.ts](src/index.d.ts) says what each field holds.
 
 ## What it can't tell you
 
 - **Whether a program is genuine.** Malware can use any name. In Windows, right-click the process in Task Manager, choose Open file location, and check the file's digital signature.
 - **What your computer depends on.** A program that you installed may need a service that most people don't.
-- **Whether the steps work on your version.** GitHub's Windows Server and Ubuntu machines turn the services that they have off and on again with every change. Your computer may behave differently, so please [tell us](../../issues/new/choose) how it went.
+- **Whether the steps work on your version.** GitHub's Windows Server and Ubuntu machines turn the services that they have off and on again with every change. Your computer may behave differently, so please [tell us](https://github.com/matrixlolz/canistopit/issues/new/choose) how it went.
 
 ## If an answer is wrong
 
-Every entry links to an official page and shows the day it was checked. If you find a wrong answer, please [report it](../../issues/new/choose).
+Every entry links to an official page and shows the day it was checked. If you find a wrong answer, please [report it](https://github.com/matrixlolz/canistopit/issues/new/choose).
 
 ## License
 

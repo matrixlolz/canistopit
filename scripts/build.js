@@ -1,4 +1,4 @@
-// Bundles entries/ into dist/entries.json for the command, and dist/site/ for the website.
+// Bundles entries/ into dist/entries.json and dist/entries.js for the package, and dist/site/ for the website.
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -12,6 +12,7 @@ const json = JSON.stringify({ license: 'MIT', entries });
 rmSync(`${root}dist`, { recursive: true, force: true });
 mkdirSync(`${root}dist/site`, { recursive: true });
 writeFileSync(`${root}dist/entries.json`, json);
+writeFileSync(`${root}dist/entries.js`, `export const entries = ${JSON.stringify(entries)};\n`);
 cpSync(`${root}site`, `${root}dist/site`, { recursive: true });
 writeFileSync(`${root}dist/site/entries.json`, json);
 writeFileSync(`${root}dist/site/rules.json`, JSON.stringify(loadRules()));

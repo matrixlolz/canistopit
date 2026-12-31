@@ -87,4 +87,12 @@ Please contribute as yourself, from one account. We merge work that a person sta
 
 ## Change the code
 
-`src/lookup.js` finds the entry, `src/check.js` holds the rules for an entry, and `src/steps.js` writes the commands. The website runs the same files. `bin/` holds the command, `site/` the website and `scripts/` the build. Please open an issue before a large change.
+`src/lookup.js` finds the entry, `src/check.js` holds the rules for an entry, and `src/steps.js` writes the commands. The website runs the same files. `src/index.js` is what other programs import, and `src/index.d.ts` describes it. `bin/` holds the command, `site/` the website and `scripts/` the build. Please open an issue before a large change.
+
+## Make a release
+
+This part is for maintainers. Make a release when there is something new in it, such as a batch of entries or a fix.
+
+1. In `CHANGELOG.md`, name the version and the day, and say in plain words what changed for people who use it. Thank everyone whose work is in it by their GitHub name.
+2. Put the same version in `package.json` with `npm version <version> --no-git-tag-version`. New entries and fixes raise the last number. New options raise the middle one. So does anything that could break another program, until version 1.0.0.
+3. Merge both, then push a tag such as `v0.1.1`. GitHub runs the tests and publishes the release with the changelog text, `entries.json` and the package.
