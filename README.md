@@ -84,9 +84,9 @@ You don't write any commands. The tool makes them from the service's name.
 - **What your computer depends on.** A program that you installed may need a service that most people don't.
 - **Whether the steps work on your version.** GitHub's Windows Server and Ubuntu machines turn the services that they have off and on again with every change. Your computer may behave differently, so please [tell us](../../issues/new/choose) how it went.
 
-## How it was made
+## If an answer is wrong
 
-Each entry links to an official page and shows the day it was checked. If you find a wrong answer, please [report it](../../issues/new/choose).
+Every entry links to an official page and shows the day it was checked. If you find a wrong answer, please [report it](../../issues/new/choose).
 
 ## License
 
