@@ -15,6 +15,7 @@
     "build": "node scripts/build.js",
     "check": "node scripts/check.js",
     "test": "npm run build && node --test",
+    "start": "node scripts/serve.js",
     "prepare": "npm run build"
   },
   "keywords": ["process", "task manager", "activity monitor", "services", "cli", "windows", "macos", "linux"],

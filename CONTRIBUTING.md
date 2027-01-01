@@ -87,7 +87,28 @@ Please contribute as yourself, from one account. We merge work that a person sta
 
 ## Change the code
 
-`src/lookup.js` finds the entry, `src/check.js` holds the rules for an entry, and `src/steps.js` writes the commands. The website runs the same files. `scripts/claims.js` answers `/take` and `/drop`. `src/index.js` is what other programs import, and `src/index.d.ts` describes it. `bin/` holds the command, `site/` the website and `scripts/` the build. Please open an issue before a large change.
+The [open tasks](https://matrixlolz.github.io/canistopit/tasks/) include some for the command and the website. You need Node.js 20 or newer, and nothing else has to be set up.
+
+1. Fork and clone the project, then run `npm install`.
+2. Make your change. To see the command, run `node bin/canistopit.js cupsd`. To see the website, run `npm start`, open the address that it prints, and reload the page after each change.
+3. Add a test for it in `test/`. The file names say what each one covers, and most tests are a few lines long.
+4. Run `npm test`, then open a pull request that says what people will notice. Put a picture in it if the website looks different.
+
+Where things are:
+
+| Place | What it does |
+| --- | --- |
+| `bin/canistopit.js` | the command and its options |
+| `src/lookup.js` | finds the entry for a name |
+| `src/render.js` | prints the answer in the terminal |
+| `src/running.js` | reads the list of running programs |
+| `src/steps.js` | writes the commands that turn a service off and on |
+| `src/check.js` | the rules for an entry |
+| `src/index.js`, `src/index.d.ts` | what other programs import, and its types |
+| `site/`, `scripts/pages.js` | the website, and the page for each entry |
+| `scripts/claims.js` | answers `/take` and `/drop` |
+
+The website runs most files in `src/` too, so only `running.js` may use things that come with Node.js, such as `node:fs`. Please keep to plain JavaScript and the one package that is there already. Open an issue before a large change, so that nobody's work is wasted.
 
 ## Make a release
 
