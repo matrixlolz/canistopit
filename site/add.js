@@ -1,5 +1,6 @@
 import { check } from './check.js';
 import { draft, githubUrl, toYaml } from './draft.js';
+import { REPO } from './links.js';
 
 const form = document.querySelector('#entry');
 const problems = document.querySelector('#problems');
@@ -73,6 +74,18 @@ form.addEventListener('submit', (event) => {
   window.open(githubUrl(system, entry), '_blank', 'noopener');
 });
 
-const asked = decodeURIComponent(location.hash.slice(1));
-if (/^[\w.+-]{1,60}$/.test(asked)) form.elements.process.value = asked;
+// "#spoolsv.exe" fills in one name. A starter issue fills in more: "#system=windows&name=…&issue=12".
+const hash = location.hash.slice(1);
+const given = new URLSearchParams(hash.includes('=') ? hash : { process: decodeURIComponent(hash) });
+for (const field of ['system', 'name', 'process', 'service', 'url']) {
+  const value = given.get(field);
+  if (value && value.length <= 300 && (field !== 'process' || /^[\w.+-]{1,60}$/.test(value))) form.elements[field].value = value;
+}
+const issue = given.get('issue');
+if (/^\d{1,6}$/.test(issue ?? '')) {
+  const note = document.querySelector('#issue');
+  note.hidden = false;
+  note.querySelector('a').href = `${REPO}/issues/${issue}`;
+  note.querySelector('a').textContent = `issue #${issue}`;
+}
 update();

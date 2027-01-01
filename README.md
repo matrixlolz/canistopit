@@ -59,7 +59,7 @@ Add `--system windows`, `macos` or `linux` to ask about another computer, and `-
 
 ## Add a process
 
-You don't need to write code. Pick a [good first issue](https://github.com/matrixlolz/canistopit/labels/good%20first%20issue), or any program that you know, and [fill in the form](https://matrixlolz.github.io/canistopit/add/). It writes the file and opens it on GitHub, where you send it as a pull request.
+You don't need to write code. Pick an [open task](https://matrixlolz.github.io/canistopit/tasks/), or any program that you know, and [fill in the form](https://matrixlolz.github.io/canistopit/add/). It writes the file and opens it on GitHub, where you send it as a pull request.
 
 This is all of the entry for ModemManager:
 

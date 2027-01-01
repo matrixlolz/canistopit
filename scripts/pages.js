@@ -35,7 +35,7 @@ function page(e, entries) {
 <body>
 <header>
   <a class="name" href="../../">canistopit</a>
-  <nav><a href="../../add/">Add a process</a> <a href="${REPO}">GitHub</a></nav>
+  <nav><a href="../../tasks/">Open tasks</a> <a href="../../add/">Add a process</a> <a href="${REPO}">GitHub</a></nav>
 </header>
 <main>
   <p class="where">${esc(e.name)} on ${SYSTEM[e.system]}</p>
@@ -45,6 +45,7 @@ function page(e, entries) {
 ${e.process.length > 1 ? `  <p class="hint">This answer covers ${e.process.map((x) => `<code>${esc(x)}</code>`).join(', ')}.</p>\n` : ''}${fact('If you stop it:', e.if_stopped)}${fact('Try this first:', e.try_first)}${fact('Good to know:', e.note)}${s ? `${s.where ? `  <p class="hint">${esc(s.where)}</p>\n` : ''}${s.before ? block('Before you start', [s.before]) : ''}${block('Turn it off', s.off)}${block('Turn it back on', s.on)}` : ''}${others.length ? `  <h2>Services that can run inside it</h2>\n  <ul class="links">${others.map((o) => link(o, '../../')).join('')}</ul>\n` : ''}  <h2>Where this comes from</h2>
   <ul class="sources">${e.sources.map((src) => `<li><a href="${esc(src.url)}">${esc(src.says)}</a></li>`).join('')}</ul>
   <p class="hint">Checked ${esc(e.checked)}. ${esc(FAKE)} <a href="${REPO}/issues/new/choose">Report a wrong answer</a> or <a href="${REPO}/edit/main/entries/${e.id}.yaml">improve it</a>.</p>
+  <p class="hint">Volunteers write these answers. <a href="../../tasks/">Write one yourself</a>, with no code.</p>
 </main>
 </body>
 </html>
@@ -57,7 +58,7 @@ export function pages(entries, index) {
   if (!index.includes('<!-- list -->')) throw new Error('site/index.html has lost its <!-- list --> line');
   return [
     ['index.html', index.replace('<!-- list -->', () => list)],
-    ['sitemap.txt', `${[SITE, `${SITE}add/`, ...entries.map((e) => `${SITE}${e.id}/`)].join('\n')}\n`],
+    ['sitemap.txt', `${[SITE, `${SITE}add/`, `${SITE}tasks/`, ...entries.map((e) => `${SITE}${e.id}/`)].join('\n')}\n`],
     ...entries.map((e) => [`${e.id}/index.html`, page(e, entries)]),
   ];
 }

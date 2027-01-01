@@ -1,0 +1,28 @@
+# Gives a starter issue to the person who asks for it, and frees it again after a week without a pull request
+name: claims
+on:
+  issue_comment:
+    types: [created]
+  schedule:
+    - cron: '40 5 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+  pull-requests: read
+concurrency: claims
+jobs:
+  claims:
+    if: ${{ github.event_name != 'issue_comment' || !github.event.issue.pull_request }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/claims.js
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

@@ -4,12 +4,12 @@ The most useful thing you can add is an entry: one YAML file that says whether p
 
 ## Add an entry
 
-1. **Pick a process.** The [good first issues](../../labels/good%20first%20issue) each name one and link its official page. Leave a comment on an issue to take it. They are for people who are new here, so please take one and leave the rest for others. [WANTED.md](WANTED.md) has more, and `npx github:matrixlolz/canistopit --missing` lists what runs on your computer without an entry.
-2. **Read the maker's own page or manual about it.** Forums, blogs and process websites don't count.
+1. **Pick a process.** The [open tasks](https://matrixlolz.github.io/canistopit/tasks/) each name one and link its official page. Comment `/take` on the issue and it's yours. They are for people who are new here, so you can have one at a time. [WANTED.md](WANTED.md) has more, and `npx github:matrixlolz/canistopit --missing` lists what runs on your computer without an entry.
+2. **Read the maker's own page or manual about it.** Forums, blogs and process websites don't count. For macOS, Apple publishes the manuals of many background programs with its [open source code](https://github.com/apple-oss-distributions).
 3. **[Fill in the form](https://matrixlolz.github.io/canistopit/add/).** It tells you what is missing, writes the file, and opens it on GitHub.
 4. **Send it from GitHub.** Press **Commit changes**, then **Propose changes**, then **Create pull request**. GitHub makes your own copy of the project along the way.
 
-If you took an issue and there is no pull request after a week, someone else can have it. You can always pick another.
+If you took an issue and there is no pull request after a week, it is free for someone else. Write `/drop` to give it back sooner. You can always pick another.
 
 On your first pull request, GitHub holds the checks until a maintainer starts them. That happens to everyone and says nothing about your change. If a check finds a problem, it shows the message on the file in your pull request. Edit the file there, and the checks run again.
 
@@ -87,7 +87,7 @@ Please contribute as yourself, from one account. We merge work that a person sta
 
 ## Change the code
 
-`src/lookup.js` finds the entry, `src/check.js` holds the rules for an entry, and `src/steps.js` writes the commands. The website runs the same files. `src/index.js` is what other programs import, and `src/index.d.ts` describes it. `bin/` holds the command, `site/` the website and `scripts/` the build. Please open an issue before a large change.
+`src/lookup.js` finds the entry, `src/check.js` holds the rules for an entry, and `src/steps.js` writes the commands. The website runs the same files. `scripts/claims.js` answers `/take` and `/drop`. `src/index.js` is what other programs import, and `src/index.d.ts` describes it. `bin/` holds the command, `site/` the website and `scripts/` the build. Please open an issue before a large change.
 
 ## Make a release
 

@@ -65,3 +65,10 @@ test('mistakes in the file get a plain message', () => {
   assert.match(problems({ checked: '2026-13-45' }), /"checked"/);
   assert.match(check([good, { ...good, id: 'windows/again' }], rules, '2027-01-01').join(), /already in entries\/windows\/example/);
 });
+
+test("Apple's own code counts as official, and other GitHub pages don't", () => {
+  const mac = (url) => problems({ system: 'macos', process: ['notifyd'], service: undefined, start: undefined, stop: 'no', sources: [{ url, says: 'It passes notifications between programs.' }] });
+  assert.equal(mac('https://github.com/apple-oss-distributions/Libnotify/blob/main/notifyd/notifyd.8'), '');
+  assert.match(mac('https://github.com/apple-oss-distributions-copy/Libnotify'), /not in rules\/sources\.yaml/);
+  assert.match(mac('https://github.com/someone/notifyd'), /not in rules\/sources\.yaml/);
+});

@@ -1,6 +1,6 @@
 # Wanted entries
 
-Pick any of these, or something else that you know. Search the [issues](../../issues) first, in case someone has started on it.
+Pick any of these, or something else that you know. Search the [issues](../../issues) first, in case someone has started on it. For a task with everything linked, see the [open tasks](https://matrixlolz.github.io/canistopit/tasks/).
 
 ## Windows services
 
@@ -33,7 +33,15 @@ You need to find the maker's page for these:
 
 ## macOS
 
-Apple writes little about its background programs, so finding a source is the hard part:
+Apple's support pages say little about background programs. Apple does publish its manuals for many of them together with its [open source code](https://github.com/apple-oss-distributions), and those count as an official page. These have one:
+
+- [`newsyslog`](https://github.com/apple-oss-distributions/syslog/blob/main/newsyslog/newsyslog.8)
+- [`aslmanager`](https://github.com/apple-oss-distributions/syslog/blob/main/aslmanager.tproj/aslmanager.8)
+- [`auditd`](https://github.com/apple-oss-distributions/OpenBSM/blob/main/openbsm/bin/auditd/auditd.8)
+- [`CloudKeychainProxy`](https://github.com/apple-oss-distributions/Security/blob/main/keychain/SecureObjectSync/CloudKeychainProxy/CloudKeychainProxy.8)
+- [`gssd`](https://github.com/apple-oss-distributions/gssd/blob/main/gssd.8)
+
+For these, finding Apple's own page is the hard part:
 
 - `WindowServer`
 - `coreaudiod`
@@ -41,7 +49,6 @@ Apple writes little about its background programs, so finding a source is the ha
 - `photoanalysisd`
 - `backupd` (Time Machine)
 - `softwareupdated`
-- `trustd`
 
 ## Linux
 
