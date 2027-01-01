@@ -16,19 +16,21 @@ export const isHosted = (e) => Boolean(e.service) && e.process.some((p) => norma
 /** What people see in their task manager: the program, or the service when the program is only a host. */
 export const shownAs = (e) => (isHosted(e) ? e.service : e.process[0]);
 
-const names = (e) => [
+/** Normalized names that can answer a lookup, including the display name. */
+export const names = (e) => [
   ...(isHosted(e) ? [] : e.process), ...(e.service ? [e.service] : []), ...(e.units ?? []).map((u) => u.replace(/\.\w+$/, '')), ...(e.aliases ?? []), e.name,
 ].map(normalize);
 
 // Linux cuts process names after 15 characters, so "systemd-journald" shows up as "systemd-journal".
-const sameName = (query, key, e) => key === query || (e.system === 'linux' && query.length === 15 && key.startsWith(query));
+/** Every lookup key for a normalized name (Linux also exposes a 15-character prefix). */
+export const keysForName = (key, system) => system === 'linux' && key.length > 15 ? [key, key.slice(0, 15)] : [key];
 
 /** Entries for one name. The given system's own entries come first. */
 export function find(query, entries, system) {
   const q = normalize(query);
   if (!q) return [];
   return entries
-    .filter((e) => names(e).some((key) => sameName(q, key, e)))
+    .filter((e) => names(e).some((key) => keysForName(key, e.system).includes(q)))
     .sort((a, b) => (b.system === system) - (a.system === system));
 }
 

@@ -1,4 +1,9 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { cpSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 import { check } from '../src/check.js';
 import { load, loadRules } from '../scripts/load.js';
@@ -23,6 +28,48 @@ test('protected processes can only say no', () => {
   assert.match(problems({ service: 'wuauserv' }), /protected list/);
   assert.match(problems({ aliases: ['WinDefend'] }), /protected list/);
   assert.match(problems({ service: undefined, start: undefined, system: 'linux', units: ['dbus-daemon.service'] }), /protected list/);
+});
+
+test('protected lookup keys also include display names, hosted aliases and Linux prefixes', () => {
+  assert.match(problems({ name: 'lsass.exe' }), /protected list/);
+  assert.match(problems({ process: ['svchost.exe'], aliases: ['svchost'] }), /protected list/);
+  assert.match(problems({ process: ['svchost.exe'], name: 'Service Host', aliases: ['svchost.exe'] }), /protected list/);
+  assert.match(problems({
+    system: 'linux', name: 'Synthetic prefix', process: ['systemd-journal-fixture'], service: undefined, start: undefined,
+    turn_off: ['Close the fixture.'], turn_on: ['Reopen the fixture.'], sources: [{ url: 'https://ubuntu.com/', says: 'Synthetic validation test only.' }],
+  }), /protected list/);
+  // A genuine hosted service's distinct process/service and display name still work.
+  assert.equal(problems({ process: ['svchost.exe'] }), '');
+});
+
+test('two entries cannot answer the same display name or Linux truncated name', () => {
+  const second = { ...good, id: 'windows/second', process: ['second.exe'], service: 'Second', name: good.name };
+  assert.match(check([good, second], rules, '2027-01-01').join('\n'), /already in entries/);
+  const linux = { ...good, system: 'linux', id: 'linux/first', name: 'First fixture', process: ['syntheticprefix-one'], service: undefined, start: undefined,
+    turn_off: ['Close the fixture.'], turn_on: ['Reopen the fixture.'], sources: [{ url: 'https://ubuntu.com/', says: 'Synthetic validation test only.' }] };
+  const other = { ...linux, id: 'linux/second', name: 'Second fixture', process: ['syntheticprefix-two'] };
+  assert.match(check([linux, other], rules, '2027-01-01').join('\n'), /already in entries/);
+});
+
+test('the checker subprocess refuses entries that could give protected lookups a stoppable answer', (t) => {
+  const root = fileURLToPath(new URL('..', import.meta.url));
+  const fixture = mkdtempSync(join(tmpdir(), 'canistopit-protected-'));
+  t.after(() => rmSync(fixture, { recursive: true, force: true }));
+  for (const part of ['entries', 'rules', 'src', 'scripts/check.js', 'scripts/load.js', 'package.json', 'node_modules/yaml']) {
+    cpSync(join(root, part), join(fixture, part), { recursive: true });
+  }
+  const base = { ...good, name: 'Synthetic fixture', process: ['synthetic-probe.exe'], what: 'Synthetic validation fixture only.',
+    if_stopped: 'No actual process is changed.', sources: [{ url: 'https://learn.microsoft.com/en-us/windows/', says: 'Synthetic validation test only.' }] };
+  const { id, system, ...entry } = base;
+  const cases = [
+    ['windows/synthetic-protected-name', { ...entry, name: 'lsass.exe', service: undefined, start: undefined, turn_off: ['Close the fixture.'], turn_on: ['Reopen the fixture.'] }],
+    ['windows/synthetic-host-alias', { ...entry, process: ['svchost.exe'], service: 'SyntheticProbe', aliases: ['svchost'] }],
+    ['linux/synthetic-prefix', { ...entry, process: ['systemd-journal-fixture'], service: undefined, start: undefined, turn_off: ['Close the fixture.'], turn_on: ['Reopen the fixture.'], sources: [{ url: 'https://ubuntu.com/', says: 'Synthetic validation test only.' }] }],
+  ];
+  for (const [name, value] of cases) writeFileSync(join(fixture, 'entries', `${name}.yaml`), JSON.stringify(value));
+  const result = spawnSync(process.execPath, [join(fixture, 'scripts/check.js')], { encoding: 'utf8' });
+  assert.equal(result.status, 1);
+  for (const [name] of cases) assert.ok(result.stderr.includes(`entries/${name}.yaml:`) && result.stderr.split('\n').some((line) => line.startsWith(`entries/${name}.yaml:`) && line.includes('protected list')), result.stderr);
 });
 
 test('a service inside svchost.exe can say depends, but svchost.exe itself cannot', () => {
