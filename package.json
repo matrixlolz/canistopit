@@ -1,6 +1,6 @@
 {
   "name": "canistopit",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Can I stop this process? A checked answer, what you lose, and how to turn it back on.",
   "type": "module",
   "bin": {

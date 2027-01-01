@@ -2,9 +2,11 @@
 
 What changed for people who use canistopit. The newest version is on top.
 
-## Not released yet
+## 0.1.2 (2027-01-01)
 
-- The form shows how your page will look while you fill it in.
+- The checks are stricter: an entry can't call a protected process stoppable under its display name, another name for it, or the shortened name that Linux shows.
+- The form for a new entry shows how the page will look while you fill it in.
+- You can fill in the form while it loads, and try again without losing your answers if loading fails.
 - A page can name the people who wrote it. Put your GitHub name in the form, or in `by` in the file.
 - Sharing a link to the website shows a picture, and search engines hear about new pages at once.
 
