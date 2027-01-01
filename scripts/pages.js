@@ -8,6 +8,10 @@ export const esc = (s) => String(s).replace(/[&<>"'`]/g, (c) => `&#${c.charCodeA
 // Text between backticks becomes <code>
 const rich = (s) => s.split('`').map((part, i) => (i % 2 ? `<code>${esc(part)}</code>` : esc(part))).join('');
 
+// What a chat or a social site shows when someone shares the page
+const share = (title, text, path) => Object.entries({ title, description: text, type: 'website', url: `${SITE}${path}`, image: `${SITE}card.png` })
+  .map(([k, v]) => `<meta property="og:${k}" content="${esc(v)}">`).concat('<meta name="twitter:card" content="summary_large_image">').join('\n');
+
 const link = (e, up) => `<li><a href="${up}${e.id}/"><span class="dot ${e.stop}" aria-hidden="true"></span>${esc(e.name)} <span class="proc">${esc(shownAs(e))}</span></a></li>`;
 
 function block(title, list) {
@@ -18,6 +22,7 @@ function block(title, list) {
 
 function page(e, entries) {
   const heading = `Can I stop ${shownAs(e)}?`;
+  const short = `${VERDICT[e.stop]}. ${e.what}`.replaceAll('`', '');
   const s = steps(e);
   const others = e.id === 'windows/service-host' ? entries.filter(isHosted) : [];
   const fact = (label, text) => (text ? `  <p><strong>${label}</strong> ${rich(text)}</p>\n` : '');
@@ -27,8 +32,9 @@ function page(e, entries) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(heading)} ${esc(e.name)} on ${SYSTEM[e.system]}</title>
-<meta name="description" content="${esc(`${VERDICT[e.stop]}. ${e.what}`.replaceAll('`', ''))}">
+<meta name="description" content="${esc(short)}">
 <link rel="canonical" href="${SITE}${e.id}/">
+${share(heading, short, `${e.id}/`)}
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='%231f4fa8'/%3E%3Crect x='5' y='5' width='6' height='6' rx='1' fill='white'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../../style.css">
 </head>
@@ -52,13 +58,23 @@ ${e.process.length > 1 ? `  <p class="hint">This answer covers ${e.process.map((
 `;
 }
 
+/** Every page, with the day its answer was last checked, for search engines. */
+function sitemap(entries) {
+  const url = (path, day) => `<url><loc>${esc(`${SITE}${path}`)}</loc>${day ? `<lastmod>${day}</lastmod>` : ''}</url>`;
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${[url(''), url('add/'), url('tasks/'), ...entries.map((e) => url(`${e.id}/`, e.checked))].join('\n')}
+</urlset>
+`;
+}
+
 /** Returns [path, contents] for every generated file. `index` is site/index.html. */
 export function pages(entries, index) {
   const list = Object.entries(SYSTEM).map(([id, title]) => `<h3>${title}</h3>\n<ul class="links">${entries.filter((e) => e.system === id).sort((a, b) => a.name.localeCompare(b.name)).map((e) => link(e, '')).join('')}</ul>`).join('\n');
   if (!index.includes('<!-- list -->')) throw new Error('site/index.html has lost its <!-- list --> line');
   return [
     ['index.html', index.replace('<!-- list -->', () => list)],
-    ['sitemap.txt', `${[SITE, `${SITE}add/`, `${SITE}tasks/`, ...entries.map((e) => `${SITE}${e.id}/`)].join('\n')}\n`],
+    ['sitemap.xml', sitemap(entries)],
     ...entries.map((e) => [`${e.id}/index.html`, page(e, entries)]),
   ];
 }

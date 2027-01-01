@@ -26,5 +26,9 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist/site
+      # What the website says now, to see afterwards which pages changed
+      - run: curl -fsS https://matrixlolz.github.io/canistopit/entries.json -o "$RUNNER_TEMP/before.json" || true
       - id: deploy
         uses: actions/deploy-pages@v4
+      - if: ${{ github.repository == 'matrixlolz/canistopit' }}
+        run: node scripts/tell-search-engines.js "$RUNNER_TEMP/before.json"

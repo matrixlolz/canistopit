@@ -1,5 +1,7 @@
 # canistopit
 
+![Three answers: yes, you can stop SearchHost.exe. You can stop spoolsv.exe if you don't use it. Leave RuntimeBroker.exe running.](site/card.png)
+
 **Can I stop this process?** Look up a name from Task Manager, Activity Monitor or `top`, and get a checked answer.
 
 [Look one up on the website](https://matrixlolz.github.io/canistopit/), or use the command:

@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const SITE = fileURLToPath(new URL('../dist/site', import.meta.url));
 const BUILD = fileURLToPath(new URL('build.js', import.meta.url));
-const TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.txt': 'text/plain' };
+const TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.txt': 'text/plain', '.xml': 'application/xml', '.png': 'image/png' };
 
 createServer(async (request, response) => {
   const send = (status, type, body) => response.writeHead(status, { 'content-type': `${type}; charset=utf-8`, 'cache-control': 'no-store' }).end(body);
