@@ -1,6 +1,6 @@
 // The rules for an entry. A wrong "you can stop it" could break someone's computer, so they are strict.
 // No Node APIs here: the form on the website runs this same file.
-import { isHosted, normalize } from './lookup.js';
+import { isHosted, keysForName, names, normalize } from './lookup.js';
 
 const FIELDS = {
   name: 'text', process: 'list', service: 'text', start: 'text', units: 'list', aliases: 'list', what: 'text', stop: 'text', if_stopped: 'text',
@@ -41,9 +41,13 @@ export function check(entries, rules, today = new Date().toISOString().slice(0, 
 
     // The answer
     if (!['yes', 'depends', 'no'].includes(e.stop)) bad('"stop" must be yes, depends or no');
-    const all = [...e.process, e.service, ...(e.units ?? []).map((u) => u.replace(/\.\w+$/, '')), ...(e.aliases ?? [])].filter(Boolean);
-    const own = isHosted(e) ? all.filter((n) => normalize(n) !== 'svchost') : all;
-    const locked = own.filter((n) => (rules.protected[e.system] ?? []).some((p) => normalize(p) === normalize(n)));
+    // Validate every name lookup can match, plus the actual process names. Only the
+    // svchost.exe process of a hosted service is exempt: its aliases and display
+    // name can still match the host itself and must not receive a stoppable answer.
+    const processNames = e.process.map(normalize).filter((n) => !isHosted(e) || n !== 'svchost');
+    const own = new Set([...names(e), ...processNames].flatMap((n) => keysForName(n, e.system)));
+    const protectedKeys = new Set((rules.protected[e.system] ?? []).flatMap((p) => keysForName(normalize(p), e.system)));
+    const locked = [...own].filter((n) => protectedKeys.has(n));
     if (locked.length && e.stop !== 'no') bad(`${locked.join(', ')} is on the protected list, so "stop" must be no`);
 
     // The way off and back on
@@ -84,7 +88,7 @@ export function check(entries, rules, today = new Date().toISOString().slice(0, 
     }
     if (!/^\d{4}-\d{2}-\d{2}$/.test(e.checked) || Number.isNaN(Date.parse(e.checked)) || e.checked > today) bad('"checked" must be the day you read the source, such as 2026-12-31');
 
-    for (const n of new Set(own.map(normalize))) {
+    for (const n of own) {
       const key = `${e.system}/${n}`;
       if (seen.has(key)) bad(`${n} is already in entries/${seen.get(key)}.yaml`);
       else seen.set(key, e.id);

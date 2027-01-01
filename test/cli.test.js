@@ -57,6 +57,22 @@ test('the command answers, and uses its exit codes', () => {
   assert.equal(JSON.parse(cli('--list', '--json').stdout).length, entries.length);
 });
 
+test('protected process lookups only report leave-running answers', () => {
+  for (const [name, system, id] of [
+    ['lsass.exe', 'windows', 'windows/lsass'],
+    ['svchost.exe', 'windows', 'windows/service-host'],
+    ['systemd-journal', 'linux', 'linux/systemd-journald']
+  ]) {
+    const result = cli('--json', '--system', system, name);
+    assert.equal(result.status, 0, result.stderr);
+    const answers = JSON.parse(result.stdout);
+    assert.deepEqual(answers.map(({ id, stop }) => ({ id, stop })), [{ id, stop: 'no' }]);
+  }
+  const hosted = cli('--json', '--system', 'windows', 'SysMain');
+  assert.equal(hosted.status, 0);
+  assert.deepEqual(JSON.parse(hosted.stdout).map(({ id }) => id), ['windows/sysmain']);
+});
+
 test('it reads what is running on this computer', { skip: !['linux', 'darwin', 'win32'].includes(process.platform) }, () => {
   const { known, unknown } = JSON.parse(cli('--running', '--json').stdout);
   assert.ok(known.length + unknown.length > 0);
