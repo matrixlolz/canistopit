@@ -4,15 +4,64 @@ import { REPO } from './links.js';
 
 const form = document.querySelector('#entry');
 const problems = document.querySelector('#problems');
+const status = document.querySelector('#load-status');
+const retry = document.querySelector('#retry-validation');
+const submit = document.querySelector('#continue');
 const LABEL = {
   name: 'What people call it', process: 'The name that the task manager shows', what: 'What it does', stop: 'Can people stop it?', if_stopped: 'What stops working without it',
   sources: "The maker's own page, and what it says", service: 'Service name', start: 'Startup type', units: 'systemd units', turn_off: 'How to turn it off', turn_on: 'How to turn it back on', note: 'Anything else', says: 'What that page says',
 };
 const FIRST = { sources: 'url' };
 
-const [{ entries }, rules] = await Promise.all(['../entries.json', '../rules.json'].map(async (f) => (await fetch(f)).json()));
 const today = new Date().toISOString().slice(0, 10);
+let entries = null;
+let rules = null;
+let loading = false;
 let pressed = false;
+
+async function readJson(file) {
+  const response = await fetch(file);
+  if (!response.ok) throw new Error(`Could not load ${file}`);
+  return response.json();
+}
+
+// Missing rules must not accidentally make a protected process look stoppable.
+function validData(catalog, nextRules) {
+  const systems = ['windows', 'macos', 'linux'];
+  const strings = (list) => Array.isArray(list) && list.every((v) => typeof v === 'string' && v.trim());
+  return Array.isArray(catalog?.entries) && catalog.entries.length > 0 &&
+    catalog.entries.every((e) => e && typeof e.id === 'string' && e.id && systems.includes(e.system)) &&
+    strings(nextRules?.commands) && strings(nextRules?.sources?.not_these) && nextRules.sources.not_these.length > 0 &&
+    systems.every((system) => strings(nextRules?.protected?.[system]) && nextRules.protected[system].length > 0 &&
+      strings(nextRules?.sources?.[system]) && nextRules.sources[system].length > 0) &&
+    check(catalog.entries, nextRules, today).length === 0;
+}
+
+async function loadValidation() {
+  if (loading) return;
+  loading = true;
+  entries = null;
+  rules = null;
+  submit.disabled = true;
+  retry.hidden = true;
+  status.textContent = 'Loading the entries and rules. You can fill this in while you wait.';
+  try {
+    const [catalog, nextRules] = await Promise.all(['../entries.json', '../rules.json'].map(readJson));
+    if (!validData(catalog, nextRules)) throw new Error('The validation data is incomplete');
+    entries = catalog.entries;
+    rules = nextRules;
+    update();
+    status.textContent = 'Ready to check your entry.';
+    submit.disabled = false;
+  } catch {
+    entries = null;
+    rules = null;
+    status.textContent = 'Could not load the entries and rules. Your answers are still here. Try loading again or use the contribution guide below.';
+    retry.hidden = false;
+  } finally {
+    loading = false;
+  }
+}
 
 const answers = () => Object.fromEntries(new FormData(form));
 
@@ -40,8 +89,8 @@ function update() {
   document.querySelector('#by-hand').hidden = Boolean((now.system === 'windows' && now.service) || (now.system === 'linux' && now.units));
   const entry = draft(now, today);
   document.querySelector('#file').textContent = toYaml(entry);
-  const list = wrong(entry, now.system);
-  if (pressed) {
+  const list = entries ? wrong(entry, now.system) : [];
+  if (pressed && entries) {
     problems.replaceChildren(...(list.length ? [Object.assign(document.createElement('p'), { textContent: list.length === 1 ? 'One thing is left:' : `${list.length} things are left:` }), Object.assign(document.createElement('ul'), {})] : []));
     for (const { field, text } of list) {
       const target = form.elements[FIRST[field] ?? field];
@@ -62,6 +111,7 @@ let warned = '';
 form.addEventListener('input', update);
 form.addEventListener('submit', (event) => {
   event.preventDefault();
+  if (loading || !entries) return;
   pressed = true;
   const { entry, list, system } = update();
   // A site that isn't listed yet is fine when it is the maker's own, so the second press goes on
@@ -74,12 +124,19 @@ form.addEventListener('submit', (event) => {
   window.open(githubUrl(system, entry), '_blank', 'noopener');
 });
 
+// Install the handlers before either request. HTML also starts with a disabled
+// submit button in case this module itself cannot load.
+retry.addEventListener('click', loadValidation);
+
 // "#spoolsv.exe" fills in one name. A starter issue fills in more: "#system=windows&name=…&issue=12".
 const hash = location.hash.slice(1);
-const given = new URLSearchParams(hash.includes('=') ? hash : { process: decodeURIComponent(hash) });
+let given = new URLSearchParams();
+try { given = new URLSearchParams(hash.includes('=') ? hash : { process: decodeURIComponent(hash) }); }
+catch { /* Ignore a malformed legacy link. */ }
 for (const field of ['system', 'name', 'process', 'service', 'url']) {
   const value = given.get(field);
-  if (value && value.length <= 300 && (field !== 'process' || /^[\w.+-]{1,60}$/.test(value))) form.elements[field].value = value;
+  if (value && value.length <= 300 && (field !== 'process' || /^[\w.+-]{1,60}$/.test(value)) &&
+      (field !== 'system' || ['windows', 'macos', 'linux'].includes(value))) form.elements[field].value = value;
 }
 const issue = given.get('issue');
 if (/^\d{1,6}$/.test(issue ?? '')) {
@@ -89,3 +146,4 @@ if (/^\d{1,6}$/.test(issue ?? '')) {
   note.querySelector('a').textContent = `issue #${issue}`;
 }
 update();
+loadValidation();

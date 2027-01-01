@@ -86,7 +86,10 @@
     <textarea id="note" name="note" rows="2" maxlength="260"></textarea>
 
     <div id="problems" role="alert"></div>
-    <button type="submit">Continue on GitHub</button>
+    <p id="load-status" class="hint" role="status">Loading the entries and rules. You can fill this in while you wait.</p>
+    <button id="retry-validation" type="button" class="plain" hidden>Try loading again</button>
+    <button id="continue" type="submit" disabled>Continue on GitHub</button>
+    <p class="hint">If the form cannot load, you can use the <a href="https://github.com/matrixlolz/canistopit/blob/main/CONTRIBUTING.md">contribution guide</a> instead.</p>
     <p class="hint">GitHub opens in a new tab with the file filled in. Press <strong>Commit changes</strong>, then <strong>Propose changes</strong>, then <strong>Create pull request</strong>. Nothing is sent before that.</p>
     <details>
       <summary>See the file</summary>
