@@ -6,7 +6,7 @@ The most useful thing you can add is an entry: one YAML file that says whether p
 
 1. **Pick a process.** The [open tasks](https://matrixlolz.github.io/canistopit/tasks/) each name one and link its official page. Comment `/take` on the issue and it's yours. They are for people who are new here, so you can have one at a time. [WANTED.md](WANTED.md) has more, and `npx github:matrixlolz/canistopit --missing` lists what runs on your computer without an entry.
 2. **Read the maker's own page or manual about it.** Forums, blogs and process websites don't count. For macOS, Apple publishes the manuals of many background programs with its [open source code](https://github.com/apple-oss-distributions).
-3. **[Fill in the form](https://matrixlolz.github.io/canistopit/add/).** It tells you what is missing, writes the file, and opens it on GitHub.
+3. **[Fill in the form](https://matrixlolz.github.io/canistopit/add/).** It tells you what is missing, shows how the page will look, writes the file, and opens it on GitHub. Add your GitHub name there if you want the page to name you.
 4. **Send it from GitHub.** Press **Commit changes**, then **Propose changes**, then **Create pull request**. GitHub makes your own copy of the project along the way.
 
 If you took an issue and there is no pull request after a week, it is free for someone else. Write `/drop` to give it back sooner. You can always pick another.
@@ -42,6 +42,7 @@ node bin/canistopit.js <your process>
 | `try_first` | no | Something gentler to try, such as pausing it |
 | `note` | no | One more thing that people should know |
 | `aliases` | no | Other names that people search for |
+| `by` | no | Your GitHub name, such as `[octocat]`. The page then says that you wrote it |
 
 ### Choose the answer
 

@@ -4,7 +4,7 @@ import { isHosted, normalize } from './lookup.js';
 
 const FIELDS = {
   name: 'text', process: 'list', service: 'text', start: 'text', units: 'list', aliases: 'list', what: 'text', stop: 'text', if_stopped: 'text',
-  try_first: 'text', turn_off: 'list', turn_on: 'list', note: 'text', sources: 'sources', checked: 'text',
+  try_first: 'text', turn_off: 'list', turn_on: 'list', note: 'text', sources: 'sources', checked: 'text', by: 'list',
 };
 const REQUIRED = ['name', 'process', 'what', 'stop', 'if_stopped', 'sources', 'checked'];
 const TEXT = ['what', 'if_stopped', 'try_first', 'note'];
@@ -64,6 +64,7 @@ export function check(entries, rules, today = new Date().toISOString().slice(0, 
     for (const u of e.units ?? []) if (!/^[\w@.-]{1,80}\.(service|socket|path|timer)$/.test(u)) bad(`"${u}" is not a unit name, such as cups.service`);
 
     // The words
+    for (const name of e.by ?? []) if (!/^[a-z\d](-?[a-z\d]){0,38}$/i.test(name)) bad(`"by" must be a GitHub name, such as octocat, not ${name}`);
     for (const k of TEXT) if (e[k]?.length > 260) bad(`"${k}" is too long. Keep it under 260 characters`);
     for (const text of [...TEXT.map((k) => e[k]), ...(e.turn_off ?? []), ...(e.turn_on ?? [])].filter(Boolean)) {
       text.split('`').forEach((part, i) => {

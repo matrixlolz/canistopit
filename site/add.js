@@ -6,7 +6,7 @@ const form = document.querySelector('#entry');
 const problems = document.querySelector('#problems');
 const LABEL = {
   name: 'What people call it', process: 'The name that the task manager shows', what: 'What it does', stop: 'Can people stop it?', if_stopped: 'What stops working without it',
-  sources: "The maker's own page, and what it says", service: 'Service name', start: 'Startup type', units: 'systemd units', turn_off: 'How to turn it off', turn_on: 'How to turn it back on', note: 'Anything else', says: 'What that page says',
+  sources: "The maker's own page, and what it says", service: 'Service name', start: 'Startup type', units: 'systemd units', turn_off: 'How to turn it off', turn_on: 'How to turn it back on', note: 'Anything else', by: 'Your GitHub name', says: 'What that page says',
 };
 const FIRST = { sources: 'url' };
 

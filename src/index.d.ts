@@ -27,6 +27,8 @@ export interface Entry {
   sources: { url: string; says: string }[];
   /** The day someone last compared the entry with its sources, as YYYY-MM-DD */
   checked: string;
+  /** GitHub names of the people who wrote it and wanted to be named */
+  by?: string[];
 }
 
 /** `run` is a command. Without one, `why` is the step itself, in words. */

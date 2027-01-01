@@ -18,6 +18,7 @@ export function draft(answers, today) {
   Object.assign(entry, { what: text('what'), stop, if_stopped: text('if_stopped'), try_first: text('try_first'), note: text('note') });
   entry.sources = text('url') || text('says') ? [{ url: text('url'), says: text('says') }] : undefined;
   entry.checked = today;
+  if (text('by')) entry.by = [text('by').replace(/^@/, '')];
   for (const [k, v] of Object.entries(entry)) if (v === undefined || v === '' || (Array.isArray(v) && !v.length)) delete entry[k];
   return entry;
 }

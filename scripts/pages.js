@@ -51,7 +51,7 @@ ${share(heading, short, `${e.id}/`)}
 ${e.process.length > 1 ? `  <p class="hint">This answer covers ${e.process.map((x) => `<code>${esc(x)}</code>`).join(', ')}.</p>\n` : ''}${fact('If you stop it:', e.if_stopped)}${fact('Try this first:', e.try_first)}${fact('Good to know:', e.note)}${s ? `${s.where ? `  <p class="hint">${esc(s.where)}</p>\n` : ''}${s.before ? block('Before you start', [s.before]) : ''}${block('Turn it off', s.off)}${block('Turn it back on', s.on)}` : ''}${others.length ? `  <h2>Services that can run inside it</h2>\n  <ul class="links">${others.map((o) => link(o, '../../')).join('')}</ul>\n` : ''}  <h2>Where this comes from</h2>
   <ul class="sources">${e.sources.map((src) => `<li><a href="${esc(src.url)}">${esc(src.says)}</a></li>`).join('')}</ul>
   <p class="hint">Checked ${esc(e.checked)}. ${esc(FAKE)} <a href="${REPO}/issues/new/choose">Report a wrong answer</a> or <a href="${REPO}/edit/main/entries/${e.id}.yaml">improve it</a>.</p>
-  <p class="hint">Volunteers write these answers. <a href="../../tasks/">Write one yourself</a>, with no code.</p>
+${e.by ? `  <p class="hint">Written by ${e.by.map((name) => `<a href="https://github.com/${esc(name)}">@${esc(name)}</a>`).join(', ')}.</p>\n` : ''}  <p class="hint">Volunteers write these answers. <a href="../../tasks/">Write one yourself</a>, with no code.</p>
 </main>
 </body>
 </html>

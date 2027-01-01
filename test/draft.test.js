@@ -25,6 +25,13 @@ test('the form writes entries that pass the checks', () => {
   assert.deepEqual(problems({ ...linux, units: '', turn_off: 'Quit it.\nThen: restart.', turn_on: '- Open it' }), []);
 });
 
+test('the form can name the person who writes the entry', () => {
+  assert.deepEqual(draft({ ...service, by: ' @sam-k ' }, '2027-01-01').by, ['sam-k']);
+  assert.equal(draft({ ...service, by: '' }, '2027-01-01').by, undefined);
+  assert.deepEqual(problems({ ...service, by: '007' }), []);
+  for (const by of ['Sam Kim', 'https://github.com/sam', 'sam@example.com', '-sam']) assert.match(problems({ ...service, by }).join(), /must be a GitHub name/, by);
+});
+
 test('whatever people type comes back unchanged from the file', () => {
   for (const text of ['no', '1.0', 'a: b', 'x #y', '- z', "it's \"quoted\"", '[a, b]', '{a}', '*a', '&a', '!a', '%a', '@a', '`a`', 'ends with:', '| a', 'tab\tin it', 'null', 'é 日本']) {
     const entry = draft({ ...service, name: text, process: text.replaceAll(',', ' '), says: text }, '2027-01-01');
