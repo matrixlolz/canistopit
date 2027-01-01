@@ -1,5 +1,6 @@
 // Checks every entry against the rules in src/check.js and rules/
-import { pathToFileURL } from 'node:url';
+import { realpathSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { check } from '../src/check.js';
 import { load, loadRules } from './load.js';
 
@@ -19,4 +20,16 @@ export function loadChecked() {
   return entries;
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) console.log(`${loadChecked().length} entries OK.`);
+// Node resolves symlinks when loading a module, but argv[1] may still contain
+// the symlinked path (for example macOS's /var -> /private/var).
+function isMain() {
+  if (!process.argv[1]) return false;
+  try {
+    return realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    // An inline program can import this module with a non-file argument.
+    return false;
+  }
+}
+
+if (isMain()) console.log(`${loadChecked().length} entries OK.`);

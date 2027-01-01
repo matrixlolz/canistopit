@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { cpSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { test } from 'node:test';
 import { check } from '../src/check.js';
 import { load, loadRules } from '../scripts/load.js';
@@ -53,10 +53,24 @@ test('two entries cannot answer the same display name or Linux truncated name', 
 
 test('the checker subprocess refuses entries that could give protected lookups a stoppable answer', (t) => {
   const root = fileURLToPath(new URL('..', import.meta.url));
-  const fixture = mkdtempSync(join(tmpdir(), 'canistopit-protected-'));
-  t.after(() => rmSync(fixture, { recursive: true, force: true }));
+  const folder = mkdtempSync(join(tmpdir(), 'canistopit-protected-'));
+  t.after(() => rmSync(folder, { recursive: true, force: true }));
+  const fixture = join(folder, 'repo');
   for (const part of ['entries', 'rules', 'src', 'scripts/check.js', 'scripts/load.js', 'package.json', 'node_modules/yaml']) {
     cpSync(join(root, part), join(fixture, part), { recursive: true });
+  }
+  const scripts = [join(fixture, 'scripts/check.js')];
+  // macOS temp directories can be aliases (e.g. /var -> /private/var). Deliberately
+  // invoke the checker through such a path on POSIX rather than relying on the host layout.
+  if (process.platform !== 'win32') {
+    const alias = join(folder, 'linked');
+    symlinkSync(fixture, alias, 'dir');
+    scripts.push(join(alias, 'scripts/check.js'));
+  }
+  for (const script of scripts) {
+    const result = spawnSync(process.execPath, [script], { encoding: 'utf8' });
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /\d+ entries OK\./, script);
   }
   const base = { ...good, name: 'Synthetic fixture', process: ['synthetic-probe.exe'], what: 'Synthetic validation fixture only.',
     if_stopped: 'No actual process is changed.', sources: [{ url: 'https://learn.microsoft.com/en-us/windows/', says: 'Synthetic validation test only.' }] };
@@ -67,9 +81,19 @@ test('the checker subprocess refuses entries that could give protected lookups a
     ['linux/synthetic-prefix', { ...entry, process: ['systemd-journal-fixture'], service: undefined, start: undefined, turn_off: ['Close the fixture.'], turn_on: ['Reopen the fixture.'], sources: [{ url: 'https://ubuntu.com/', says: 'Synthetic validation test only.' }] }],
   ];
   for (const [name, value] of cases) writeFileSync(join(fixture, 'entries', `${name}.yaml`), JSON.stringify(value));
-  const result = spawnSync(process.execPath, [join(fixture, 'scripts/check.js')], { encoding: 'utf8' });
-  assert.equal(result.status, 1);
-  for (const [name] of cases) assert.ok(result.stderr.includes(`entries/${name}.yaml:`) && result.stderr.split('\n').some((line) => line.startsWith(`entries/${name}.yaml:`) && line.includes('protected list')), result.stderr);
+  for (const script of scripts) {
+    const result = spawnSync(process.execPath, [script], { encoding: 'utf8' });
+    assert.equal(result.status, 1, script);
+    for (const [name] of cases) assert.ok(result.stderr.split('\n').some((line) => line.startsWith(`entries/${name}.yaml:`) && line.includes('protected list')), result.stderr);
+  }
+  // Importing loadChecked() is not execution, including when there is no script
+  // in argv[1] or the first argument of an inline program is not a real file.
+  for (const args of [[], [join(folder, 'not-a-file')]]) {
+    const result = spawnSync(process.execPath, ['--input-type=module', '--eval', `import ${JSON.stringify(pathToFileURL(scripts[0]).href)};`, ...args], { encoding: 'utf8' });
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(result.stdout, '');
+    assert.equal(result.stderr, '');
+  }
 });
 
 test('a service inside svchost.exe can say depends, but svchost.exe itself cannot', () => {
