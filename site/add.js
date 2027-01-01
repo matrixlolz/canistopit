@@ -26,6 +26,8 @@ async function readJson(file) {
 }
 
 // Missing rules must not accidentally make a protected process look stoppable.
+// The entries themselves were checked before they went online. Checking them again here would shut out
+// people whose clock is behind, or whose browser still holds the rules from before an update.
 function validData(catalog, nextRules) {
   const systems = ['windows', 'macos', 'linux'];
   const strings = (list) => Array.isArray(list) && list.every((v) => typeof v === 'string' && v.trim());
@@ -33,8 +35,7 @@ function validData(catalog, nextRules) {
     catalog.entries.every((e) => e && typeof e.id === 'string' && e.id && systems.includes(e.system)) &&
     strings(nextRules?.commands) && strings(nextRules?.sources?.not_these) && nextRules.sources.not_these.length > 0 &&
     systems.every((system) => strings(nextRules?.protected?.[system]) && nextRules.protected[system].length > 0 &&
-      strings(nextRules?.sources?.[system]) && nextRules.sources[system].length > 0) &&
-    check(catalog.entries, nextRules, today).length === 0;
+      strings(nextRules?.sources?.[system]) && nextRules.sources[system].length > 0);
 }
 
 async function loadValidation() {

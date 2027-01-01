@@ -156,7 +156,14 @@ test('the add form waits for validation data, retries without losing answers, an
 
   // Separate initialization runs verify old process links, malformed legacy
   // links, and that an invalid structured system leaves the default selected.
-  for (const [i, hash, process] of [[1, '#spoolsv.exe', 'spoolsv.exe'], [2, '#%', ''], [3, '#system=ftp&process=ok.exe', 'ok.exe']]) {
+  // The last two are a computer whose clock is a year behind, and rules that the
+  // browser kept from before an entry with a new official site arrived.
+  const RealDate = Date;
+  t.after(() => { globalThis.Date = RealDate; });
+  class LateDate extends RealDate { constructor(...args) { super(...(args.length ? args : [RealDate.now() - 365 * 24 * 60 * 60 * 1000])); } }
+  const older = { ...rules, sources: { ...rules.sources, windows: rules.sources.windows.slice(0, 1) } };
+  for (const [i, hash, process, clock = RealDate, known = rules] of [[1, '#spoolsv.exe', 'spoolsv.exe'], [2, '#%', ''], [3, '#system=ftp&process=ok.exe', 'ok.exe'], [4, '#late.exe', 'late.exe', LateDate], [5, '#old.exe', 'old.exe', RealDate, older]]) {
+    globalThis.Date = clock;
     globalThis.location.hash = hash;
     form.elements.system.value = 'windows';
     form.elements.process.value = '';
@@ -168,8 +175,8 @@ test('the add form waits for validation data, retries without losing answers, an
     assert.equal(handoffs.length, 1);
     const jobs = pull();
     jobs[0].resolve(json(catalog));
-    jobs[1].resolve(json(rules));
+    jobs[1].resolve(json(known));
     await settle();
-    assert.equal(submit.disabled, false);
+    assert.equal(submit.disabled, false, hash);
   }
 });
