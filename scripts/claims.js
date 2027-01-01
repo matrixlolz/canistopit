@@ -12,9 +12,26 @@ const STARTER = 'good first issue';
 
 /** "take", "drop" or null. */
 export function wish(comment) {
-  const text = comment.trim().replace(/[’`]/g, "'").split('\n').filter((l) => !l.startsWith('>')).join(' ');
-  const command = text.match(/^\/?(take|drop)\b[.! ]*$/i)?.[1] ?? text.match(/(?:^|\s)\/(take|drop)\b/i)?.[1];
-  if (command) return command.toLowerCase();
+  // Ignore quoted replies and fenced examples; mentioning a command is not asking for an assignment.
+  let fence = null;
+  const lines = [];
+  for (const raw of comment.replace(/<!--[\s\S]*?(?:-->|$)/g, '').split(/\r?\n/)) {
+    const line = raw.trim();
+    const marker = line.match(/^(`{3,}|~{3,})/)?.[1];
+    if (fence) {
+      if (marker?.[0] === fence[0] && marker.length >= fence.length && line === marker) fence = null;
+      continue;
+    }
+    if (marker) { fence = marker; continue; }
+    if (!line.startsWith('>') && !/^(?: {4}|\t)/.test(raw)) lines.push(line);
+  }
+  const commands = lines.map((line) => line.match(/^\/(take|drop)$/i)?.[1]).filter(Boolean).map((op) => op.toLowerCase());
+  if (commands.length) return new Set(commands).size === 1 ? commands[0] : null;
+  const text = lines.join(' ').trim().replace(/[’`]/g, "'");
+  // Other mentions of slash commands are not commands, even when they contain polite words.
+  if (/\/(take|drop)\b/i.test(text)) return null;
+  const plainCommand = text.match(/^(take|drop)[.! ]*$/i)?.[1];
+  if (plainCommand) return plainCommand.toLowerCase();
   const asks = /\b(i'd|i would|i'll|i will|i want|i can|i'm|i am|can i|could i|may i|let me|please|happy to|love to|like to)\b/i.test(text)
     && /\b(take|taking|work on|working on|claim|pick up|pick this|assign|do this|do it|try this|handle|tackle|contribute)\b/i.test(text);
   const not = /\b(not|can't|cannot|won't|don't|no longer|unable)\b/i.test(text);
@@ -49,17 +66,28 @@ async function github(path, method = 'GET', body) {
   if (!reply.ok) throw new Error(`${method} ${path}: ${reply.status} ${await reply.text()}`);
   return reply.status === 204 ? null : reply.json();
 }
-const say = (issue, body) => github(`issues/${issue.number}/comments`, 'POST', { body });
+const say = (issue, body, request = github) => request(`issues/${issue.number}/comments`, 'POST', { body });
 
-async function onComment({ issue, comment }) {
+export async function onComment({ issue, comment }, request = github) {
   const user = comment.user.login;
   if (comment.user.type !== 'User' || !wish(comment.body)) return;
-  const fresh = await github(`issues/${issue.number}`); // it may have changed since the comment
-  const others = (await github(`issues?state=open&per_page=100&assignee=${user}`)).filter((i) => !i.pull_request && i.number !== issue.number && has(i, STARTER));
+  const fresh = await request(`issues/${issue.number}`); // it may have changed since the comment
+  const others = (await request(`issues?state=open&per_page=100&assignee=${user}`)).filter((i) => !i.pull_request && i.number !== issue.number && has(i, STARTER));
   const reply = answer({ issue: fresh, user, text: comment.body, others });
-  if (reply?.take) await github(`issues/${issue.number}/assignees`, 'POST', { assignees: [user] });
-  if (reply?.drop) await github(`issues/${issue.number}/assignees`, 'DELETE', { assignees: [user] });
-  if (reply) await say(issue, reply.say);
+  if (reply?.take) {
+    const result = await request(`issues/${issue.number}/assignees`, 'POST', { assignees: [user] });
+    if (!Array.isArray(result?.assignees) || result.assignees.length !== 1 || result.assignees[0]?.login !== user) {
+      return say(issue, `@${user}, I could not confirm that this task is yours. Check the assignees or ask a maintainer.`, request);
+    }
+  }
+  if (reply?.drop) {
+    const result = await request(`issues/${issue.number}/assignees`, 'DELETE', { assignees: [user] });
+    if (!Array.isArray(result?.assignees) || result.assignees.some((a) => a.login === user)) {
+      return say(issue, `@${user}, I could not confirm that your assignment was removed. Check the assignees or ask a maintainer.`, request);
+    }
+    if (result.assignees.length) return say(issue, `Thanks, @${user}. Your assignment was removed, but someone else is still assigned.`, request);
+  }
+  if (reply) await say(issue, reply.say, request);
 }
 
 async function daily() {
