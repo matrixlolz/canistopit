@@ -23,13 +23,18 @@ Microsoft's [service guide](https://learn.microsoft.com/en-us/windows/iot/iot-en
 
 You need to find the maker's page for these:
 
-- `PhoneExperienceHost.exe` (Phone Link)
-- `RuntimeBroker.exe`
-- `SearchHost.exe`
 - `ctfmon.exe`
-- `explorer.exe`
+- `taskhostw.exe`
+- `sihost.exe`
+- `fontdrvhost.exe`
+- `StartMenuExperienceHost.exe`
+- `MoUsoCoreWorker.exe`
+- `CompatTelRunner.exe` (Microsoft Compatibility Telemetry)
+- `smartscreen.exe`
+- `PhoneExperienceHost.exe` (Phone Link)
 - `Widgets.exe`
 - `GameBar.exe`
+- `gamingservices.exe`
 
 ## macOS
 
@@ -60,6 +65,9 @@ For these, finding Apple's own page is the hard part:
 - `rtkit-daemon`
 - `gnome-shell`
 - `gvfsd`
+- `localsearch-3`, called `tracker-miner-fs-3` on older systems
+- `irqbalance`
+- `multipathd`
 
 ## Apps on every system
 

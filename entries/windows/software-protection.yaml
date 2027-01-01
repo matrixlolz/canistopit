@@ -1,0 +1,10 @@
+name: Software Protection
+process: [sppsvc.exe]
+service: sppsvc
+what: Checks the licenses of Windows and of some apps.
+stop: no
+if_stopped: Windows and the apps that need a license show notices about it.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft marks it as Don't disable, and describes what Windows does without it.
+checked: 2027-01-01

@@ -1,0 +1,14 @@
+name: Windows Audio Device Graph Isolation
+process: [audiodg.exe]
+what: Mixes the sound of all your programs and applies sound effects.
+stop: no
+if_stopped: The sound of most programs goes through it, so they fall silent.
+try_first: Sound effects can keep it busy. Turn them off under Settings > System > Sound. Choose your speakers, then Audio enhancements.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-hardware/drivers/audio/windows-audio-architecture
+    says: It mixes and processes sound, and loads the effects that come with your sound hardware.
+  - url: https://learn.microsoft.com/en-us/windows/win32/coreaudio/user-mode-audio-components
+    says: The audio engine has a process of its own and mixes the sound of programs that share the speakers.
+  - url: https://support.microsoft.com/en-us/windows/hardware/audio/fix-distorted-or-crackling-audio-in-windows
+    says: Where to turn the sound effects off.
+checked: 2027-01-01

@@ -1,0 +1,14 @@
+name: Windows Search box
+process: [SearchHost.exe, SearchUI.exe]
+what: Shows the search box of Windows and its results. It is SearchHost.exe on Windows 11 and SearchUI.exe on Windows 10.
+stop: yes
+if_stopped: Search closes, and starts again by itself the next time you search.
+turn_off:
+  - In Task Manager, open Details, right-click the process and choose End task.
+turn_on:
+  - Search for something from the taskbar. Windows starts it again.
+note: This helps when search is stuck. It doesn't turn search off for good.
+sources:
+  - url: https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/fix-problems-in-windows-search
+    says: Microsoft tells people to end it when search has problems, and says that it starts again with the next search.
+checked: 2027-01-01

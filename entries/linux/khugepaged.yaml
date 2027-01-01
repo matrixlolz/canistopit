@@ -1,0 +1,9 @@
+name: khugepaged
+process: [khugepaged]
+what: Joins small pieces of memory into large ones for the Linux kernel, which can make some programs faster.
+stop: no
+if_stopped: It is part of the kernel, so there is no program to end.
+sources:
+  - url: https://docs.kernel.org/admin-guide/mm/transhuge.html
+    says: It scans memory for pieces to join, and runs only while large pieces are switched on.
+checked: 2027-01-01

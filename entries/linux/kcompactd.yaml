@@ -1,0 +1,10 @@
+name: kcompactd
+process: [kcompactd0]
+aliases: [kcompactd]
+what: Moves used memory together for the Linux kernel, so that larger free pieces are left.
+stop: no
+if_stopped: It is part of the kernel, so there is no program to end.
+sources:
+  - url: https://docs.kernel.org/admin-guide/mm/concepts.html
+    says: Memory gets split into small pieces over time, and this puts the free parts together again.
+checked: 2027-01-01

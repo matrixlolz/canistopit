@@ -1,0 +1,10 @@
+name: ksoftirqd
+process: [ksoftirqd]
+what: Does small urgent jobs for the network, disks and timers when there are too many to do at once. There is one for each processor core.
+stop: no
+if_stopped: It is part of the kernel, so there is no program to end.
+try_first: If it stays busy, something gives the computer a lot of these jobs, such as heavy network traffic. Look for that.
+sources:
+  - url: https://docs.kernel.org/admin-guide/kernel-per-CPU-kthreads.html
+    says: It handles these jobs under heavy load, and the page lists where they come from.
+checked: 2027-01-01

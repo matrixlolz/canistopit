@@ -2,6 +2,14 @@
 
 What changed for people who use canistopit. The newest version is on top.
 
+## 0.1.1 (2027-01-01)
+
+- 15 more entries, for names that many people look up: Runtime Broker, Windows Explorer, the Windows Search box, COM Surrogate, Console Window Host, Audio Device Graph Isolation, Edge WebView2, Windows Driver Foundation, AppX Deployment (`wsappx`), Software Protection and Delivery Optimization on Windows, and `jbd2`, `ksoftirqd`, `kcompactd` and `khugepaged` on Linux.
+- Linux shows `jbd2` with the name of a disk, such as `jbd2/sda1-8`. That name now finds its entry.
+- Apple's published manuals count as an official source, so many more Mac processes can get an entry.
+- The website has a page with the [open tasks](https://matrixlolz.github.io/canistopit/tasks/). Comment `/take` on one and it's yours for a week.
+- `npm start` shows the website on your own computer, for people who work on it.
+
 ## 0.1.0 (2027-01-01)
 
 The first version.

@@ -1,0 +1,13 @@
+name: Windows Explorer
+process: [explorer.exe]
+aliases: [File Explorer]
+what: Shows the taskbar, the desktop and your folders.
+stop: no
+if_stopped: The taskbar, the desktop icons and your open folders disappear until it runs again.
+try_first: If the taskbar or a folder is stuck, save your work and restart it. In Task Manager, end Windows Explorer, choose Run new task, and type explorer.exe.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/configuration/shell-launcher/
+    says: Explorer.exe is the default shell of Windows, which is the part that people work in.
+  - url: https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/application-shortcuts-show-blank-icons
+    says: How to end Windows Explorer and start it again, as a fix for blank icons.
+checked: 2027-01-01

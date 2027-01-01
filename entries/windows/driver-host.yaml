@@ -1,0 +1,9 @@
+name: Windows Driver Foundation
+process: [WUDFHost.exe]
+what: Runs the drivers of some devices, apart from the rest of Windows.
+stop: no
+if_stopped: The devices whose drivers run inside it can stop working.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-hardware/drivers/wdf/umdf-driver-host-process
+    says: Each copy loads one or more device drivers, and is kept apart from your programs.
+checked: 2027-01-01

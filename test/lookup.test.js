@@ -15,6 +15,8 @@ test('a path, a missing .exe and upper case all name the same process', () => {
 
 test('kernel threads are found by the part before the slash', () => {
   for (const name of ['kworker/0:1-events', '[kworker/u16:2]', 'kworker']) assert.deepEqual(ids(find(name, entries, 'linux')), ['linux/kworker'], name);
+  for (const name of ['jbd2/sda1-8', 'jbd2/nvme0n1p2-', '[jbd2/dm-0-8]']) assert.deepEqual(ids(find(name, entries, 'linux')), ['linux/jbd2'], name);
+  assert.equal(normalize('ksoftirqd/0'), 'ksoftirqd');
 });
 
 test('names that Linux cuts after 15 characters are found', () => {

@@ -1,0 +1,10 @@
+name: Console Window Host
+process: [conhost.exe]
+what: Connects command-line programs to Windows, and can show the window that they run in. Several copies are normal.
+stop: no
+if_stopped: The command-line program that it belongs to can't show or read text any more.
+try_first: If you don't want it, close the command-line program that it belongs to.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/console/definitions
+    says: conhost.exe serves the console functions of Windows and is the classic window for command-line programs.
+checked: 2027-01-01

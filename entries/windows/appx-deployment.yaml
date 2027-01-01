@@ -1,0 +1,13 @@
+name: AppX Deployment Service
+process: [svchost.exe]
+service: AppXSvc
+aliases: [wsappx]
+what: Installs and updates apps from the Microsoft Store.
+stop: no
+if_stopped: Apps from the Microsoft Store can't be installed.
+try_first: Windows starts it when a Store app needs it, so let the installation finish.
+note: Microsoft lists it as OK to disable on Windows IoT Enterprise, which is made for single-purpose machines. On your own computer you would lose Store apps.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: It starts on demand, and Store apps can't be installed without it.
+checked: 2027-01-01

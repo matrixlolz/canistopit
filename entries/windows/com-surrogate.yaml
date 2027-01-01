@@ -1,0 +1,10 @@
+name: COM Surrogate
+process: [dllhost.exe]
+what: Runs add-ons of other programs, such as the ones that make thumbnails in folders, so that a crash doesn't take the program down too.
+stop: no
+if_stopped: The add-on inside it stops, so thumbnails can be missing, for example.
+try_first: If it keeps crashing when you open a folder with videos or pictures, a codec that you installed is most likely the cause. Update or remove that.
+sources:
+  - url: https://devblogs.microsoft.com/oldnewthing/20090212-00/?p=19173
+    says: A Microsoft developer explains that dllhost.exe keeps unreliable add-ons out of other programs.
+checked: 2027-01-01

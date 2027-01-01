@@ -1,0 +1,10 @@
+name: Runtime Broker
+process: [RuntimeBroker.exe]
+what: Helps Windows manage permissions for your apps.
+stop: no
+if_stopped: Windows uses it to manage what your apps may do. It normally needs only a few megabytes of memory.
+try_first: If it uses more than 15% of your memory, an app may be the cause. End Runtime Broker in Task Manager, then restart the computer.
+sources:
+  - url: https://support.microsoft.com/en-us/windows/runtime-broker-is-using-too-much-memory-ca6ed4e3-2a36-964c-4d2e-8c93980d8a98
+    says: It helps manage permissions, and ending it and restarting is the way out when it uses too much memory.
+checked: 2027-01-01

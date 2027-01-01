@@ -36,7 +36,7 @@ Print Spooler (spoolsv.exe, Windows)
 - **It shows the way back.** An entry that lets you stop something also says how to turn it on again.
 - **It only gives advice.** It never stops or changes anything, and it sends nothing.
 
-It covers 40 processes and services on Windows, macOS and Linux so far. Adding one takes a single small file.
+It covers 55 processes and services on Windows, macOS and Linux so far. Adding one takes a single small file.
 
 ## Try it
 

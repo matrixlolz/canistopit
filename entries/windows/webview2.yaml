@@ -1,0 +1,12 @@
+name: Microsoft Edge WebView2
+process: [msedgewebview2.exe]
+aliases: [WebView2]
+what: Shows web content inside other apps, such as Teams, Outlook and Widgets. Each of those apps starts several copies.
+stop: no
+if_stopped: The app that it belongs to can't show that content any more.
+try_first: See in Task Manager which app it belongs to, and close or update that app. If it stays busy, tell the app's maker.
+note: It isn't the Edge browser. It keeps working when Edge is removed.
+sources:
+  - url: https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/end-user-faq
+    says: Microsoft answers what it is, why there are several copies, and what to do when it is busy.
+checked: 2027-01-01

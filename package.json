@@ -1,16 +1,29 @@
 {
   "name": "canistopit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Can I stop this process? A checked answer, what you lose, and how to turn it back on.",
   "type": "module",
-  "bin": { "canistopit": "bin/canistopit.js" },
+  "bin": {
+    "canistopit": "bin/canistopit.js"
+  },
   "exports": {
-    ".": { "types": "./src/index.d.ts", "default": "./src/index.js" },
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
     "./entries.json": "./dist/entries.json"
   },
-  "files": ["bin", "src", "dist/entries.js", "dist/entries.json", "CHANGELOG.md"],
+  "files": [
+    "bin",
+    "src",
+    "dist/entries.js",
+    "dist/entries.json",
+    "CHANGELOG.md"
+  ],
   "sideEffects": false,
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "build": "node scripts/build.js",
     "check": "node scripts/check.js",
@@ -18,10 +31,24 @@
     "start": "node scripts/serve.js",
     "prepare": "npm run build"
   },
-  "keywords": ["process", "task manager", "activity monitor", "services", "cli", "windows", "macos", "linux"],
+  "keywords": [
+    "process",
+    "task manager",
+    "activity monitor",
+    "services",
+    "cli",
+    "windows",
+    "macos",
+    "linux"
+  ],
   "license": "MIT",
   "homepage": "https://matrixlolz.github.io/canistopit/",
   "bugs": "https://github.com/matrixlolz/canistopit/issues",
-  "repository": { "type": "git", "url": "git+https://github.com/matrixlolz/canistopit.git" },
-  "devDependencies": { "yaml": "^2.0.0" }
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/matrixlolz/canistopit.git"
+  },
+  "devDependencies": {
+    "yaml": "^2.0.0"
+  }
 }

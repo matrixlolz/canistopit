@@ -1,0 +1,13 @@
+name: Delivery Optimization
+process: [svchost.exe]
+service: DoSvc
+what: Downloads Windows updates and Store apps, and can share them with other computers.
+stop: no
+if_stopped: Updates for Windows come through it, so they may not arrive.
+try_first: Turn off Allow downloads from other devices under Settings > Windows Update > Advanced options > Delivery Optimization. You can limit its speed there too.
+sources:
+  - url: https://support.microsoft.com/en-us/windows/deployment/updates-lifecycle/delivery-optimization-in-windows
+    says: What it downloads, how to stop the sharing, and how to limit its speed.
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft marks it as Don't disable on Windows IoT Enterprise.
+checked: 2027-01-01

@@ -1,0 +1,10 @@
+name: jbd2
+process: [jbd2]
+what: Keeps a journal for ext4 disks, so that a crash or power cut doesn't leave the file system half changed.
+stop: no
+if_stopped: It is part of the kernel, so there is no program to end.
+try_first: If it stays busy, another program is writing a lot to the disk. Look for that one.
+sources:
+  - url: https://docs.kernel.org/filesystems/ext4/journal.html
+    says: The journal protects the file system when the computer crashes in the middle of a change.
+checked: 2027-01-01
