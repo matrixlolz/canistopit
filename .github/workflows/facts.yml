@@ -1,0 +1,38 @@
+name: facts
+on: {push: {branches: [facts]}}
+permissions: {contents: read}
+jobs:
+  win:
+    strategy: {fail-fast: false, matrix: {os: [windows-latest, windows-11-arm]}}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./win.ps1
+        shell: pwsh
+      - uses: actions/upload-artifact@v4
+        with: {name: "${{ matrix.os }}", path: out}
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - run: |
+          mkdir out; sw_vers > out/os.txt; ps -axo comm= | sort -u > out/ps.txt
+          ls /usr/share/man/man8 > out/man8.txt
+          ls /System/Library/LaunchDaemons /System/Library/LaunchAgents > out/launch.txt
+          mkdir out/man; for p in $(ps -axo comm= | sed 's|.*/||' | sort -u | grep -E '^[A-Za-z0-9_.-]+$'); do MANPAGER=cat man $p 2>/dev/null | col -b > out/man/$p.txt; [ -s out/man/$p.txt ] || rm out/man/$p.txt; done
+          for p in cloudd bird photoanalysisd backupd softwareupdated WindowServer coreaudiod nsurlsessiond mds mds_stores mdworker hidd tccd trustd distnoted cfprefsd suggestd accountsd mediaanalysisd rapportd sharingd fseventsd corespotlightd UserEventAgent ReportCrash logd triald dasd spindump sysmond usernoted apsd identityservicesd airportd bluetoothd locationd powerd opendirectoryd; do [ -f out/man/$p.txt ] || { MANPAGER=cat man $p 2>/dev/null | col -b > out/man/$p.txt; [ -s out/man/$p.txt ] || rm out/man/$p.txt; }; done
+      - uses: actions/upload-artifact@v4
+        with: {name: mac, path: out}
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - run: |
+          mkdir out; cat /etc/os-release > out/os.txt; sudo apt-get update -q
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends packagekit fwupd colord accountsservice rtkit irqbalance multipath-tools openssh-server udisks2 power-profiles-daemon switcheroo-control whoopsie kerneloops networkd-dispatcher acpid geoclue-2.0 iio-sensor-proxy bolt smartmontools samba nfs-kernel-server rpcbind auditd firewalld fail2ban gdm3 lm-sensors pcscd haveged rng-tools5 cups-browsed tuned avahi-daemon bluez modemmanager tlp zram-tools earlyoom wireplumber pulseaudio sssd libvirt-daemon-system tracker-miner-fs speech-dispatcher at-spi2-core gvfs 2>&1 | tail -5 > out/apt.txt || true
+          systemctl list-unit-files --no-pager > out/units.txt; systemctl --user list-unit-files --no-pager > out/user-units.txt || true
+          ps -eo comm= | sort -u > out/ps.txt
+          for u in $(systemctl list-unit-files --no-legend --type=service | awk '{print $1}'); do f=$(systemctl show -p FragmentPath --value $u); echo "== $u $(grep -h -E '^(Description|ExecStart|Documentation|TriggeredBy)=' $f 2>/dev/null | tr '\n' '|') sockets: $(systemctl show -p TriggeredBy --value $u)"; done > out/unit-details.txt
+      - uses: actions/upload-artifact@v4
+        with: {name: linux, path: out}
