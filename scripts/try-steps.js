@@ -12,7 +12,7 @@ if (!process.env.CI) {
 const system = { win32: 'windows', linux: 'linux' }[process.platform];
 // "net stop" asks before it stops the services that depend on this one, as a person would see too
 const sh = (cmd) => {
-  const r = spawnSync(cmd, { shell: true, encoding: 'utf8', input: 'Y\n', timeout: 90_000 });
+  const r = spawnSync(cmd, { shell: true, encoding: 'utf8', input: 'Y\r\n', timeout: 90_000 });
   return { ok: r.status === 0, out: `${r.stdout}${r.stderr}`.trim() };
 };
 

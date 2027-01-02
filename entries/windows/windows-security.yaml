@@ -2,7 +2,7 @@ name: Windows Security
 process: [SecurityHealthSystray.exe, SecurityHealthService.exe]
 folder: [C:\Windows\System32]
 service: SecurityHealthService
-aliases: [Windows Security Service, Windows Security notification icon]
+aliases: [Windows Security Service, Windows Security Health Service, Windows Security notification icon]
 what: Keeps track of how well this computer is protected, for the Windows Security app and its icon near the clock.
 stop: no
 if_stopped: Windows can't tell you any more when your protection needs attention.
