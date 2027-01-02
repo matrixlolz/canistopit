@@ -10,9 +10,9 @@ if (!process.env.CI) {
 }
 
 const system = { win32: 'windows', linux: 'linux' }[process.platform];
-// "net stop" asks before it stops the services that depend on this one, as a person would see too
+// "net stop" asks before it stops the services that depend on this one. It takes the answer only from a keyboard, so "/y" stands in for it
 const sh = (cmd) => {
-  const r = spawnSync(cmd, { shell: true, encoding: 'utf8', input: 'Y\r\n', timeout: 90_000 });
+  const r = spawnSync(cmd.replace(/^net stop \S+$/, '$& /y'), { shell: true, encoding: 'utf8', timeout: 90_000 });
   return { ok: r.status === 0, out: `${r.stdout}${r.stderr}`.trim() };
 };
 

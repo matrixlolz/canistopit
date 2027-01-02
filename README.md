@@ -2,47 +2,39 @@
 
 ![Three answers: yes, you can stop SearchHost.exe. You can stop spoolsv.exe if you don't use it. Leave RuntimeBroker.exe running.](site/card.png)
 
-**Can I stop this process?** Look up a name from Task Manager, Activity Monitor or `top`, and get a checked answer.
+**Can I stop this process?** Look up a name from Task Manager, Activity Monitor or `top`, and get a checked answer. Or paste the whole list, and see what you can turn off.
 
-[Look one up on the website](https://matrixlolz.github.io/canistopit/), [check your whole computer](https://matrixlolz.github.io/canistopit/check/) by pasting the list of what is running, or use the command:
-
-```console
-$ canistopit spoolsv.exe
-
-Print Spooler (spoolsv.exe, Windows)
-  You can stop it if you don't use it.
-  Queues print jobs and talks to your printers.
-
-  If you stop it: You can't print, and Windows doesn't show your printers.
-
-  Right-click the Start button and choose Terminal (Admin), or Windows PowerShell (Admin) on Windows 10. Say yes when Windows asks. Then paste one line at a time and press Enter.
-
-  # See how it starts now, and write down START_TYPE. It is usually AUTO_START. DISABLED means that it is off already
-  sc.exe qc Spooler
-
-  Turn it off
-  # Keep it from starting again
-  sc.exe config Spooler start= disabled
-  # Stop it now
-  net stop Spooler
-
-  Turn it back on
-  # Let it start as usual. If START_TYPE was AUTO_START (DELAYED), write delayed-auto in place of auto. If it was DEMAND_START, write demand
-  sc.exe config Spooler start= auto
-  # Start it now
-  net start Spooler
-```
+[**Look one up**](https://matrixlolz.github.io/canistopit/) · [**Check your computer**](https://matrixlolz.github.io/canistopit/check/) · [**Write an answer**](https://matrixlolz.github.io/canistopit/tasks/)
 
 - **Every answer has an official source.** Each entry links the maker's own page and says what that page states.
-- **It is careful.** Core parts of a system, antivirus and updates always say "leave it running". So does anything that no official page settles.
-- **It shows the way back.** An entry that lets you stop something also says how to turn it on again.
+- **It is careful.** Core parts of a system, virus protection and updates always say "leave it running". So does anything that no official page settles.
+- **It shows the way back.** An entry that lets you stop something also says how to turn it on again. Real Windows and Ubuntu machines try the steps for services with every change.
+- **It helps you spot a fake.** Malware likes to borrow names such as `svchost.exe`. For many Windows programs, the answer says which folder the real one is in.
 - **It only gives advice.** It never stops or changes anything, and it sends nothing.
 
-It covers 55 processes and services on Windows, macOS and Linux so far. Adding one takes a single small file.
+It covers 257 processes and services so far: 188 on Windows, 24 on macOS and 45 on Linux. Adding one takes a single small file.
+
+## What an answer looks like
+
+```console
+$ canistopit sysmain
+
+SysMain (SysMain, Windows)
+  Leave it running.
+  Keeps Windows fast over time.
+
+  If you stop it: Windows can get slower. Many guides say to disable it, but Microsoft says not to.
+
+  Source: Microsoft marks it as Don't disable on Windows IoT Enterprise. https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+  Source: For Windows Server, Microsoft gives no advice either way, which means leaving it as it is. https://learn.microsoft.com/en-us/windows-server/security/windows-services/security-guidelines-for-disabling-system-services-in-windows-server
+  Checked 2026-12-31. Any program can use this name. The answer is about the genuine one.
+```
+
+When you can stop something, the answer also has the steps to turn it off and back on. See [Print Spooler](https://matrixlolz.github.io/canistopit/windows/print-spooler/) for one.
 
 ## Try it
 
-You need [Git](https://git-scm.com/downloads) and [Node.js](https://nodejs.org/en/download) 20 or newer.
+The [website](https://matrixlolz.github.io/canistopit/) needs nothing. For the command, you need [Git](https://git-scm.com/downloads) and [Node.js](https://nodejs.org/en/download) 20 or newer.
 
 ```sh
 npx github:matrixlolz/canistopit SearchIndexer.exe

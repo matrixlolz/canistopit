@@ -59,6 +59,7 @@ Link the maker's own help page that says what the program does, and how to close
 - `Battle.net.exe`
 - `WhatsApp.exe`
 - `opera.exe` and `brave.exe`
+- `vmware-authd.exe` (VMware Workstation)
 
 ## macOS
 
