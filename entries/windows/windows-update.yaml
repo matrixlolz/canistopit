@@ -1,7 +1,7 @@
 name: Windows Update
 process: [svchost.exe]
 service: UsoSvc
-aliases: [wuauserv, Update Orchestrator Service]
+aliases: [wuauserv, Update Orchestrator Service, WaaSMedicSvc, Windows Update Medic Service, MoUsoCoreWorker.exe, MoUSO Core Worker Process]
 what: Finds, downloads and installs updates for Windows.
 stop: no
 if_stopped: You stop getting updates, security fixes included.
@@ -9,5 +9,5 @@ try_first: Pause updates for a while under Settings > Windows Update.
 note: Microsoft's list for Windows IoT Enterprise says that another part, wuauserv, is OK to disable, but updates stop without it too.
 sources:
   - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
-    says: Microsoft marks UsoSvc as Don't disable, and says that updates stop without it.
+    says: Microsoft marks UsoSvc and WaaSMedicSvc as Don't disable, and says that updates stop without UsoSvc.
 checked: 2026-12-31

@@ -44,7 +44,8 @@ for (const e of loadChecked().filter((x) => x.system === system && x.stop !== 'n
   if (!names.length) { console.log(`\n${e.name}: not on this machine, so not tried`); continue; }
   const look = () => names.map(on.state);
   const show = (label, all) => console.log(`  ${label}: ${all.map((s, i) => `${names[i]} is ${s.text}`).join('; ')}`);
-  const run = (list) => { for (const { run: cmd } of list) { const r = sh(cmd); console.log(`  > ${cmd}${r.ok ? '' : `\n    ${r.out.replace(/\s*\n\s*/g, '\n    ')}`}`); } };
+  let said = '';
+  const run = (list) => { for (const { run: cmd } of list) { const r = sh(cmd); if (!r.ok) said = r.out.replace(/\s+/g, ' '); console.log(`  > ${cmd}${r.ok ? '' : `\n    ${r.out.replace(/\s*\n\s*/g, '\n    ')}`}`); } };
 
   console.log(`\n${e.name}`);
   let before = look();
@@ -58,7 +59,7 @@ for (const e of loadChecked().filter((x) => x.system === system && x.stop !== 'n
   run(steps(e).off);
   const off = look();
   show('Off', off);
-  if (!off.every((s) => s.off)) failed.push(`${e.name}: the steps did not turn it off`);
+  if (!off.every((s) => s.off)) failed.push(`${e.name}: the steps did not turn it off (${off.map((s) => s.text).join('; ')}). ${said}`);
   if (!before.some((s) => s.run)) console.log('  It never ran on this machine, so this only checks its setting.');
   run(steps(e).on);
   const after = look();

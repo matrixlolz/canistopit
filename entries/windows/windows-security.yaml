@@ -1,0 +1,12 @@
+name: Windows Security
+process: [SecurityHealthSystray.exe, SecurityHealthService.exe]
+folder: [C:\Windows\System32]
+service: SecurityHealthService
+aliases: [Windows Security Service, Windows Security notification icon]
+what: Keeps track of how well this computer is protected, for the Windows Security app and its icon near the clock.
+stop: no
+if_stopped: Windows can't tell you any more when your protection needs attention.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft marks the service as Don't disable, and says that it handles device protection and health information.
+checked: 2027-01-02
