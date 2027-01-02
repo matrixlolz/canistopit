@@ -1,6 +1,7 @@
 import { check } from './check.js';
 import { draft, githubUrl, toYaml } from './draft.js';
 import { REPO } from './links.js';
+import { showPreview } from './preview.js';
 
 const form = document.querySelector('#entry');
 const problems = document.querySelector('#problems');
@@ -105,6 +106,7 @@ function update() {
       problems.lastChild.append(item);
     }
   }
+  showPreview(entry, now.system, Boolean(entries && list.length === 0));
   return { entry, list, system: now.system };
 }
 

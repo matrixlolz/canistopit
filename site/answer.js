@@ -13,7 +13,7 @@ export const fact = (label, text) => text && el('p', {}, el('strong', { textCont
 
 export const answer = (e, ...more) => el('article', {},
   el('h2', { textContent: `${e.name} on ${SYSTEM[e.system]}` }),
-  el('p', { className: `verdict ${e.stop}`, textContent: VERDICT[e.stop] }),
+  VERDICT[e.stop] && el('p', { className: `verdict ${e.stop}`, textContent: VERDICT[e.stop] }),
   el('p', {}, ...rich(e.what)),
   fact('If you stop it:', e.if_stopped),
   ...more);
