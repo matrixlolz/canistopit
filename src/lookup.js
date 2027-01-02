@@ -4,10 +4,12 @@ const HOST = 'svchost'; // one Windows program that runs many services
 
 /** "C:\Windows\System32\SearchIndexer.exe" and "searchindexer" are the same process. */
 export function normalize(name) {
-  const text = String(name).trim().replace(/^["'[]+|["'\]]+$/g, '').toLowerCase();
-  const thread = text.match(/^(jbd2(?=\/)|[a-z_]+(?=\/u?\d))/); // Linux shows kernel threads as "kworker/0:1-events" or "jbd2/sda1-8"
+  const text = String(name).replace(/\s*[®™]/g, '').trim().replace(/^["'[]+|["'\]]+$/g, '').toLowerCase();
+  const thread = text.match(/^(jbd2(?=\/)|[a-z_]+(?=\/(u?\d|r-)))/); // Linux shows kernel threads as "kworker/0:1-events" or "jbd2/sda1-8"
   if (thread) return thread[1];
-  return text.split(/[\\/]/).pop().replace(/\.exe$/, '');
+  // Task Manager writes "Steam (32 bit) (5)" and "Service Host: Clipboard User Service_4a3b2", and systemd writes "cups.service"
+  return text.replace(/( \((\d+|32 bit)\))+$/, '').replace(/^service host: *(.*?)(_[\da-f]{4,8})?$/, '$1')
+    .split(/[\\/]/).pop().replace(/\.(exe|service|socket)$/, '');
 }
 
 /** True for a service that runs inside svchost.exe, where the process name alone doesn't say which one it is. */
@@ -56,13 +58,14 @@ export function suggest(query, entries) {
 
 /**
  * Sorts what is running into entries and unknown names.
- * `running` is a list of { name, services }, where services are the Windows services inside that process.
+ * `running` is a list of { name, services, kernel }, where services are the Windows services inside that process.
+ * Threads of the Linux kernel have no program to look up, so without an entry they don't count as unknown.
  */
 export function explain(running, entries, system) {
   const own = entries.filter((e) => e.system === system);
   const known = new Set();
   const unknown = new Set();
-  for (const { name, services = [] } of running) {
+  for (const { name, services = [], kernel } of running) {
     const isHost = normalize(name) === HOST;
     const found = find(name, own);
     found.forEach((e) => known.add(e));
@@ -71,7 +74,7 @@ export function explain(running, entries, system) {
       inside.forEach((e) => known.add(e));
       if (isHost && !inside.length) unknown.add(`svchost.exe (${service})`);
     }
-    if (!found.length && !isHost && !services.some((s) => find(s, own).length)) unknown.add(name);
+    if (!found.length && !kernel && !isHost && !services.some((s) => find(s, own).length)) unknown.add(name);
   }
   const byName = (a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' });
   return {

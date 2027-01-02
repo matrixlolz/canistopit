@@ -1,7 +1,7 @@
-import { SITE, newEntryUrl } from './links.js';
+import { ASK, SITE, newEntryUrl } from './links.js';
 import { shownAs } from './lookup.js';
 import { steps } from './steps.js';
-import { FAKE, SYSTEM, VERDICT } from './words.js';
+import { FAKE, LOOK, SYSTEM, VERDICT, notThere } from './words.js';
 
 const COLOR = { yes: '32', depends: '33', no: '36' };
 
@@ -17,6 +17,7 @@ export function renderEntry(e, color) {
   if (e.process.length > 1) out.push(`  ${p('1', 'Covers:')} ${e.process.join(', ')}`);
   if (e.try_first) out.push(`  ${p('1', 'Try this first:')} ${e.try_first}`);
   if (e.note) out.push(`  ${p('1', 'Good to know:')} ${e.note}`);
+  if (e.folder) out.push(`  ${p('1', 'Where the real one is:')} ${e.folder.join(' or ')}. ${notThere(e.folder)}`, `  ${LOOK}`);
   const s = steps(e);
   if (s) {
     const step = ({ run, why }) => (run ? [`  ${p('2', `# ${why}`)}`, `  ${p('36', run)}`] : [`  - ${why}`]);
@@ -28,10 +29,23 @@ export function renderEntry(e, color) {
   return out.join('\n');
 }
 
-export function renderMissing(name, close) {
+/** Programs that run from another folder than their entry says. Empty when there is nothing to say. */
+export function renderElsewhere(found, color) {
+  if (!found.length) return '';
+  const out = ['', paint(color)('1', 'Not in the folder where the real one is')];
+  for (const { name, path, folder } of found) out.push(`  ${clean(name)}`, `    Yours runs from:    ${clean(path)}`, `    The real one is in: ${clean(folder.join(' or '))}`);
+  out.push('', "  This may be harmless. To find out, look at the file's Properties. If there is a Digital Signatures tab, it names who signed it.", '  Then scan the file with Windows Security.');
+  return `${out.join('\n')}\n`;
+}
+
+/** Programs that Windows gave no folder for. */
+export const renderUnread = (names) => (names.length
+  ? `Couldn't check the folder of ${names.length === 1 ? clean(names[0]) : `${names.length} names, such as ${clean(names[0])}`}. Windows shows more to an administrator.` : '');
+
+export function renderMissing(name, close, system) {
   const out = ['', `No entry for ${clean(name)} yet.`];
   if (close.length) out.push(`  Did you mean ${close.map(shownAs).join(', ')}?`);
-  out.push(`  Know what it does? Add it with this form: ${SITE}${newEntryUrl(name)}`);
+  out.push(`  Know what it does? Add it with this form: ${SITE}${newEntryUrl(name, system)}`, `  Don't know it? Ask for it here: ${ASK}`);
   return out.join('\n');
 }
 

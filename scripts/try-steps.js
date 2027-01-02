@@ -2,7 +2,7 @@
 // It really stops services, so it only runs on a throwaway machine such as a GitHub runner.
 import { spawnSync } from 'node:child_process';
 import { steps } from '../src/steps.js';
-import { loadChecked } from './check.js';
+import { loadChecked, safe } from './check.js';
 
 if (!process.env.CI) {
   console.error('This stops real services, so it only runs in CI. To see the steps, use: canistopit <name>');
@@ -10,9 +10,9 @@ if (!process.env.CI) {
 }
 
 const system = { win32: 'windows', linux: 'linux' }[process.platform];
-// "net stop" asks before it stops the services that depend on this one, as a person would see too
+// "net stop" asks before it stops the services that depend on this one. It takes the answer only from a keyboard, so "/y" stands in for it
 const sh = (cmd) => {
-  const r = spawnSync(cmd, { shell: true, encoding: 'utf8', input: 'Y\n', timeout: 90_000 });
+  const r = spawnSync(cmd.replace(/^net stop \S+$/, '$& /y'), { shell: true, encoding: 'utf8', timeout: 90_000 });
   return { ok: r.status === 0, out: `${r.stdout}${r.stderr}`.trim() };
 };
 
@@ -44,7 +44,8 @@ for (const e of loadChecked().filter((x) => x.system === system && x.stop !== 'n
   if (!names.length) { console.log(`\n${e.name}: not on this machine, so not tried`); continue; }
   const look = () => names.map(on.state);
   const show = (label, all) => console.log(`  ${label}: ${all.map((s, i) => `${names[i]} is ${s.text}`).join('; ')}`);
-  const run = (list) => { for (const { run: cmd } of list) { const r = sh(cmd); console.log(`  > ${cmd}${r.ok ? '' : `\n    ${r.out.replace(/\s*\n\s*/g, '\n    ')}`}`); } };
+  let said = '';
+  const run = (list) => { for (const { run: cmd } of list) { const r = sh(cmd); if (!r.ok) said = r.out.replace(/\s+/g, ' '); console.log(`  > ${cmd}${r.ok ? '' : `\n    ${r.out.replace(/\s*\n\s*/g, '\n    ')}`}`); } };
 
   console.log(`\n${e.name}`);
   let before = look();
@@ -58,12 +59,14 @@ for (const e of loadChecked().filter((x) => x.system === system && x.stop !== 'n
   run(steps(e).off);
   const off = look();
   show('Off', off);
-  if (!off.every((s) => s.off)) failed.push(`${e.name}: the steps did not turn it off`);
+  if (!off.every((s) => s.off)) failed.push(`${e.name}: the steps did not turn it off (${off.map((s) => s.text).join('; ')}). ${said}`);
   if (!before.some((s) => s.run)) console.log('  It never ran on this machine, so this only checks its setting.');
   run(steps(e).on);
   const after = look();
   show('Back on', after);
   if (after.some((s, i) => s.off || (before[i].run && !s.run))) failed.push(`${e.name}: the steps did not bring it back`);
 }
+// GitHub shows this on the run's own page, above the log
+if (failed.length && process.env.GITHUB_ACTIONS) console.log(`::error title=Steps that don't work here::${safe(failed.join('\n'))}`);
 console.log(failed.length ? `\n${failed.join('\n')}` : '\nEvery step that this machine could try works.');
 process.exit(failed.length ? 1 : 0);

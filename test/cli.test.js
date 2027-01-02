@@ -10,12 +10,19 @@ import { load } from '../scripts/load.js';
 
 const { entries } = load();
 const entry = (id) => entries.find((e) => e.id === id);
-const cli = (...args) => spawnSync(process.execPath, [fileURLToPath(new URL('../bin/canistopit.js', import.meta.url)), ...args], { encoding: 'utf8' });
+const cliWith = (env, ...args) => spawnSync(process.execPath, [fileURLToPath(new URL('../bin/canistopit.js', import.meta.url)), ...args], { encoding: 'utf8', env: { ...process.env, ...env } });
+const cli = (...args) => cliWith({}, ...args);
 
 test('a Windows service gets the commands that Microsoft documents, and goes back to its own start type', () => {
   const s = steps(entry('windows/searchindexer'));
   assert.deepEqual(s.off.map((x) => x.run), ['sc.exe config WSearch start= disabled', 'net stop WSearch']);
   assert.deepEqual(s.on.map((x) => x.run), ['sc.exe config WSearch start= delayed-auto', 'net start WSearch']);
+});
+
+test('the steps explain what START_TYPE means, in the words that the command takes', () => {
+  const s = steps(entry('windows/searchindexer'));
+  assert.match(s.before.why, /START_TYPE\. It is usually AUTO_START \(DELAYED\)\. DISABLED means/);
+  assert.match(s.on[0].why, /If START_TYPE was AUTO_START, write auto in place of delayed-auto\. If it was DEMAND_START, write demand$/);
 });
 
 test('a Linux service is blocked, so that no other service can start it, and comes back with the same units', () => {
@@ -43,6 +50,32 @@ test('the link to add an entry never carries a path', () => {
   const url = decodeURIComponent(newEntryUrl('C:\\Users\\sam\\secret project\\tool.exe'));
   assert.doesNotMatch(url, /sam|secret/);
   assert.match(url, /tool\.exe/);
+});
+
+test('the link to add an entry chooses the system, and keeps the service inside svchost.exe', () => {
+  assert.equal(newEntryUrl('nginx', 'linux'), 'add/#system=linux&process=nginx');
+  assert.equal(newEntryUrl('svchost.exe (Example)', 'windows'), 'add/#system=windows&process=svchost.exe&service=Example');
+  assert.equal(newEntryUrl('two words', 'macos'), 'add/#system=macos');
+});
+
+test('a name without an entry leads to the form for its system, and to a place to ask', () => {
+  const { stdout } = cli('no-such-program', '--system', 'macos');
+  assert.match(stdout, /add\/#system=macos&process=no-such-program\n/);
+  assert.match(stdout, /Ask for it here: https:\/\/github\.com\/matrixlolz\/canistopit\/issues\/new\?template=missing-process\.yml/);
+});
+
+test('hints name the command that people really typed', () => {
+  const npx = { npm_command: 'exec' };
+  assert.match(cliWith(npx, '--nope').stderr, /Try: npx github:matrixlolz\/canistopit --help/);
+  assert.match(cliWith(npx, '--help').stdout, /canistopit is short for npx github:matrixlolz\/canistopit/);
+  assert.match(cliWith({ npm_command: '' }, '--nope').stderr, /Try: canistopit --help/);
+  assert.doesNotMatch(cliWith({ npm_command: '' }, '--help').stdout, /npx/);
+});
+
+test('--system takes any capitals, and mac', () => {
+  for (const system of ['mac', 'Mac', 'macOS', 'MACOS']) assert.equal(cli('launchd', '--system', system).status, 0, system);
+  assert.match(cli('spoolsv', '--system', 'Windows').stdout, /Print Spooler/);
+  for (const args of [['--system'], ['x', '--system', 'constructor']]) assert.equal(cli(...args).status, 2);
 });
 
 test('the command answers, and uses its exit codes', () => {

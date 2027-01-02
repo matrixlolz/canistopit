@@ -33,8 +33,13 @@ windows:
   - MdCoreSvc
   - MpDefenderCoreService.exe
   - SecurityHealthService
+  - SecurityHealthSystray.exe
+  - smartscreen.exe
+  - wscsvc
   - wuauserv
   - UsoSvc
+  - WaaSMedicSvc
+  - MoUsoCoreWorker.exe
   - BITS
   - DoSvc
   - TrustedInstaller

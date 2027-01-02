@@ -25,6 +25,26 @@ test('the form writes entries that pass the checks', () => {
   assert.deepEqual(problems({ ...linux, units: '', turn_off: 'Quit it.\nThen: restart.', turn_on: '- Open it' }), []);
 });
 
+test('the form asks for the startup type of a service, and keeps something gentler to try', () => {
+  assert.match(problems({ ...service, start: undefined }).join(), /"service" needs "start"/);
+  const more = { ...service, try_first: ' Pause it.\n' };
+  assert.deepEqual(problems(more), []);
+  assert.equal(draft(more, '2027-01-01').try_first, 'Pause it.');
+});
+
+test('the form takes a folder or the path of the file, and leaves out the name of a person', () => {
+  const app = { ...service, process: 'app.exe', service: 'App' };
+  const folder = (text) => draft({ ...app, folder: text }, '2027-01-01').folder;
+  assert.deepEqual(folder('C:\\Windows\\System32\n "c:\\Program Files (x86)\\App\\App.exe" \n\n'), ['C:\\Windows\\System32', 'C:\\Program Files (x86)\\App']);
+  assert.deepEqual(folder('C:\\Users\\Sam Kim\\AppData\\Local\\App\\'), ['C:\\Users\\*\\AppData\\Local\\App']);
+  assert.equal(folder(''), undefined);
+  assert.equal(draft({ ...app, system: 'macos', folder: 'C:\\App' }, '2027-01-01').folder, undefined);
+  const answers = { ...app, folder: 'C:\\Program Files\\WindowsApps\\Some.App_*\nC:\\It is #1' };
+  assert.deepEqual(problems(answers), []);
+  assert.match(toYaml(draft(answers, '2027-01-01')), /^folder: \[C:\\Program Files\\WindowsApps\\Some\.App_\*, "C:\\\\It is #1"\]$/m);
+  assert.match(problems({ ...app, folder: "C:\\It's" }).join(), /"folder" must be a whole path/);
+});
+
 test('the form can name the person who writes the entry', () => {
   assert.deepEqual(draft({ ...service, by: ' @sam-k ' }, '2027-01-01').by, ['sam-k']);
   assert.equal(draft({ ...service, by: '' }, '2027-01-01').by, undefined);

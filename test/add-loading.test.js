@@ -21,6 +21,7 @@ test('the add form waits for validation data, retries without losing answers, an
   const html = read('add/index.html');
   assert.match(html, /<button\b[^>]*id="continue"[^>]*\bdisabled\b/);
   assert.match(html, /CONTRIBUTING\.md/);
+  assert.match(html, /<select id="start" name="start">\s*<option value="" selected disabled>/, 'no startup type is chosen for people');
   const catalog = JSON.parse(read('entries.json'));
   const rules = JSON.parse(read('rules.json'));
   const elements = Object.fromEntries(['entry', 'problems', 'load-status', 'retry-validation', 'continue', 'ways', 'startup', 'by-hand', 'file', 'issue'].map((id) => [`#${id}`, new Element()]));
@@ -135,13 +136,27 @@ test('the add form waits for validation data, retries without losing answers, an
   assert.equal(form.elements.url.value, 'https://learn.microsoft.com/en-us/windows/');
   send(); // incomplete contribution must not hand off
   assert.equal(handoffs.length, 0);
-  assert.ok(elements['#problems'].children.length > 0);
+  const left = () => elements['#problems'].children.at(-1).children.map((item) => item.children[0].textContent);
+  assert.ok(left().length > 0);
   Object.assign(form.elements.process, { value: 'synthetic-ui-test.exe' });
   Object.assign(form.elements.what, { value: 'Synthetic fixture for local validation.' });
   Object.assign(form.elements.stop, { value: 'no' });
   Object.assign(form.elements.if_stopped, { value: 'No actual process is changed.' });
   Object.assign(form.elements.url, { value: 'https://learn.microsoft.com/en-us/windows/' });
   Object.assign(form.elements.says, { value: 'Synthetic validation fixture only.' });
+  Object.assign(form.elements.stop, { value: 'depends' });
+  Object.assign(form.elements.start, { value: '' });
+  send();
+  assert.deepEqual(left(), ['Still empty: Startup type']);
+  Object.assign(form.elements.stop, { value: 'no' });
+  // A site that isn't listed yet takes a second press, and a maintainer adds it later
+  Object.assign(form.elements.url, { value: 'https://support.example.com/help' });
+  send();
+  assert.match(left().join(), /^support\.example\.com isn't on the list of official sites yet\..* say so in your pull request/);
+  assert.equal(handoffs.length, 0);
+  send();
+  assert.equal(handoffs.splice(0).length, 1);
+  Object.assign(form.elements.url, { value: 'https://learn.microsoft.com/en-us/windows/' });
   form.listeners.input();
   send();
   assert.equal(handoffs.length, 1);

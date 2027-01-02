@@ -2,7 +2,7 @@
 import { REPO, SITE } from '../src/links.js';
 import { isHosted, shownAs } from '../src/lookup.js';
 import { steps } from '../src/steps.js';
-import { FAKE, SYSTEM, VERDICT } from '../src/words.js';
+import { FAKE, LOOK, SYSTEM, VERDICT, notThere } from '../src/words.js';
 
 export const esc = (s) => String(s).replace(/[&<>"'`]/g, (c) => `&#${c.charCodeAt(0)};`);
 // Text between backticks becomes <code>
@@ -12,13 +12,21 @@ const rich = (s) => s.split('`').map((part, i) => (i % 2 ? `<code>${esc(part)}</
 const share = (title, text, path) => Object.entries({ title, description: text, type: 'website', url: `${SITE}${path}`, image: `${SITE}card.png` })
   .map(([k, v]) => `<meta property="og:${k}" content="${esc(v)}">`).concat('<meta name="twitter:card" content="summary_large_image">').join('\n');
 
-const link = (e, up) => `<li><a href="${up}${e.id}/"><span class="dot ${e.stop}" aria-hidden="true"></span>${esc(e.name)} <span class="proc">${esc(shownAs(e))}</span></a></li>`;
+const link = (e, up) => `<li><a href="${up}${e.id}/"><span class="dot ${e.stop}" role="img" aria-label="${esc(VERDICT[e.stop])}"></span>${esc(e.name)} <span class="proc">${esc(shownAs(e))}</span></a></li>`;
 
 function block(title, list) {
   return `  <h2>${title}</h2>\n${list.map(({ run, why }) => (run
     ? `  <p class="why">${esc(why)}</p>\n  <div class="step"><code>${esc(run)}</code></div>`
     : `  <p>${rich(why)}</p>`)).join('\n')}\n`;
 }
+
+const real = (folder) => `  <h2>Is it the real one?</h2>
+  <p><strong>Where the real one is:</strong> ${folder.map((f) => `<code>${esc(f)}</code>`).join(' or ')}. ${esc(notThere(folder))}</p>
+  <p class="hint">${esc(LOOK)}</p>
+`;
+
+// Many answers rest on the list that Microsoft wrote for this edition of Windows
+const IOT = /\/iot-enterprise\//;
 
 function page(e, entries) {
   const heading = `Can I stop ${shownAs(e)}?`;
@@ -41,17 +49,18 @@ ${share(heading, short, `${e.id}/`)}
 <body>
 <header>
   <a class="name" href="../../">canistopit</a>
-  <nav><a href="../../tasks/">Open tasks</a> <a href="../../add/">Add a process</a> <a href="${REPO}">GitHub</a></nav>
+  <nav><a href="../../check/">Check your computer</a> <a href="../../tasks/">Open tasks</a> <a href="../../add/">Add a process</a> <a href="${REPO}">GitHub</a></nav>
 </header>
 <main>
   <p class="where">${esc(e.name)} on ${SYSTEM[e.system]}</p>
   <h1>Can I stop <span class="cmd">${esc(shownAs(e))}</span>?</h1>
   <p class="verdict ${e.stop}">${esc(VERDICT[e.stop])}</p>
   <p>${rich(e.what)}</p>
-${e.process.length > 1 ? `  <p class="hint">This answer covers ${e.process.map((x) => `<code>${esc(x)}</code>`).join(', ')}.</p>\n` : ''}${fact('If you stop it:', e.if_stopped)}${fact('Try this first:', e.try_first)}${fact('Good to know:', e.note)}${s ? `${s.where ? `  <p class="hint">${esc(s.where)}</p>\n` : ''}${s.before ? block('Before you start', [s.before]) : ''}${block('Turn it off', s.off)}${block('Turn it back on', s.on)}` : ''}${others.length ? `  <h2>Services that can run inside it</h2>\n  <ul class="links">${others.map((o) => link(o, '../../')).join('')}</ul>\n` : ''}  <h2>Where this comes from</h2>
+${e.process.length > 1 ? `  <p class="hint">This answer covers ${e.process.map((x) => `<code>${esc(x)}</code>`).join(', ')}.</p>\n` : ''}${fact('If you stop it:', e.if_stopped)}${fact('Try this first:', e.try_first)}${fact('Good to know:', e.note)}${s ? `${s.where ? `  <p class="hint">${esc(s.where)}</p>\n` : ''}${s.before ? block('Before you start', [s.before]) : ''}${block('Turn it off', s.off)}${block('Turn it back on', s.on)}` : ''}${others.length ? `  <h2>Services that can run inside it</h2>\n  <ul class="links">${others.map((o) => link(o, '../../')).join('')}</ul>\n` : ''}${e.folder ? real(e.folder) : ''}  <h2>Where this comes from</h2>
   <ul class="sources">${e.sources.map((src) => `<li><a href="${esc(src.url)}">${esc(src.says)}</a></li>`).join('')}</ul>
-  <p class="hint">Checked ${esc(e.checked)}. ${esc(FAKE)} <a href="${REPO}/issues/new/choose">Report a wrong answer</a> or <a href="${REPO}/edit/main/entries/${e.id}.yaml">improve it</a>.</p>
+${e.stop !== 'no' && e.sources.some((src) => IOT.test(src.url)) ? '  <p class="hint">Microsoft wrote its list for Windows IoT Enterprise for devices that do one job. On your own computer, go by what you would lose.</p>\n' : ''}  <p class="hint">Checked ${esc(e.checked)}. ${esc(FAKE)} <a href="${REPO}/issues/new/choose">Report a wrong answer</a> or <a href="${REPO}/edit/main/entries/${e.id}.yaml">improve it</a>.</p>
 ${e.by ? `  <p class="hint">Written by ${e.by.map((name) => `<a href="https://github.com/${esc(name)}">@${esc(name)}</a>`).join(', ')}.</p>\n` : ''}  <p class="hint">Volunteers write these answers. <a href="../../tasks/">Write one yourself</a>, with no code.</p>
+  <p><a href="../../">Look up another process</a> or <a href="../../check/">check your whole computer</a>.</p>
 </main>
 </body>
 </html>
@@ -63,7 +72,7 @@ function sitemap(entries) {
   const url = (path, day) => `<url><loc>${esc(`${SITE}${path}`)}</loc>${day ? `<lastmod>${day}</lastmod>` : ''}</url>`;
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${[url(''), url('add/'), url('tasks/'), ...entries.map((e) => url(`${e.id}/`, e.checked))].join('\n')}
+${[url(''), url('check/'), url('add/'), url('tasks/'), ...entries.map((e) => url(`${e.id}/`, e.checked))].join('\n')}
 </urlset>
 `;
 }

@@ -7,6 +7,17 @@ export function el(tag, props = {}, ...children) {
   return node;
 }
 
+/** The coloured mark of an answer. Its colour says nothing to a screen reader, so it has words too. */
+export function dot(stop) {
+  const node = el('span', { className: `dot ${stop}` });
+  node.setAttribute('role', 'img');
+  node.setAttribute('aria-label', VERDICT[stop]);
+  return node;
+}
+
+/** The system of this browser. Phones and anything unusual count as Windows, which most people look up. */
+export const thisSystem = (userAgent = navigator.userAgent) => (/Macintosh/.test(userAgent) ? 'macos' : /X11/.test(userAgent) ? 'linux' : 'windows');
+
 // Text between backticks becomes <code>
 export const rich = (text) => text.split('`').map((part, i) => (i % 2 ? el('code', { textContent: part }) : part));
 export const fact = (label, text) => text && el('p', {}, el('strong', { textContent: `${label} ` }), ...rich(text));

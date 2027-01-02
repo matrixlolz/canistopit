@@ -11,6 +11,8 @@ export interface Entry {
   service?: string;
   /** systemd units */
   units?: string[];
+  /** Folders where the genuine file sits on Windows. "*" stands for any text inside one folder name, such as a version */
+  folder?: string[];
   /** Other names that people use for it */
   aliases?: string[];
   what: string;

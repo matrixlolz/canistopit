@@ -16,7 +16,7 @@ writeFileSync(`${root}dist/entries.js`, `export const entries = ${JSON.stringify
 cpSync(`${root}site`, `${root}dist/site`, { recursive: true });
 writeFileSync(`${root}dist/site/entries.json`, json);
 writeFileSync(`${root}dist/site/rules.json`, JSON.stringify(loadRules()));
-for (const f of ['check.js', 'draft.js', 'links.js', 'lookup.js', 'steps.js', 'tasks.js', 'words.js']) cpSync(`${root}src/${f}`, `${root}dist/site/${f}`);
+for (const f of ['check.js', 'draft.js', 'links.js', 'lookup.js', 'parse.js', 'steps.js', 'tasks.js', 'words.js']) cpSync(`${root}src/${f}`, `${root}dist/site/${f}`);
 for (const [path, contents] of pages(entries, readFileSync(`${root}site/index.html`, 'utf8'))) {
   mkdirSync(dirname(`${root}dist/site/${path}`), { recursive: true });
   writeFileSync(`${root}dist/site/${path}`, contents);

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Backs the promise on this page: the browser refuses every request to another site, and sends no form. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check your computer: what is running, and what can you turn off?</title>
+<meta name="description" content="Paste the list of what is running on Windows, macOS or Linux, and see what you can turn off and what to leave running. You install nothing, and the list stays in your browser.">
+<link rel="canonical" href="https://matrixlolz.github.io/canistopit/check/">
+<meta property="og:title" content="Check your computer: what is running, and what can you turn off?">
+<meta property="og:description" content="Paste the list of what is running on Windows, macOS or Linux, and see what you can turn off and what to leave running. You install nothing, and the list stays in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://matrixlolz.github.io/canistopit/check/">
+<meta property="og:image" content="https://matrixlolz.github.io/canistopit/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='%231f4fa8'/%3E%3Crect x='5' y='5' width='6' height='6' rx='1' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css">
+<script type="module" src="../computer.js"></script>
+</head>
+<body>
+<header>
+  <a class="name" href="../">canistopit</a>
+  <nav><a href="../tasks/">Open tasks</a> <a href="../add/">Add a process</a> <a href="https://github.com/matrixlolz/canistopit">GitHub</a></nav>
+</header>
+<main>
+  <h1>Check your computer</h1>
+  <p>Paste the list of what is running, and see what you can turn off. You install nothing.</p>
+  <noscript><p>This page needs JavaScript to read your list. Without it, you can use the <a href="https://github.com/matrixlolz/canistopit#try-it">canistopit command</a>: <code>npx github:matrixlolz/canistopit --running</code></p></noscript>
+  <div class="fields">
+    <fieldset>
+      <legend>System</legend>
+      <label><input type="radio" name="system" value="windows" autocomplete="off" checked> Windows</label>
+      <label><input type="radio" name="system" value="macos" autocomplete="off"> macOS</label>
+      <label><input type="radio" name="system" value="linux" autocomplete="off"> Linux</label>
+    </fieldset>
+
+    <ol class="how" data-system="windows">
+      <li>Press the Windows key, type <strong>cmd</strong> and press Enter. This opens Command Prompt. Terminal and PowerShell work too.</li>
+      <li>Copy this line, paste it there with a right-click, and press Enter.
+        <div class="step"><code>tasklist /svc /fo csv | clip</code></div>
+        <span class="hint">It lists the names and puts them on your clipboard, and changes nothing.</span></li>
+      <li>Click the box below and press Ctrl+V.</li>
+    </ol>
+    <ol class="how" data-system="macos" hidden>
+      <li>Press Command+Space, type <strong>Terminal</strong> and press Return.</li>
+      <li>Copy this line, paste it there with Command+V, and press Return.
+        <div class="step"><code>ps -axwwo comm=</code></div>
+        <span class="hint">It lists the names, and changes nothing.</span></li>
+      <li>Press Command+A and Command+C to copy what it shows. Then click the box below and press Command+V.</li>
+    </ol>
+    <ol class="how" data-system="linux" hidden>
+      <li>Open Terminal from your list of apps. On many systems, Ctrl+Alt+T opens it too.</li>
+      <li>Copy this line, paste it there with Ctrl+Shift+V, and press Enter.
+        <div class="step"><code>ps -eo ppid=,comm=</code></div>
+        <span class="hint">It lists the names, and changes nothing.</span></li>
+      <li>Select what it shows and press Ctrl+Shift+C. Then click the box below and press Ctrl+V.</li>
+    </ol>
+
+    <label for="list">Your list</label>
+    <textarea id="list" class="list" rows="7" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="private"></textarea>
+    <p class="hint" id="private">Your list stays in your browser. Nothing is sent.</p>
+    <label for="file">Or choose a text file that holds the list, or drop it on this page</label>
+    <input id="file" type="file" accept=".txt,.csv,.log,text/plain,text/csv" autocomplete="off">
+  </div>
+  <p id="summary" class="summary" role="status"></p>
+  <div id="out"></div>
+</main>
+</body>
+</html>

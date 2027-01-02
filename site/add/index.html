@@ -19,7 +19,7 @@
 <body>
 <header>
   <a class="name" href="../">canistopit</a>
-  <nav><a href="../tasks/">Open tasks</a> <a href="https://github.com/matrixlolz/canistopit">GitHub</a></nav>
+  <nav><a href="../check/">Check your computer</a> <a href="../tasks/">Open tasks</a> <a href="https://github.com/matrixlolz/canistopit">GitHub</a></nav>
 </header>
 <main>
   <h1>Add a process</h1>
@@ -45,6 +45,9 @@
       <label for="service">Service name, if it is a Windows service</label>
       <input id="service" name="service" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Spooler" aria-describedby="service-hint">
       <p class="hint" id="service-hint">Open Services in Windows and double-click the service. The window shows its service name, its startup type, and the program that runs it. If that program is svchost.exe, write svchost.exe above.</p>
+      <label for="folder">Folder where the file is <span class="hint">(optional)</span></label>
+      <textarea id="folder" name="folder" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="C:\Windows\System32" aria-describedby="folder-hint"></textarea>
+      <p class="hint" id="folder-hint">This helps people notice a fake. In Task Manager, right-click it and choose Open file location. Put several folders on lines of their own, and write * for a part that differs between computers, such as a version. Leave this empty for svchost.exe.</p>
     </div>
 
     <label for="what">What it does, in one sentence</label>
@@ -60,10 +63,14 @@
     <label for="if_stopped">What stops working without it</label>
     <textarea id="if_stopped" name="if_stopped" rows="2" maxlength="260" placeholder="You can't print, and Windows doesn't show your printers."></textarea>
 
+    <label for="try_first">Something gentler to try first <span class="hint">(optional)</span></label>
+    <textarea id="try_first" name="try_first" rows="2" maxlength="260" placeholder="Pause it in the app's settings."></textarea>
+
     <div id="ways" hidden>
       <div id="startup" hidden>
         <label for="start">Startup type of the service</label>
         <select id="start" name="start">
+          <option value="" selected disabled>Choose what Services shows</option>
           <option value="auto">Automatic</option>
           <option value="delayed-auto">Automatic (Delayed Start)</option>
           <option value="demand">Manual</option>
@@ -100,7 +107,7 @@
     <button id="retry-validation" type="button" class="plain" hidden>Try loading again</button>
     <button id="continue" type="submit" disabled>Continue on GitHub</button>
     <p class="hint">If the form cannot load, you can use the <a href="https://github.com/matrixlolz/canistopit/blob/main/CONTRIBUTING.md">contribution guide</a> instead.</p>
-    <p class="hint">GitHub opens in a new tab with the file filled in. Press <strong>Commit changes</strong>, then <strong>Propose changes</strong>, then <strong>Create pull request</strong>. Nothing is sent before that.</p>
+    <p class="hint">GitHub opens in a new tab with the file filled in. If GitHub asks, press <strong>Fork this repository</strong> first. That makes your own copy of the project. Then press <strong>Commit changes</strong>, then <strong>Propose changes</strong>, then <strong>Create pull request</strong>. Nothing is sent before that.</p>
     <details>
       <summary>See the file</summary>
       <pre id="file"></pre>

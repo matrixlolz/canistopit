@@ -9,8 +9,8 @@ const status = document.querySelector('#load-status');
 const retry = document.querySelector('#retry-validation');
 const submit = document.querySelector('#continue');
 const LABEL = {
-  name: 'What people call it', process: 'The name that the task manager shows', what: 'What it does', stop: 'Can people stop it?', if_stopped: 'What stops working without it',
-  sources: "The maker's own page, and what it says", service: 'Service name', start: 'Startup type', units: 'systemd units', turn_off: 'How to turn it off', turn_on: 'How to turn it back on', note: 'Anything else', by: 'Your GitHub name', says: 'What that page says',
+  name: 'What people call it', process: 'The name that the task manager shows', what: 'What it does', stop: 'Can people stop it?', if_stopped: 'What stops working without it', try_first: 'Something gentler to try first',
+  sources: "The maker's own page, and what it says", service: 'Service name', start: 'Startup type', units: 'systemd units', folder: 'Folder where the file is', turn_off: 'How to turn it off', turn_on: 'How to turn it back on', note: 'Anything else', by: 'Your GitHub name', says: 'What that page says',
 };
 const FIRST = { sources: 'url' };
 
@@ -75,9 +75,10 @@ function wrong(entry, system) {
     const field = text.match(/"(\w+)"/)?.[1];
     if (text.endsWith('is missing')) return { field, text: `Still empty: ${LABEL[field] ?? field}` };
     if (text.startsWith('every source needs')) return { field: entry.sources[0].url ? 'says' : 'sources', text: `Still empty: ${entry.sources[0].url ? LABEL.says : "The maker's own page"}` };
+    if (text.startsWith('"service" needs')) return { field: 'start', text: `Still empty: ${LABEL.start}` };
     if (text.startsWith('say how to turn it off')) return { field: system === 'windows' ? 'service' : system === 'linux' ? 'units' : 'turn_off', text: 'Say how to turn it off and back on' };
     if (text.includes('go together')) return { field: 'turn_on', text: 'Say how to turn it off and also how to turn it back on' };
-    if (text.includes('is not in rules/sources.yaml')) return { field: 'url', text: `${text.split(' ')[0]} isn't on the list of official sites yet. If it is the maker's own site, press the button again and add it to rules/sources.yaml in the same pull request`, soft: true };
+    if (text.includes('is not in rules/sources.yaml')) return { field: 'url', text: `${text.split(' ')[0]} isn't on the list of official sites yet. If it is the maker's own site, press the button again and say so in your pull request. The check stays red until a maintainer adds the site`, soft: true };
     return { field, text: text.replace(/"(\w+)"/g, (all, k) => (LABEL[k] ? `“${LABEL[k]}”` : all)) };
   });
 }

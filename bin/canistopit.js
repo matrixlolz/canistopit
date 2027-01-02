@@ -1,12 +1,15 @@
 #!/usr/bin/env node
 import { readFileSync } from 'node:fs';
 import { explain, find, hosted, suggest } from '../src/lookup.js';
-import { SITE } from '../src/links.js';
-import { clean, renderEntry, renderList, renderMissing } from '../src/render.js';
-import { SYSTEM_OF, running } from '../src/running.js';
+import { SITE, newEntryUrl } from '../src/links.js';
+import { clean, renderElsewhere, renderEntry, renderList, renderMissing, renderUnread } from '../src/render.js';
+import { SYSTEM_OF, paths, running } from '../src/running.js';
+import { elsewhere } from '../src/where.js';
 import { SYSTEM } from '../src/words.js';
 
-const HELP = `canistopit: can I stop this process?
+// npx runs this without installing it, so afterwards there is no "canistopit" to type
+const ME = process.env.npm_command === 'exec' ? 'npx github:matrixlolz/canistopit' : 'canistopit';
+const HELP = `canistopit: can I stop this process?${ME === 'canistopit' ? '' : `\nIn this list, canistopit is short for ${ME}.`}
 
   canistopit SearchIndexer.exe   look up a process or a service
   canistopit --running           explain what is running on this computer
@@ -29,8 +32,8 @@ const json = take('--json');
 let system = SYSTEM_OF[process.platform];
 const at = args.indexOf('--system');
 if (at !== -1) {
-  [, system] = args.splice(at, 2);
-  if (!SYSTEM[system]) fail('Usage: --system windows|macos|linux');
+  system = args.splice(at, 2)[1]?.toLowerCase().replace(/^mac$/, 'macos');
+  if (!Object.hasOwn(SYSTEM, system)) fail('Usage: --system windows|macos|linux');
 }
 if (take('--help') || take('-h')) { console.log(HELP); process.exit(); }
 if (take('--version')) {
@@ -49,7 +52,7 @@ const color = Boolean(process.stdout.isTTY) && !process.env.NO_COLOR;
 const print = (value, text) => console.log(json ? JSON.stringify(value, null, 2) : text);
 const mode = ['--running', '--missing', '--list'].find(take);
 const unknownFlag = args.find((a) => a.startsWith('-'));
-if (unknownFlag) fail(`Unknown option ${unknownFlag}. Try: canistopit --help`);
+if (unknownFlag) fail(`Unknown option ${unknownFlag}. Try: ${ME} --help`);
 
 if (mode === '--list') {
   const list = at === -1 ? entries : entries.filter((e) => e.system === system);
@@ -58,14 +61,17 @@ if (mode === '--list') {
   if (system !== SYSTEM_OF[process.platform]) fail(`${mode} works for the computer it runs on.`);
   let now;
   try { now = running(); } catch (e) { fail(`Couldn't read the list of running programs: ${e.message}`); }
-  // Kernel threads have no program to look up, so they never count as missing
-  const { known, unknown } = explain(now.filter((p) => !p.kernel || find(p.name, entries, system).length), entries, system);
+  const { known, unknown } = explain(now, entries, system);
   if (mode === '--missing') {
     print(unknown, unknown.length
-      ? [...unknown.map(clean), '', `${unknown.length} without an entry. Leave out private names if you share this list.`, `Pick one that you know and add it: ${SITE}add/`].join('\n')
+      ? [...unknown.map(clean), '', `${unknown.length} without an entry. Leave out private names if you share this list.`, `Pick one that you know and add it: ${SITE}${newEntryUrl('', system)}`].join('\n')
       : 'Everything that is running has an entry.');
   } else {
-    print({ known, unknown }, [known.length ? renderList(known, color) : 'Nothing that is running has an entry yet.', '', unknown.length ? `${unknown.length} more have no entry yet. To see them: canistopit --missing` : '', known.length ? 'For one of them: canistopit <name>' : ''].filter((l, i) => i < 2 || l).join('\n'));
+    // Without the folders, which only Windows has here, the rest of the answer stays the same
+    const places = system === 'windows' ? paths() : null;
+    const { found, unread } = places ? elsewhere(places, entries, process.env) : { unread: [] };
+    const text = [known.length ? renderList(known, color) : 'Nothing that is running has an entry yet.', '', unknown.length ? `${unknown.length} more have no entry yet. To see them: ${ME} --missing` : '', known.length ? `For one of them: ${ME} <name>` : '', renderUnread(unread)];
+    print({ known, unknown, elsewhere: found }, renderElsewhere(found ?? [], color) + text.filter((l, i) => i < 2 || l).join('\n'));
   }
 } else {
   if (!args.length) { console.log(HELP); process.exit(2); }
@@ -75,7 +81,7 @@ if (mode === '--list') {
   const here = found.filter((e) => e.system === system);
   const shown = json || !here.length ? found : here;
   if (json) console.log(JSON.stringify(shown, null, 2));
-  else if (!shown.length) console.log(renderMissing(query, suggest(query, entries)));
+  else if (!shown.length) console.log(renderMissing(query, suggest(query, entries), system));
   else {
     console.log(shown.map((e) => renderEntry(e, color)).join('\n'));
     const inside = hosted(query, entries);
