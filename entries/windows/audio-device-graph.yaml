@@ -1,5 +1,6 @@
 name: Windows Audio Device Graph Isolation
 process: [audiodg.exe]
+folder: [C:\Windows\System32]
 what: Mixes the sound of all your programs and applies sound effects.
 stop: no
 if_stopped: The sound of most programs goes through it, so they fall silent.

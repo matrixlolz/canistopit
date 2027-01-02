@@ -1,7 +1,8 @@
 name: Microsoft Defender Antivirus
 process: [MsMpEng.exe]
 service: WinDefend
-aliases: [Antimalware Service Executable]
+folder: [C:\Program Files\Windows Defender, C:\ProgramData\Microsoft\Windows Defender\Platform\*]
+aliases: [Antimalware Service Executable, Microsoft Defender Antimalware Service]
 what: Checks files and programs for malware.
 stop: no
 if_stopped: Files aren't scanned and threats aren't removed.

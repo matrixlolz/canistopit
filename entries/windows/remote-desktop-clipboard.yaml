@@ -1,6 +1,7 @@
 name: Remote Desktop clipboard
 process: [rdpclip.exe]
-aliases: [RDP Clip Monitor]
+folder: [C:\Windows\System32]
+aliases: [RDP Clip Monitor, RDP Clipboard Monitor]
 what: Lets you copy and paste between your own computer and one that you use through Remote Desktop.
 stop: no
 if_stopped: Copy and paste between the two computers stops working.

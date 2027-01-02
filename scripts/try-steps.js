@@ -2,7 +2,7 @@
 // It really stops services, so it only runs on a throwaway machine such as a GitHub runner.
 import { spawnSync } from 'node:child_process';
 import { steps } from '../src/steps.js';
-import { loadChecked } from './check.js';
+import { loadChecked, safe } from './check.js';
 
 if (!process.env.CI) {
   console.error('This stops real services, so it only runs in CI. To see the steps, use: canistopit <name>');
@@ -65,5 +65,7 @@ for (const e of loadChecked().filter((x) => x.system === system && x.stop !== 'n
   show('Back on', after);
   if (after.some((s, i) => s.off || (before[i].run && !s.run))) failed.push(`${e.name}: the steps did not bring it back`);
 }
+// GitHub shows this on the run's own page, above the log
+if (failed.length && process.env.GITHUB_ACTIONS) console.log(`::error title=Steps that don't work here::${safe(failed.join('\n'))}`);
 console.log(failed.length ? `\n${failed.join('\n')}` : '\nEvery step that this machine could try works.');
 process.exit(failed.length ? 1 : 0);

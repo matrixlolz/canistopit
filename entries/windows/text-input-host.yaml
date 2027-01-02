@@ -1,5 +1,6 @@
 name: Windows text input
 process: [TextInputHost.exe]
+folder: [C:\Windows\SystemApps\*]
 aliases: [Windows Input Experience, Microsoft Text Input Application]
 what: Shows the emoji panel, the clipboard history and dictation when you press their keyboard shortcuts.
 stop: no

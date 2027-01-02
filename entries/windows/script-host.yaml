@@ -1,5 +1,6 @@
 name: Windows Script Host
 process: [wscript.exe, cscript.exe]
+folder: [C:\Windows\System32, C:\Windows\SysWOW64]
 aliases: [Microsoft Windows Based Script Host, Microsoft Console Based Script Host]
 what: Runs scripts, which are files with a list of tasks. Their names usually end in .vbs, .js or .wsf.
 stop: no

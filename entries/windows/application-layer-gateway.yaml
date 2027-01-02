@@ -2,6 +2,7 @@ name: Application Layer Gateway Service
 process: [alg.exe]
 service: ALG
 start: demand
+folder: [C:\Windows\System32]
 what: Helps some kinds of connections, such as FTP file transfers, to work when this computer shares its internet connection.
 stop: depends
 if_stopped: FTP file transfers may fail on devices that get their internet from this computer.

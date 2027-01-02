@@ -1,5 +1,6 @@
 name: Command Prompt
 process: [cmd.exe]
+folder: [C:\Windows\System32, C:\Windows\SysWOW64]
 aliases: [Windows Command Processor]
 what: Runs commands that people type into its window, or that another program hands to it.
 stop: depends

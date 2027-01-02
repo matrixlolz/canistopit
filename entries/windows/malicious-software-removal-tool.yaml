@@ -1,6 +1,7 @@
 name: Windows Malicious Software Removal Tool
 process: [MRT.exe]
-aliases: [MSRT, KB890830]
+folder: [C:\Windows\System32]
+aliases: [MSRT, KB890830, Microsoft Windows Malicious Software Removal Tool]
 what: Looks for certain widespread malware about once a month and removes it.
 stop: no
 if_stopped: Malware that it would have found stays on the computer.

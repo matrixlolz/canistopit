@@ -1,5 +1,6 @@
 name: Windows Shell Experience Host
 process: [ShellExperienceHost.exe]
+folder: [C:\Windows\SystemApps\*]
 what: Shows parts of the Windows desktop. On Windows 10 version 1809 and older, the Start menu is one of them.
 stop: no
 if_stopped: The parts that it shows stop working until it runs again. On Windows 10 version 1809 and older, the Start menu doesn't open.

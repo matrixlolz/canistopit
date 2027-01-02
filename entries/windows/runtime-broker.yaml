@@ -1,5 +1,6 @@
 name: Runtime Broker
 process: [RuntimeBroker.exe]
+folder: [C:\Windows\System32]
 what: Helps Windows manage permissions for your apps.
 stop: no
 if_stopped: Windows uses it to manage what your apps may do. It normally needs only a few megabytes of memory.

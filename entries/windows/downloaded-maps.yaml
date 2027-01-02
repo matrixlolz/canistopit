@@ -1,7 +1,7 @@
 name: Downloaded Maps Manager
 process: [svchost.exe]
 service: MapsBroker
-start: auto
+start: delayed-auto
 what: Gives apps access to maps that you downloaded to use offline.
 stop: depends
 if_stopped: Apps can't open downloaded maps.

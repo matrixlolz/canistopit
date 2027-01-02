@@ -1,5 +1,6 @@
 name: Splwow64
 process: [splwow64.exe]
+folder: [C:\Windows]
 aliases: [Print driver host for applications, Print driver host for 32bit applications]
 what: Helps 32-bit programs print on 64-bit Windows.
 stop: no

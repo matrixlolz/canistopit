@@ -4,37 +4,61 @@ Pick any of these, or something else that you know. Search the [issues](../../is
 
 ## Windows services
 
-Microsoft's [service guide](https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services) covers these:
+Microsoft's [service guide](https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services) covers these. Each one is a small entry from one or two pages:
 
-- `Themes`
-- `TrkWks` (Distributed Link Tracking Client)
+- `SCardSvr` (Smart Card)
 - `PhoneSvc` (Phone Service)
-- `OneSyncSvc` (Sync Host)
-- `CDPSvc` (Connected Devices Platform)
-- `TabletInputService` (touch keyboard)
-- `Audiosrv` (Windows Audio)
-- `DPS` (Diagnostic Policy Service)
-- `DusmSvc` (Data Usage)
-- `ShellHWDetection` (AutoPlay)
-- `iphlpsvc` (IP Helper)
-- `TokenBroker` (Web Account Manager)
+- `WwanSvc` (WWAN AutoConfig)
+- `dot3svc` (Wired AutoConfig)
+- `lltdsvc` (Link-Layer Topology Discovery Mapper)
+- `RasAuto` (Remote Access Auto Connection Manager)
+- `SstpSvc` (Secure Socket Tunneling Protocol Service)
+- `PolicyAgent` (IPsec Policy Agent)
+- `IKEEXT` (IKE and AuthIP IPsec Keying Modules)
+- `FDResPub` (Function Discovery Resource Publication)
+- `seclogon` (Secondary Logon)
+- `UserManager` (User Manager)
+- `SDRSVC` (Windows Backup)
+- `Fax`
+- `wisvc` (Windows Insider Service)
+- `WalletService`
+- `SEMgrSvc` (Payments and NFC/SE Manager)
+- `CscService` (Offline Files)
+- `StorSvc` (Storage Service)
+- `InstallService` (Microsoft Store Install Service)
 
 ## Windows programs
 
 You need to find the maker's page for these:
 
-- `ctfmon.exe`
-- `taskhostw.exe`
-- `sihost.exe`
-- `fontdrvhost.exe`
-- `StartMenuExperienceHost.exe`
-- `MoUsoCoreWorker.exe`
-- `CompatTelRunner.exe` (Microsoft Compatibility Telemetry)
-- `smartscreen.exe`
-- `PhoneExperienceHost.exe` (Phone Link)
+- `ApplicationFrameHost.exe`
+- `LockApp.exe`
 - `Widgets.exe`
 - `GameBar.exe`
-- `gamingservices.exe`
+- `dasHost.exe`
+- `UserOOBEBroker.exe`
+- `wermgr.exe`
+- `MSBuild.exe`
+- `WindowsTerminal.exe`
+
+## Apps on Windows
+
+Link the maker's own help page that says what the program does, and how to close it or keep it from starting:
+
+- Steam: `steam.exe`, `steamwebhelper.exe` and `SteamService.exe`. Its [help article](https://help.steampowered.com/en/faqs/view/6089-6768-F7FB-C46F) says how to keep it from starting
+- `NVDisplay.Container.exe` and `nvcontainer.exe` (NVIDIA)
+- `RadeonSoftware.exe` (AMD)
+- `igfxEM.exe` and `igfxCUIService.exe` (Intel graphics)
+- `RtkAudUService64.exe` (Realtek)
+- `iCUE.exe` (Corsair)
+- `Lenovo.Modern.ImController.exe`
+- `TeamViewer_Service.exe`
+- `AnyDesk.exe`
+- `Spotify.exe`
+- `EADesktop.exe`
+- `Battle.net.exe`
+- `WhatsApp.exe`
+- `opera.exe` and `brave.exe`
 
 ## macOS
 
@@ -48,27 +72,34 @@ Apple's support pages say little about background programs. Apple does publish i
 
 For these, finding Apple's own page is the hard part:
 
-- `WindowServer`
-- `coreaudiod`
-- `cloudd` and `bird`
-- `photoanalysisd`
+- `bird`
+- `photoanalysisd` and `mediaanalysisd`
 - `backupd` (Time Machine)
 - `softwareupdated`
+- `nsurlsessiond`
+- `trustd`
+- `hidd`
+- `powerd`
 
 ## Linux
 
-- `sshd`. The service has different names on different systems, so read how yours starts it
-- `packagekitd`
-- `fwupd`
-- `colord`
-- `accounts-daemon`
-- `rtkit-daemon`
-- `gnome-shell`
-- `gvfsd`
-- `localsearch-3`, called `tracker-miner-fs-3` on older systems
-- `irqbalance`
-- `multipathd`
+- `multipathd` can often be turned off. Who finds the official page that says when?
+- `apport` and `whoopsie`
+- `kerneloops`
+- `acpid`
+- `boltd`
+- `iio-sensor-proxy`
+- `auditd`
+- `udisksd`
+- `smbd` and `nmbd`
+- `tuned`
+- `power-profiles-daemon`
+- `networkd-dispatcher`
+- `evolution-data-server`
+- `xdg-desktop-portal`
+- `kdeconnectd` and `baloo_file`
+- kernel threads such as `rcu_preempt`, `migration`, `kauditd`, `ksmd` and `khungtaskd`
 
 ## Apps on every system
 
-Update helpers and background programs of browsers, chat apps, game launchers and printers. Link the maker's own help page.
+Update helpers and background programs of browsers, chat apps, game launchers and printers. Most entries for apps cover Windows only so far, so the same app on macOS or Linux is welcome too.

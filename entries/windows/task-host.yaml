@@ -1,5 +1,6 @@
 name: Host Process for Windows Tasks
 process: [taskhostw.exe, taskhost.exe]
+folder: [C:\Windows\System32]
 aliases: [Task Host Window]
 what: Runs some of the tasks that Windows starts on a schedule.
 stop: no

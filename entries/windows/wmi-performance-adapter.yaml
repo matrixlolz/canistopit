@@ -1,6 +1,8 @@
 name: WMI Performance Adapter
 process: [WmiApSrv.exe]
 service: wmiApSrv
+folder: [C:\Windows\System32\wbem]
+aliases: [WMI Performance Reverse Adapter]
 what: Passes on figures about how the computer performs to programs that ask for them.
 stop: no
 if_stopped: Tools that measure the computer may miss some figures.

@@ -1,5 +1,6 @@
 name: Device Census
 process: [DeviceCensus.exe]
+folder: [C:\Windows\System32]
 aliases: [Census]
 what: Sends Microsoft facts about the computer, such as its memory, its screens and its version of Windows.
 stop: no

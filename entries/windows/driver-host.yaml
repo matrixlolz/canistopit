@@ -1,5 +1,7 @@
 name: Windows Driver Foundation
 process: [WUDFHost.exe]
+folder: [C:\Windows\System32]
+aliases: [Windows Driver Foundation - User-mode Driver Framework Host Process]
 what: Runs the drivers of some devices, apart from the rest of Windows.
 stop: no
 if_stopped: The devices whose drivers run inside it can stop working.

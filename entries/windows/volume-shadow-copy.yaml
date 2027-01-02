@@ -1,7 +1,8 @@
 name: Volume Shadow Copy
 process: [VSSVC.exe]
 service: VSS
-aliases: [swprv, Microsoft Software Shadow Copy Provider]
+folder: [C:\Windows\System32]
+aliases: [swprv, Microsoft Software Shadow Copy Provider, Microsoft Volume Shadow Copy Service]
 what: Takes snapshots of your files for backups and for System Restore.
 stop: no
 if_stopped: Backups can fail. System Restore uses it too.

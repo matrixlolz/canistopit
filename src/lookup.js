@@ -4,7 +4,7 @@ const HOST = 'svchost'; // one Windows program that runs many services
 
 /** "C:\Windows\System32\SearchIndexer.exe" and "searchindexer" are the same process. */
 export function normalize(name) {
-  const text = String(name).trim().replace(/^["'[]+|["'\]]+$/g, '').toLowerCase();
+  const text = String(name).replace(/\s*[®™]/g, '').trim().replace(/^["'[]+|["'\]]+$/g, '').toLowerCase();
   const thread = text.match(/^(jbd2(?=\/)|[a-z_]+(?=\/(u?\d|r-)))/); // Linux shows kernel threads as "kworker/0:1-events" or "jbd2/sda1-8"
   if (thread) return thread[1];
   // Task Manager writes "Steam (32 bit) (5)" and "Service Host: Clipboard User Service_4a3b2", and systemd writes "cups.service"

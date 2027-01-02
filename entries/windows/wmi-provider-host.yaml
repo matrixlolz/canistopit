@@ -1,5 +1,6 @@
 name: WMI Provider Host
 process: [WmiPrvSE.exe]
+folder: [C:\Windows\System32\wbem, C:\Windows\SysWOW64\wbem]
 aliases: [Winmgmt, Windows Management Instrumentation]
 what: Answers questions from other programs about the computer, such as its hardware and settings.
 stop: no

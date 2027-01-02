@@ -1,6 +1,8 @@
 name: Distributed Transaction Coordinator
 process: [msdtc.exe]
 service: MSDTC
+folder: [C:\Windows\System32]
+aliases: [Microsoft Distributed Transaction Coordinator Service]
 what: Helps programs make one change across several databases or file systems at the same time.
 stop: no
 if_stopped: Programs that make changes like that can't finish them.

@@ -1,5 +1,6 @@
 name: Hyper-V Host Compute Service
 process: [vmcompute.exe]
+folder: [C:\Windows\System32]
 what: Creates and looks after containers, which are closed-off spaces for programs. Docker uses it, for example.
 stop: no
 if_stopped: Windows containers, such as Docker's, and virtual machines in Hyper-V may not start.

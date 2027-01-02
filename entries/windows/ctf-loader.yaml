@@ -1,5 +1,6 @@
 name: CTF Loader
 process: [ctfmon.exe]
+folder: [C:\Windows\System32, C:\Windows\SysWOW64]
 aliases: [Text Services Framework]
 what: Manages the text services of Windows on your desktop, and shows the language bar.
 stop: no

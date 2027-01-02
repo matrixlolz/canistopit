@@ -1,6 +1,7 @@
 name: Windows Installer
 process: [msiexec.exe]
 service: msiserver
+folder: [C:\Windows\System32, C:\Windows\SysWOW64]
 what: Installs, changes and removes programs that come as an .msi file.
 stop: no
 if_stopped: Programs that come this way can't be installed, changed or removed.

@@ -1,5 +1,6 @@
 name: OpenConsole
 process: [OpenConsole.exe]
+aliases: [Console Window and PTY Host (Open Source)]
 what: Connects command-line programs to Windows. It's the Console Window Host in a copy that comes with some Microsoft apps.
 stop: no
 if_stopped: The command-line program that it belongs to can't show or read text any more.

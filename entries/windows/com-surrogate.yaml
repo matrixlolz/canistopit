@@ -1,5 +1,6 @@
 name: COM Surrogate
 process: [dllhost.exe]
+folder: [C:\Windows\System32, C:\Windows\SysWOW64]
 what: Runs add-ons of other programs, such as the ones that make thumbnails in folders, so that a crash doesn't take the program down too.
 stop: no
 if_stopped: The add-on inside it stops, so thumbnails can be missing, for example.

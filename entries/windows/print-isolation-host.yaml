@@ -1,5 +1,6 @@
 name: Print Isolation Host
 process: [PrintIsolationHost.exe]
+folder: [C:\Windows\System32]
 aliases: [Printer Driver Isolation]
 what: Runs printer drivers apart from the rest of printing, so that one faulty driver doesn't stop your other printers.
 stop: no

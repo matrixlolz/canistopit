@@ -1,5 +1,6 @@
 name: Usermode Font Driver Host
 process: [fontdrvhost.exe]
+folder: [C:\Windows\System32]
 aliases: [Font Driver Host]
 what: Reads the fonts that programs show text with. It's kept apart from the core of Windows, so a harmful font can do less.
 stop: no

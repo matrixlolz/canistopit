@@ -1,5 +1,6 @@
 name: User Account Control prompt
 process: [consent.exe]
+folder: [C:\Windows\System32]
 aliases: [UAC, Consent UI for administrative applications]
 what: Shows the question whether an app may get administrator rights.
 stop: no

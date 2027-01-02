@@ -1,6 +1,6 @@
 name: Google Updater
 process: [updater.exe, GoogleUpdate.exe]
-aliases: [GoogleUpdater, Google Update]
+aliases: [GoogleUpdater, Google Update, Google Updater (x86)]
 what: Checks for new versions of Chrome and other Google programs, and installs them.
 stop: no
 if_stopped: Chrome and other Google programs can miss security fixes.

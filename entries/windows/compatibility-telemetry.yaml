@@ -1,5 +1,6 @@
 name: Microsoft Compatibility Telemetry
 process: [CompatTelRunner.exe]
+folder: [C:\Windows\System32]
 aliases: [Microsoft Compatibility Appraiser, Compatibility Appraiser]
 what: Checks whether your programs and drivers will work with the latest version of Windows.
 stop: no

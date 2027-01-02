@@ -1,5 +1,6 @@
 name: Task Manager
 process: [Taskmgr.exe]
+folder: [C:\Windows\System32, C:\Windows\SysWOW64]
 what: Shows how busy your computer is and which programs start with it, and can end programs that don't respond.
 stop: depends
 if_stopped: Its window closes, and you can open it again at any time.

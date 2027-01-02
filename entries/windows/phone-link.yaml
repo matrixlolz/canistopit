@@ -1,5 +1,6 @@
 name: Phone Link
 process: [PhoneExperienceHost.exe]
+folder: [C:\Program Files\WindowsApps\Microsoft.YourPhone_*]
 aliases: [Your Phone]
 what: Shows texts and calls from your phone on your computer. With an Android phone, it shows photos and notifications too.
 stop: depends

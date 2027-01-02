@@ -1,5 +1,7 @@
 name: Start menu
 process: [StartMenuExperienceHost.exe]
+folder: [C:\Windows\SystemApps\*]
+aliases: [Windows Start Experience Host]
 what: Shows the Start menu. Everyone who is signed in has their own copy.
 stop: no
 if_stopped: The Start menu doesn't open, and Windows often shows a critical error.

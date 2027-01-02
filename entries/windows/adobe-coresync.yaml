@@ -1,11 +1,11 @@
 name: Adobe Content Synchronizer
 process: [CoreSync.exe]
+folder: [C:\Program Files (x86)\Adobe\Adobe Sync\CoreSync]
 aliases: [Core Sync, Adobe CoreSync]
 what: Syncs your Creative Cloud files and cloud documents, and keeps Adobe Fonts available in your apps.
 stop: no
 if_stopped: Your Creative Cloud files and cloud documents don't sync, and Adobe Fonts may be missing in your apps.
 try_first: A few seconds of use while files sync is normal. If it stays busy, right-click it on the Details tab of Task Manager and choose Open file location.
-note: Adobe says the real one is in C:\Program Files (x86)\Adobe\Adobe Sync\CoreSync, and that a copy in another place isn't genuine.
 sources:
   - url: https://helpx.adobe.com/creative-cloud/apps/troubleshoot/background-processes-issues/adobe-content-synchronizer.html
     says: What it syncs, and that it keeps Adobe Fonts available.

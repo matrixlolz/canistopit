@@ -1,5 +1,6 @@
 name: Shell Infrastructure Host
 process: [sihost.exe]
+folder: [C:\Windows\System32]
 what: Runs parts of the Windows desktop, and takes part when you share something from an app.
 stop: no
 if_stopped: Parts of the desktop can stop working, such as sharing something with another app.

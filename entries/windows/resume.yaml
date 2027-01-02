@@ -1,5 +1,6 @@
 name: Resume
 process: [CrossDeviceResume.exe]
+folder: [C:\Windows\SystemApps\*]
 aliases: [Cross Device Resume]
 what: Lets you carry on with something from your phone on your computer, such as a song in Spotify or a web page in Edge.
 stop: no

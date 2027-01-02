@@ -2,6 +2,8 @@ name: Windows Search indexer
 process: [SearchIndexer.exe]
 service: WSearch
 start: delayed-auto
+folder: [C:\Windows\System32, C:\Windows\SysWOW64]
+aliases: [Microsoft Windows Search Indexer]
 what: Keeps an index of your files and email so that Windows can search them quickly.
 stop: depends
 if_stopped: Searches in Windows may miss files and emails.

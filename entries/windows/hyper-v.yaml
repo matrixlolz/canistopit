@@ -1,5 +1,6 @@
 name: Hyper-V
 process: [vmms.exe, vmwp.exe]
+folder: [C:\Windows\System32]
 aliases: [Virtual Machine Management Service, Virtual Machine Worker Process]
 what: Looks after virtual machines, which are computers inside your computer. vmwp.exe runs once for each one that is on.
 stop: no

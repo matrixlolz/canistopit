@@ -2,6 +2,8 @@ name: Print Spooler
 process: [spoolsv.exe]
 service: Spooler
 start: auto
+folder: [C:\Windows\System32]
+aliases: [Spooler SubSystem App]
 what: Queues print jobs and talks to your printers.
 stop: depends
 if_stopped: You can't print, and Windows doesn't show your printers.

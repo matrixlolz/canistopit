@@ -1,5 +1,6 @@
 name: Microsoft Defender command-line tool
 process: [MpCmdRun.exe]
+aliases: [Microsoft Malware Protection Command Line Utility, Microsoft Defender Command-Line Utility]
 what: Runs virus scans and fetches the newest virus definitions for Microsoft Defender Antivirus.
 stop: no
 if_stopped: The scan or the update that it is working on doesn't finish.

@@ -1,5 +1,6 @@
 name: Desktop Window Manager
 process: [dwm.exe]
+folder: [C:\Windows\System32]
 what: Draws every window on your screen.
 stop: no
 if_stopped: The screen can't show your windows properly. Windows gives no way to turn it off.

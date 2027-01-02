@@ -1,5 +1,6 @@
 name: Windows Explorer
 process: [explorer.exe]
+folder: [C:\Windows, C:\Windows\SysWOW64]
 aliases: [File Explorer]
 what: Shows the taskbar, the desktop and your folders.
 stop: no

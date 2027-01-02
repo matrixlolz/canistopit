@@ -1,7 +1,7 @@
 name: Microsoft Defender for Endpoint
 process: [MsSense.exe]
 service: Sense
-aliases: [Windows Defender Advanced Threat Protection, EDR sensor]
+aliases: [Windows Defender Advanced Threat Protection, EDR sensor, Windows Defender Advanced Threat Protection Service Executable]
 what: Watches for attacks on computers that a company or school looks after.
 stop: no
 if_stopped: The people who look after the computer can't see attacks on it.

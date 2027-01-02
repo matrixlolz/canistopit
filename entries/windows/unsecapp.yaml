@@ -1,5 +1,7 @@
 name: Unsecapp
 process: [unsecapp.exe]
+folder: [C:\Windows\System32\wbem]
+aliases: [Sink to receive asynchronous callbacks for WMI client application]
 what: Receives information from Windows for another program that asked for it. Windows calls this system WMI.
 stop: no
 if_stopped: The program that started it may stop getting that information.
