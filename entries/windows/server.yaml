@@ -1,10 +1,9 @@
 name: Server
 process: [svchost.exe]
 service: LanmanServer
-start: auto
 what: Shares the folders and printers of this computer with others on your network.
-stop: depends
-if_stopped: Nobody else on your network can open the folders and printers that this computer shares, and some programs can't talk to other computers.
+stop: "no"
+if_stopped: File and printer sharing and named-pipe connections stop working. Remote management can also fail, so leave it running unless an administrator has confirmed the impact.
 try_first: To share nothing, switch off File and printer sharing under Settings > Network & internet > Advanced network settings > Advanced sharing settings > Private networks.
 note: Opening folders that other computers share is a different service, called Workstation.
 sources:
