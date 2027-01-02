@@ -2,6 +2,17 @@
 
 What changed for people who use canistopit. The newest version is on top.
 
+## 0.2.0 (2027-01-02)
+
+- **Check your whole computer.** On the [new page](https://matrixlolz.github.io/canistopit/check/), paste the list of what is running and see what you can turn off, what to leave alone, and what has no entry yet. You install nothing, and the list stays in your browser.
+- **Is it the real one?** Malware likes to borrow the names of Windows programs. For 53 entries, the answer now says which folder the real file is in. On Windows, `canistopit --running` lists names that run from somewhere else.
+- **202 more entries**, so there are 257. Most are for Windows: its desktop programs, security parts and services, and apps such as Chrome, Edge, Teams, Discord, Zoom, Dropbox and Adobe's helpers. macOS went from 4 to 24 and Linux from 20 to 45.
+- Names that Task Manager shows now find their entry too, such as "Client Server Runtime Process" and "Service Host: SysMain".
+- The steps say how to open Terminal as an administrator, what START_TYPE means, and what to do when Windows asks about other services.
+- Downloaded Maps starts as Automatic (Delayed Start), which its steps now bring back. They said Automatic before.
+- The form for a new entry no longer chooses a startup type for you. It has boxes for the folder and for something to try first, and it opens with the right system when you come from a name without an entry.
+- GitHub's Windows 11 and Windows Server machines compare the Windows entries with what they really have: the folder, the program that runs a service, and how the service starts.
+
 ## 0.1.2 (2027-01-01)
 
 - The checks are stricter: an entry can't call a protected process stoppable under its display name, another name for it, or the shortened name that Linux shows.
