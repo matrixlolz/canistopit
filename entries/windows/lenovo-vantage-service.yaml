@@ -1,0 +1,9 @@
+name: Lenovo Vantage Service
+process: [LenovoVantageService.exe]
+what: Works behind Commercial Vantage, Lenovo's app for updates and device information on work computers.
+stop: no
+if_stopped: Commercial Vantage needs it, so the app and the updates that it installs may stop working.
+sources:
+  - url: https://download.lenovo.com/pccbbs/thinkvantage_en/lenovo_commercial_vantage.pdf
+    says: Commercial Vantage requires this service and its add-ins.
+checked: 2027-01-02

@@ -1,0 +1,14 @@
+name: GameDVR and Broadcast User Service
+process: [svchost.exe]
+service: BcastDVRUserService
+aliases: [GameDVR]
+what: Records games and broadcasts them live.
+stop: no
+if_stopped: You can't record or broadcast games with Windows.
+note: Every person who signs in gets their own copy, so its name ends in extra letters and numbers. It doesn't start on its own with Windows.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Windows uses it for game recordings and live broadcasts. Companies that don't need those can disable it.
+  - url: https://learn.microsoft.com/en-us/windows/application-management/per-user-services-in-windows
+    says: It is one of the services that Windows makes for each person who signs in, and its start type is Manual.
+checked: 2027-01-02

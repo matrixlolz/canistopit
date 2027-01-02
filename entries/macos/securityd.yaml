@@ -1,0 +1,10 @@
+name: securityd
+process: [securityd]
+aliases: [Security Server]
+what: Guards your saved passwords and keys in the keychain, and checks permissions for apps.
+stop: no
+if_stopped: Apps can't get at the keychain or check your permission for protected steps.
+sources:
+  - url: https://developer.apple.com/library/archive/documentation/Security/Conceptual/Security_Overview/Architecture/Architecture.html
+    says: It handles keychain access and permissions for apps, and keeps the keys apart from them.
+checked: 2027-01-02

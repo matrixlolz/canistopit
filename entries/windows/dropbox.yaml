@@ -1,0 +1,20 @@
+name: Dropbox
+process: [Dropbox.exe]
+what: Syncs the files in your Dropbox folder with your account online.
+stop: depends
+if_stopped: Changes don't sync between this computer and your Dropbox account until you open it again.
+turn_off:
+  - Click the Dropbox icon on the taskbar, then your picture or initials in the bottom-left corner, then Quit.
+turn_on:
+  - Open the Dropbox app again.
+note: To choose whether it opens together with the computer, open its Preferences and look for Open Dropbox upon startup on the General tab.
+sources:
+  - url: https://help.dropbox.com/installs/desktop-application-overview
+    says: You can close the app completely, and your files stop syncing then.
+  - url: https://help.dropbox.com/installs/uninstall-dropbox
+    says: The steps to quit it on Windows.
+  - url: https://help.dropbox.com/account-settings/view-preferences
+    says: It has to run to sync, and a setting opens it with the computer.
+  - url: https://help.dropbox.com/installs/configuring-firewall
+    says: Dropbox names Dropbox.exe as its program on Windows.
+checked: 2027-01-02

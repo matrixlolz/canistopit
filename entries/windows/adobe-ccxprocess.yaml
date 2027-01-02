@@ -1,0 +1,15 @@
+name: Creative Cloud Content Manager
+process: [CCXProcess.exe]
+aliases: [Adobe CCXProcess]
+what: Brings extra content, such as tutorials, templates and filters, into Adobe's Creative Cloud apps.
+stop: no
+if_stopped: Adobe's apps may not show that content, or may not get the latest of it.
+note: It starts with a Creative Cloud app, and at set times to update its content.
+sources:
+  - url: https://helpx.adobe.com/x-productkb/global/ccxprocess-os-scheduler.html
+    says: What it does, when it runs, and that security software should let it run.
+  - url: https://helpx.adobe.com/x-productkb/global/adobe-background-processes.html
+    says: Adobe describes it, and says that all its background programs have an important role.
+  - url: https://helpx.adobe.com/creative-cloud/apps/troubleshoot/background-processes-issues/content-synchronizer-high-cpu-usage-on-windows.html
+    says: Adobe lists CCXProcess.exe among the programs of Creative Cloud.
+checked: 2027-01-02

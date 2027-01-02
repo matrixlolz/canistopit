@@ -1,0 +1,12 @@
+name: Client License Service
+process: [svchost.exe]
+service: ClipSVC
+what: Supports the Microsoft Store and the apps that you bought there. Windows starts it when it is needed.
+stop: no
+if_stopped: Apps that you bought in the Microsoft Store don't work properly.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft lists it as OK to disable for companies that don't need it, and says that bought Store apps don't work properly without it.
+  - url: https://learn.microsoft.com/en-us/windows-server/security/windows-services/security-guidelines-for-disabling-system-services-in-windows-server
+    says: For Windows Server, Microsoft gives no advice either way, which means leaving it as it is.
+checked: 2027-01-02

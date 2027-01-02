@@ -1,0 +1,15 @@
+name: UPnP Device Host
+process: [svchost.exe]
+service: upnphost
+start: demand
+what: Lets this computer act as a UPnP device, which others on your network can find and use.
+stop: depends
+if_stopped: Programs can't offer this computer as a UPnP device, and network discovery may not turn on.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft lists it as OK to disable, and says that UPnP devices on this computer stop without it.
+  - url: https://learn.microsoft.com/en-us/windows-server/security/windows-services/security-guidelines-for-disabling-system-services-in-windows-server
+    says: For Windows Server, Microsoft lists it as OK to disable too.
+  - url: https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/cannot-turn-on-network-discovery
+    says: On a page for Windows Server 2012, Microsoft says that network discovery needs it.
+checked: 2027-01-02

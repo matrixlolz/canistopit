@@ -1,0 +1,13 @@
+name: Hyper-V
+process: [vmms.exe, vmwp.exe]
+folder: [C:\Windows\System32]
+aliases: [Virtual Machine Management Service, Virtual Machine Worker Process]
+what: Looks after virtual machines, which are computers inside your computer. vmwp.exe runs once for each one that is on.
+stop: no
+if_stopped: Windows can't look after your virtual machines any more, so they may stop working.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/architecture
+    says: The management service keeps track of all virtual machines, and starts a worker process for each one that runs.
+  - url: https://learn.microsoft.com/en-us/troubleshoot/windows-server/virtualization/antivirus-exclusions-for-hyper-v-hosts
+    says: vmms.exe and vmwp.exe are programs of Hyper-V, which open and change the files of virtual machines.
+checked: 2027-01-02

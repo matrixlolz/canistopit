@@ -1,0 +1,16 @@
+name: Userinit
+process: [userinit.exe]
+folder: [C:\Windows\System32, C:\Windows\SysWOW64]
+aliases: [Userinit Logon Application]
+what: Gets your desktop going when you sign in. It runs sign-in scripts and starts Windows Explorer.
+stop: no
+if_stopped: The desktop may not appear after you sign in.
+note: If its setting in Windows is wrong, Windows can sign you out right after you sign in.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-hardware/test/assessments/explorer-initialization-duration
+    says: userinit.exe starts Explorer.exe while Windows gets the desktop ready.
+  - url: https://learn.microsoft.com/en-us/archive/msdn-magazine/2005/june/security-briefs-customizing-gina-part-2
+    says: It runs the sign-in scripts and then starts the program that shows the desktop.
+  - url: https://learn.microsoft.com/en-gb/troubleshoot/windows-server/user-profiles-and-logon/cannot-log-on-windows
+    says: How to repair the setting when Windows signs people out at once.
+checked: 2027-01-02

@@ -1,0 +1,15 @@
+name: Adobe Genuine Service
+process: [AGSService.exe]
+aliases: [AGS]
+what: Checks from time to time whether the Adobe apps on this computer are genuine.
+stop: no
+if_stopped: You don't get Adobe's warnings about apps that aren't genuine.
+note: It removes itself when you uninstall all Adobe apps. Adobe also shows how to uninstall it by hand, but advises against that while you use its apps.
+sources:
+  - url: https://helpx.adobe.com/genuine/adobe-genuine-service.html
+    says: What it checks, and that it goes away together with the last Adobe app.
+  - url: https://helpx.adobe.com/genuine/faq.html
+    says: Adobe advises people to keep it running, and says that it can show up in Task Manager.
+  - url: https://helpx.adobe.com/genuine/uninstall-adobe-genuine-service.html
+    says: How to uninstall it in the Control Panel, and that Adobe recommends to keep it.
+checked: 2027-01-02

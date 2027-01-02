@@ -1,0 +1,18 @@
+name: Logitech G HUB
+process: [lghub_agent.exe, lghub.exe]
+aliases: [LGHUB Agent]
+what: Runs the settings and macros that you set up for your Logitech G devices.
+stop: depends
+if_stopped: Macros with several steps, and ones that type text or open programs, stop working until you open G HUB again.
+turn_off:
+  - Right-click the G HUB icon in the system tray and choose Quit.
+  - If LGHUB Agent is still in Task Manager, end it there.
+turn_on:
+  - Open G HUB from the Start menu.
+note: Simple key changes keep working if you saved them in the on-board memory of your device.
+sources:
+  - url: https://support.logi.com/hc/en-001/articles/4461144061975-What-is-G-HUB-and-how-do-I-set-up-customize-and-troubleshoot-my-Logitech-G-devices
+    says: How to quit it, which macros need it in the background, and what the device itself can store.
+  - url: https://support.logi.com/hc/en-gb/articles/35644288645655-G-HUB-Service-restart-guide
+    says: How to quit it, end its agent in Task Manager and open it again.
+checked: 2027-01-02

@@ -1,0 +1,13 @@
+name: Gaming Services
+process: [gamingservices.exe, gamingservicesnet.exe]
+service: GamingServices
+what: Helps games from the Xbox app and Game Pass install and run.
+stop: no
+if_stopped: Some games, such as those from Game Pass, may not install or start.
+try_first: If a game says that it is missing or out of date, get Gaming Services from the Microsoft Store.
+sources:
+  - url: https://support.microsoft.com/en-us/topic/kb5004327-error-0x80073d26-or-0x8007139f-occurs-when-you-install-or-start-gaming-services-on-a-windows-10-device-a0a281bd-9b0d-4aa0-8c10-56f1bf9953af
+    says: Some games need it, and the Xbox app offers to install it again when it is missing.
+  - url: https://learn.microsoft.com/en-us/gaming/gdk/docs/features/common/packaging/packaging-testing-pc-install?view=gdk-2610
+    says: Games need it to install and run on Windows, and you can get or update it in the Microsoft Store.
+checked: 2027-01-02

@@ -1,0 +1,16 @@
+name: Razer Synapse
+process: [RazerAppEngine.exe]
+aliases: [Razer Synapse 4]
+what: Changes the lighting, the keys and other settings of Razer mice, keyboards and headsets.
+stop: depends
+if_stopped: Lighting effects need Synapse to be running, and so do some macros. Settings that are saved on the device itself keep working.
+turn_off:
+  - Right-click the Razer Synapse icon in the system tray, near the clock, and choose Exit All Apps.
+turn_on:
+  - Open Razer Synapse from the Start menu.
+sources:
+  - url: https://mysupport.razer.com/app/answers/detail/a_id/15137
+    says: How to close all Razer Synapse programs from the system tray.
+  - url: https://mysupport.razer.com/app/answers/detail/a_id/15079/~/what-is-on-board-memory-and-how-does-it-work
+    says: Some settings are stored on the device and work without Synapse, but lighting and some macros don't.
+checked: 2027-01-02

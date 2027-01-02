@@ -1,0 +1,18 @@
+name: Canon IJ Status Monitor
+process: [Canon IJ Status Monitor]
+what: Shows how your Canon printer is doing, how far a print job is, and what to do about an error.
+stop: depends
+if_stopped: You no longer see the printer's status, the progress of a print job or help with errors on this computer.
+try_first: If you only mind that it opens with Windows, uncheck "Start when Windows is Started" in its Option menu.
+turn_off:
+  - Open the settings of your printer in Windows. On the Maintenance tab, click View Printer Status.
+  - In the Option menu of the window that opens, uncheck "Enable Status Monitor".
+turn_on:
+  - Open the same Option menu and select "Enable Status Monitor" again.
+note: The menus are a little different from printer to printer.
+sources:
+  - url: https://ij.manual.canon/ij/webmanual/PrinterDriver/W/TS7700%20series/CO/EN/PPG/Dg-status_monitor.html
+    says: What it shows, and what each choice in its Option menu does.
+  - url: https://ij.manual.canon/ij/webmanual/Manual/All/TS6400%20series/EN/NTR/ntr_t_05_09.html
+    says: It only appears when Enable Status Monitor is selected, and where to find that choice.
+checked: 2027-01-02

@@ -1,0 +1,12 @@
+name: Google Updater
+process: [GoogleUpdater]
+what: Checks for new versions of Chrome and other Google programs, and installs them.
+stop: no
+if_stopped: Chrome can miss security fixes.
+try_first: If you have removed every Google program, give it a few hours. It notices that by itself and removes itself.
+sources:
+  - url: https://support.google.com/chrome/answer/14697318?hl=en
+    says: It keeps Chrome up to date on a Mac, security fixes included.
+  - url: https://chromium.googlesource.com/chromium/src/+/HEAD/docs/updater/user_manual.md
+    says: On a Mac it notices within a few hours that a program is gone, and it removes itself when none are left.
+checked: 2027-01-02

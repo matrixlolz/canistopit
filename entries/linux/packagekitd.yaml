@@ -1,0 +1,13 @@
+name: PackageKit
+process: [packagekitd]
+aliases: [packagekit]
+what: Installs and updates software for the graphical tools that ask it to.
+stop: no
+if_stopped: Those tools can't install or update software while it is stopped.
+try_first: Wait until it is done. It quits by itself when it has nothing left to do.
+sources:
+  - url: https://www.freedesktop.org/software/PackageKit/pk-faq.html
+    says: It starts only when something needs it, and quits when it has nothing to do.
+  - url: https://www.freedesktop.org/software/PackageKit/pk-intro.html
+    says: It is there to make installing and updating software easier.
+checked: 2027-01-02

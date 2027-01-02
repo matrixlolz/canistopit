@@ -1,0 +1,17 @@
+name: Network Location Awareness
+process: [svchost.exe]
+service: NlaSvc
+aliases: [NLA]
+what: Keeps the details of your network and tells programs when they change.
+stop: no
+if_stopped: Programs may not know which network you're on. In Windows 10, the network icon and apps such as Office can say that you're offline.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft lists it as OK to disable, but says that programs may not get network details without it.
+  - url: https://learn.microsoft.com/en-us/windows-server/security/windows-services/security-guidelines-for-disabling-system-services-in-windows-server
+    says: For Windows Server, Microsoft gives no advice either way, which means leaving it as it is.
+  - url: https://learn.microsoft.com/en-us/windows-server/networking/ncsi/ncsi-overview
+    says: In Windows 10 and older, this service runs the check that tells whether you have internet.
+  - url: https://learn.microsoft.com/en-us/windows-server/networking/ncsi/ncsi-frequently-asked-questions
+    says: The network icon and Microsoft Office rely on that check.
+checked: 2027-01-02

@@ -1,0 +1,15 @@
+name: Microsoft OneDrive Sync Service
+process: [OneDrive.Sync.Service.exe, Microsoft.SharePoint.exe]
+aliases: [Microsoft SharePoint]
+what: Lets you keep working in OneDrive and Microsoft Lists while you're offline.
+stop: no
+if_stopped: Your lists in Microsoft Lists don't sync any more.
+note: Its old name was Microsoft SharePoint (Microsoft.SharePoint.exe). The newer name came with OneDrive updates from August 2025 on.
+sources:
+  - url: https://learn.microsoft.com/en-us/sharepoint/sync-release-notes
+    says: It is the process for OneDrive's offline mode, and it replaced the one called Microsoft SharePoint.
+  - url: https://learn.microsoft.com/en-us/troubleshoot/sharepoint/lists-and-libraries/common-sync-issues
+    says: Lists don't sync when this process isn't running.
+  - url: https://learn.microsoft.com/en-us/sharepoint/lists-sync-policies
+    says: Syncing is on by default for people who use Microsoft Lists, so that they can change lists offline.
+checked: 2027-01-02

@@ -1,0 +1,10 @@
+name: Avast Antivirus
+process: [AvastSvc.exe, AvastUI.exe]
+aliases: [Avast Service]
+what: Runs the Avast antivirus. AvastSvc.exe works in the background, and AvastUI.exe is the window that you see.
+stop: no
+if_stopped: The Avast antivirus stops working on this computer.
+sources:
+  - url: https://support.avast.com/en-us/article/windows-process-dump
+    says: Avast names both programs and says which part of the antivirus each one is.
+checked: 2027-01-02

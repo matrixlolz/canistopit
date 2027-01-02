@@ -1,0 +1,10 @@
+name: Plug and Play
+process: [svchost.exe]
+service: PlugPlay
+what: Notices when the hardware changes, and gets the computer to work with it.
+stop: no
+if_stopped: Windows becomes unstable.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft gives no advice either way, which means leaving it as it is, and says that Windows becomes unstable without it.
+checked: 2027-01-02

@@ -1,0 +1,13 @@
+name: Safari Web Content
+process: [com.apple.WebKit.WebContent]
+aliases: [Web Content, WebKit WebContent]
+what: Shows a web page for Safari or another app, apart from the app itself.
+stop: no
+if_stopped: The page that it shows is gone until it loads again.
+try_first: If a page in Safari is stuck, press Command-R to load it again. If that doesn't help, quit Safari and open it again.
+sources:
+  - url: https://developer.apple.com/documentation/webkit/wknavigationdelegate/webviewwebcontentprocessdidterminate(_:)
+    says: Web pages in apps are shown by a separate program, and the app is told when it ends.
+  - url: https://support.apple.com/en-us/102564
+    says: How to load a page again, quit Safari, and turn off extensions that cause trouble.
+checked: 2027-01-02

@@ -1,0 +1,14 @@
+name: Java Update
+process: [jusched.exe, jucheck.exe]
+aliases: [Java Update Scheduler, Java Auto Updater]
+what: Checks for new versions of Java and tells you about them.
+stop: no
+if_stopped: Java doesn't tell you about updates any more.
+try_first: To be asked less often, open the Java Control Panel, and on the Update tab choose Advanced. You can pick how often and when it checks.
+note: The same tab has a box to turn the checks off, and Update Now to check by hand. Java strongly advises against turning them off.
+sources:
+  - url: https://www.java.com/en/download/help/java_update.html
+    says: How to change the schedule or check by hand, and that Java advises against turning updates off.
+  - url: https://docs.oracle.com/javase/8/docs/technotes/guides/install/windows_install_faq.html
+    says: One of them keeps the schedule, and the other looks for updates.
+checked: 2027-01-02

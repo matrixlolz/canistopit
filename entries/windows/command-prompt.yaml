@@ -1,0 +1,20 @@
+name: Command Prompt
+process: [cmd.exe]
+folder: [C:\Windows\System32, C:\Windows\SysWOW64]
+aliases: [Windows Command Processor]
+what: Runs commands that people type into its window, or that another program hands to it.
+stop: depends
+if_stopped: The command that it is running ends early, so its work may be left half done.
+turn_off:
+  - Wait until the command in its window is finished. Then click on the window and press Alt + F4.
+turn_on:
+  - Open the Start menu, type Command Prompt and choose it from the results.
+note: It can also be started for a single command. It then closes by itself when that command is done.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/cmd
+    says: cmd.exe reads and runs commands, and can close itself after one command or stay open.
+  - url: https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec
+    says: Alt + F4 closes the window that you are using.
+  - url: https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-11-25H2
+    says: How to open Command Prompt from the Start menu, as part of a fix for Task Manager.
+checked: 2027-01-02

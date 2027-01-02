@@ -1,0 +1,11 @@
+name: Windows Event Log
+process: [svchost.exe]
+service: EventLog
+aliases: [Event Viewer, eventvwr]
+what: Keeps the record of what happens in Windows and in programs, which Event Viewer shows.
+stop: no
+if_stopped: Events aren't recorded any more, and the computer can become less secure and less reliable.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft marks it as Don't disable, and warns that stopping it can affect security and reliability.
+checked: 2027-01-02

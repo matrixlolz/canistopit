@@ -1,0 +1,11 @@
+name: Adobe Notification Client
+process: [AdobeNotificationClient.exe]
+what: Shows the notifications of the Creative Cloud app.
+stop: no
+if_stopped: You don't see notifications from the Creative Cloud app.
+sources:
+  - url: https://helpx.adobe.com/x-productkb/global/adobe-background-processes.html
+    says: It handles all notifications of the Creative Cloud app on Windows.
+  - url: https://helpx.adobe.com/creative-cloud/apps/troubleshoot/background-processes-issues/content-synchronizer-high-cpu-usage-on-windows.html
+    says: Adobe lists AdobeNotificationClient.exe among the programs of Creative Cloud.
+checked: 2027-01-02

@@ -1,0 +1,10 @@
+name: Registry
+process: [Registry]
+what: Holds the registry in memory, which is where Windows and your programs keep their settings.
+stop: no
+if_stopped: It holds data that the core of Windows works with, so it has to stay.
+note: The memory that it uses isn't extra. Windows used to keep the same data in another part of the memory.
+sources:
+  - url: https://blogs.windows.com/windows-insider/2017/12/19/announcing-windows-10-insider-preview-build-17063-pc/
+    says: Microsoft explains that this process holds registry data for the core of Windows, and that the total memory use stays the same.
+checked: 2027-01-02

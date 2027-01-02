@@ -1,0 +1,21 @@
+name: Zoom
+process: [Zoom.exe]
+aliases: [Zoom Workplace]
+what: Runs the Zoom app. It can keep running next to the clock after you close its window, so that notifications still reach you.
+stop: depends
+if_stopped: You can miss notifications about chats and meeting invitations until you open Zoom again.
+turn_off:
+  - Right-click the Zoom icon in the system tray, near the clock, and choose Exit.
+  - If it opens with your computer, open Settings > General in Zoom and turn off "Auto-start Zoom Workplace".
+turn_on:
+  - Open Zoom, and turn "Auto-start Zoom Workplace" on again under Settings > General if you used it.
+sources:
+  - url: https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0065212
+    says: How to exit Zoom, and that a minimized Zoom still shows notifications.
+  - url: https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0065336
+    says: Where the setting is that opens Zoom when Windows starts.
+  - url: https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0060612
+    says: Zoom can stay in the notification area after you close its window.
+  - url: https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0058758
+    says: Zoom lists Zoom.exe as a part of its app.
+checked: 2027-01-02

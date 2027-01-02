@@ -1,0 +1,12 @@
+name: Device Association Service
+process: [svchost.exe]
+service: DeviceAssociationService
+what: Pairs your computer with other devices, with or without a cable.
+stop: no
+if_stopped: You may not be able to pair a device with your computer.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: It pairs the computer with devices. Microsoft lists it as OK to disable for companies that don't use it.
+  - url: https://learn.microsoft.com/en-us/windows-server/security/windows-services/security-guidelines-for-disabling-system-services-in-windows-server
+    says: For servers, Microsoft gives no guidance on turning it off.
+checked: 2027-01-02

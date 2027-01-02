@@ -1,0 +1,12 @@
+name: COM+ Event System
+process: [svchost.exe]
+service: EventSystem
+what: Tells programs when something happens that they asked to hear about, such as someone signing in or out.
+stop: no
+if_stopped: Programs aren't told when someone signs in or out. If it is disabled, services that depend on it don't start.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft marks it as Don't disable.
+  - url: https://learn.microsoft.com/en-us/windows-server/security/windows-services/security-guidelines-for-disabling-system-services-in-windows-server
+    says: For Windows Server, Microsoft gives no advice either way, which means leaving it as it is.
+checked: 2027-01-02

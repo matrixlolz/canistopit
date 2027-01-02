@@ -1,0 +1,17 @@
+name: Network List Service
+process: [svchost.exe]
+service: netprofm
+aliases: [Network List Manager, Network Profile Manager]
+what: Remembers the networks that you've connected to and, in Windows 11, checks whether you have internet.
+stop: no
+if_stopped: The network icon and apps such as Office can say that you're offline, even when websites open.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft gives no advice either way, and says that the default setting shouldn't be changed.
+  - url: https://learn.microsoft.com/en-us/windows-server/security/windows-services/security-guidelines-for-disabling-system-services-in-windows-server
+    says: For Windows Server, Microsoft gives no advice either way, which means leaving it as it is.
+  - url: https://learn.microsoft.com/en-us/windows-server/networking/ncsi/ncsi-overview
+    says: In Windows 11, this service runs the check that tells whether you have internet.
+  - url: https://learn.microsoft.com/en-us/windows-server/networking/ncsi/ncsi-frequently-asked-questions
+    says: The network icon and Microsoft Office rely on that check.
+checked: 2027-01-02

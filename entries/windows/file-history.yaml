@@ -1,0 +1,12 @@
+name: File History Service
+process: [svchost.exe]
+service: fhsvc
+what: Copies your files to a backup drive or network location, if you turned File History on.
+stop: no
+if_stopped: File History doesn't back up your files, so you could lose work.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft marks it as Don't disable, and says that it protects files from being lost.
+  - url: https://support.microsoft.com/en-us/windows/experience/backup-recovery/backup-and-restore-with-file-history
+    says: What File History does, and how to turn it on.
+checked: 2027-01-02

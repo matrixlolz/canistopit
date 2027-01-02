@@ -1,0 +1,10 @@
+name: Web Account Manager
+process: [svchost.exe]
+service: TokenBroker
+what: Lets apps and services share one sign-in, so that you sign in once.
+stop: no
+if_stopped: Apps and services can't share your sign-in any more.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft lists it as OK to disable for companies that don't need it, and says that it provides the shared sign-in for apps and services.
+checked: 2027-01-02

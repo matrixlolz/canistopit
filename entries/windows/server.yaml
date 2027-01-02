@@ -1,0 +1,19 @@
+name: Server
+process: [svchost.exe]
+service: LanmanServer
+start: auto
+what: Shares the folders and printers of this computer with others on your network.
+stop: depends
+if_stopped: Nobody else on your network can open the folders and printers that this computer shares, and some programs can't talk to other computers.
+try_first: To share nothing, switch off File and printer sharing under Settings > Network & internet > Advanced network settings > Advanced sharing settings > Private networks.
+note: Opening folders that other computers share is a different service, called Workstation.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft lists it as OK to disable, and says that file and printer sharing don't work without it.
+  - url: https://learn.microsoft.com/en-us/windows-server/security/windows-services/security-guidelines-for-disabling-system-services-in-windows-server
+    says: For Windows Server, Microsoft says not to disable it, because sharing files and managing a server remotely need it.
+  - url: https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/service-overview-and-network-port-requirements
+    says: Microsoft explains that other people use it to open your disks and printers, and that programs use it to talk between computers.
+  - url: https://support.microsoft.com/en-us/windows/hardware/printer/share-a-printer-as-a-network-printer
+    says: Microsoft shows where the switch for file and printer sharing is.
+checked: 2027-01-02

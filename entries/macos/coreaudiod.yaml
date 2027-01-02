@@ -1,0 +1,15 @@
+name: Core Audio
+process: [coreaudiod]
+aliases: [Core Audio daemon]
+what: Runs part of Core Audio, which plays and records sound on a Mac.
+stop: no
+if_stopped: Sound can stop working.
+try_first: If you hear nothing, open System Settings > Sound > Output. Check that the right speakers are selected, the volume is up, and Mute is off.
+sources:
+  - url: https://developer.apple.com/library/archive/documentation/MusicAudio/Conceptual/CoreAudioOverview/WhatisCoreAudio/WhatisCoreAudio.html
+    says: Mac apps use Core Audio to record and play sound, and it passes the sound to and from the hardware.
+  - url: https://support.apple.com/en-ca/103563
+    says: Apple's list of security fixes names coreaudiod under Audio.
+  - url: https://support.apple.com/guide/mac-help/if-you-cant-hear-sound-from-your-speakers-mchlp1439/mac
+    says: What to check in the sound settings when you can't hear anything.
+checked: 2027-01-02

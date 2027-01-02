@@ -1,5 +1,7 @@
 name: Windows core processes
 process: [csrss.exe, wininit.exe, winlogon.exe, smss.exe, services.exe, LogonUI.exe]
+folder: [C:\Windows\System32]
+aliases: [Client Server Runtime Process, Windows Logon User Interface Host, Services and Controller app, Windows Session Manager, Windows Start-Up Application, Windows Logon Application]
 what: Parts of Windows that it can't run without.
 stop: no
 if_stopped: Windows stops with an error screen that says CRITICAL_PROCESS_DIED.

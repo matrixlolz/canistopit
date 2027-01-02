@@ -1,0 +1,9 @@
+name: Color profiles (colord)
+process: [colord]
+what: Manages the color profiles that help your devices show the right colors, such as the one for your screen.
+stop: no
+if_stopped: Programs can't look up or set those color profiles.
+sources:
+  - url: https://www.freedesktop.org/software/colord/intro.html
+    says: It manages and installs color profiles, and starts only when a program uses it.
+checked: 2027-01-02

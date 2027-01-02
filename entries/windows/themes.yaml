@@ -1,0 +1,16 @@
+name: Themes
+process: [svchost.exe]
+service: Themes
+what: Manages themes, which set the background, window colors and sounds of Windows.
+stop: no
+if_stopped: Windows can't manage themes, and you can't turn on the contrast themes that make text easier to read.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft lists it as OK to disable for companies that don't need it, and says that accessibility themes can't be set without it.
+  - url: https://learn.microsoft.com/en-us/windows-server/security/windows-services/security-guidelines-for-disabling-system-services-in-windows-server
+    says: For Windows Server, Microsoft says not to disable it, for the same reason.
+  - url: https://support.microsoft.com/en-us/windows/experience/personalization/personalize-your-windows-experience-with-themes
+    says: What a theme is made of, and where to change it.
+  - url: https://support.microsoft.com/en-us/windows/change-color-contrast-in-windows-fedc744c-90ac-69df-aed5-c8a90125e696
+    says: What contrast themes are for, and where to turn them on and off.
+checked: 2027-01-02

@@ -1,0 +1,15 @@
+name: Function Discovery Provider Host
+process: [svchost.exe]
+service: fdPHost
+start: demand
+what: Looks for other computers and devices on your network.
+stop: depends
+if_stopped: Windows can't find some devices on your network, and other computers may be missing under Network in File Explorer.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft lists it as OK to disable, and says that programs can't find network devices without it.
+  - url: https://learn.microsoft.com/en-us/windows-server/security/windows-services/security-guidelines-for-disabling-system-services-in-windows-server
+    says: For Windows Server, Microsoft gives no advice either way, which means leaving it as it is.
+  - url: https://learn.microsoft.com/en-us/windows-server/storage/file-server/troubleshoot/smbv1-not-installed-by-default-in-windows
+    says: Microsoft says to start it if you want to see other computers under Network in File Explorer.
+checked: 2027-01-02

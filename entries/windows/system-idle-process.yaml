@@ -1,0 +1,11 @@
+name: System Idle Process
+process: [System Idle Process]
+what: Stands for the time when no program needs the processor.
+stop: no
+if_stopped: You would gain nothing, because it only takes time that no program wants. A high number means that the processor is mostly free.
+sources:
+  - url: https://learn.microsoft.com/en-us/previous-versions/aa394325(v=vs.85)
+    says: The Idle process only runs when nothing else on the processor is ready to run.
+  - url: https://learn.microsoft.com/en-us/biztalk/technical-guides/using-the-performance-analysis-of-logs-pal-tool
+    says: How busy a processor is gets worked out by leaving out the time of its idle thread.
+checked: 2027-01-02

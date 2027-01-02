@@ -1,0 +1,14 @@
+name: Unsecapp
+process: [unsecapp.exe]
+folder: [C:\Windows\System32\wbem]
+aliases: [Sink to receive asynchronous callbacks for WMI client application]
+what: Receives information from Windows for another program that asked for it. Windows calls this system WMI.
+stop: no
+if_stopped: The program that started it may stop getting that information.
+note: The name sounds odd, but it is a part of Windows.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/win32/wmisdk/lowering-the-security-for-a-sink-in-a-separate-process
+    says: WMI provides Unsecapp.exe as a separate process that a program can start to receive answers.
+  - url: https://learn.microsoft.com/en-us/windows/win32/wmisdk/setting-security-on-an-asynchronous-call
+    says: Unsecapp.exe is the separate process that receives the callbacks.
+checked: 2027-01-02

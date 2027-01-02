@@ -1,0 +1,10 @@
+name: iTunes Helper
+process: [iTunesHelper.exe, AppleMobileDeviceHelper.exe, iPodService.exe]
+what: Helps iTunes work with devices that you connect, such as an iPod or iPhone.
+stop: no
+if_stopped: iTunes may not work with your iPhone or iPod when you connect it.
+note: It can run while iTunes is closed, and Apple advises against turning it off.
+sources:
+  - url: https://support.apple.com/en-us/102018
+    says: What each one does, and that people shouldn't disable them, even when iTunes is closed.
+checked: 2027-01-02

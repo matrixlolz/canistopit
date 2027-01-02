@@ -1,0 +1,14 @@
+name: Windows text input
+process: [TextInputHost.exe]
+folder: [C:\Windows\SystemApps\*]
+aliases: [Windows Input Experience, Microsoft Text Input Application]
+what: Shows the emoji panel, the clipboard history and dictation when you press their keyboard shortcuts.
+stop: no
+if_stopped: The emoji panel, the clipboard history and dictation don't appear when you press their keyboard shortcuts.
+try_first: If it uses more and more memory, install the latest Windows updates. Microsoft has fixed a problem like that in one of them.
+sources:
+  - url: https://blogs.windows.com/windows-insider/2020/08/05/announcing-windows-10-insider-preview-build-20185/
+    says: When TextInputHost.exe hung, the emoji panel, the clipboard history and dictation didn't appear. Microsoft fixed that.
+  - url: https://support.microsoft.com/en-us/servicing/os/windows-11/2024/02/february-13-2024-kb5034766-os-build-22000-2777
+    says: An update for Windows 11 fixed a memory leak in TextInputHost.exe.
+checked: 2027-01-02

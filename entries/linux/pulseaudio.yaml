@@ -1,0 +1,9 @@
+name: PulseAudio
+process: [pulseaudio]
+what: Runs a sound system that programs on this computer play their sound through.
+stop: no
+if_stopped: Sound can stop. It may also start again by itself.
+sources:
+  - url: https://manpages.debian.org/man/pulseaudio
+    says: It is a sound server, and it can start again by itself when it isn't running.
+checked: 2027-01-02

@@ -1,0 +1,11 @@
+name: Creative Cloud Libraries Synchronizer
+process: [CCLibrary.exe]
+what: Manages your Creative Cloud Libraries in the Creative Cloud app, and syncs them.
+stop: no
+if_stopped: Your Creative Cloud Libraries may not sync.
+sources:
+  - url: https://helpx.adobe.com/x-productkb/global/adobe-background-processes.html
+    says: Adobe describes it, gives its old name CCLibrary, and says that all its background programs have an important role.
+  - url: https://helpx.adobe.com/creative-cloud/apps/troubleshoot/background-processes-issues/content-synchronizer-high-cpu-usage-on-windows.html
+    says: Adobe lists CCLibrary.exe among the programs of Creative Cloud.
+checked: 2027-01-02

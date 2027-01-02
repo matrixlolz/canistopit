@@ -1,0 +1,16 @@
+name: Slack
+process: [Slack.exe]
+what: Runs the Slack app, where teams write to each other.
+stop: depends
+if_stopped: Slack closes on this computer, so you don't see new messages here until you open it again.
+turn_off:
+  - Click on the Slack window and press Ctrl + Q.
+turn_on:
+  - Open Slack again from the Start menu.
+note: Before you remove or reinstall Slack, check in Task Manager that no Slack.exe is left.
+sources:
+  - url: https://slack.com/help/articles/201374536-Slack-keyboard-shortcuts
+    says: Ctrl + Q quits the Slack app on Windows.
+  - url: https://slack.com/help/articles/360048367814-Update-the-Slack-desktop-app
+    says: Quit Slack and make sure that no Slack.exe is running before you reinstall it.
+checked: 2027-01-02

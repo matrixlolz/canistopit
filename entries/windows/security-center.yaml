@@ -1,0 +1,11 @@
+name: Security Center
+process: [svchost.exe]
+service: wscsvc
+aliases: [Windows Security Center]
+what: Watches whether the firewall, virus protection and updates are on, and warns you when something needs attention.
+stop: no
+if_stopped: You don't get those warnings any more.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft marks it as Don't disable, and lists the security settings that it watches.
+checked: 2027-01-02

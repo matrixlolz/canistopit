@@ -1,0 +1,23 @@
+name: Phone Link
+process: [PhoneExperienceHost.exe]
+folder: [C:\Program Files\WindowsApps\Microsoft.YourPhone_*]
+aliases: [Your Phone]
+what: Shows texts and calls from your phone on your computer. With an Android phone, it shows photos and notifications too.
+stop: depends
+if_stopped: You don't get anything new from your phone on this computer until you open Phone Link.
+turn_off:
+  - Open Settings > Apps > Installed apps, choose More options next to Phone Link, then Advanced options.
+  - Under Background app permissions, set "Let this app run in background" to Never.
+turn_on:
+  - Go back to the same place and choose "Power optimized (recommended)".
+note: If you don't find the setting there, look under Settings > Privacy > Background apps. You can't uninstall Phone Link, because it's built into Windows.
+sources:
+  - url: https://support.microsoft.com/en-us/windows/apps/phonelink/phone-link-requirements-and-setup
+    says: What Phone Link shows from your phone, and how to open it.
+  - url: https://support.microsoft.com/en-us/windows/privacy/windows-background-apps-and-your-privacy
+    says: How to stop an app from running in the background, and how to allow it again.
+  - url: https://support.microsoft.com/en-us/windows/apps/phonelink/troubleshooting-the-phone-link
+    says: Phone Link has a setting for running in the background, and Settings > Privacy > Background apps is a place to find it.
+  - url: https://support.microsoft.com/en-us/windows/apps/phonelink/frequently-asked-questions-about-the-phone-link
+    says: Phone Link can't be uninstalled, because it is built into Windows.
+checked: 2027-01-02

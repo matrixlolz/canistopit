@@ -1,0 +1,11 @@
+name: Microsoft Compatibility Telemetry
+process: [CompatTelRunner.exe]
+folder: [C:\Windows\System32]
+aliases: [Microsoft Compatibility Appraiser, Compatibility Appraiser]
+what: Checks whether your programs and drivers will work with the latest version of Windows.
+stop: no
+if_stopped: The check doesn't finish, so Windows can't tell whether your computer is ready for the next version.
+sources:
+  - url: https://learn.microsoft.com/en-us/troubleshoot/windows-server/installing-updates-features-roles/wubr-troubleshooting-device-config-using-script
+    says: Microsoft explains what the check is for, and lists this program as one that it needs.
+checked: 2027-01-02

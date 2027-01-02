@@ -1,0 +1,9 @@
+name: systemd network manager
+process: [systemd-networkd]
+what: Finds network devices and sets them up.
+stop: no
+if_stopped: On systems that use it, network devices are no longer set up when they appear. Those that are set up already are generally left as they are.
+sources:
+  - url: https://www.freedesktop.org/software/systemd/man/latest/systemd-networkd.service.html
+    says: It manages networks, sets up devices as they appear, and generally leaves them as they are when it ends.
+checked: 2027-01-02

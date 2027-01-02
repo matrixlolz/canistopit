@@ -1,0 +1,9 @@
+name: irqbalance
+process: [irqbalance]
+what: Spreads the signals from hardware over the processors, so that the computer runs faster.
+stop: no
+if_stopped: Those signals are no longer spread out, which can cost some speed.
+sources:
+  - url: https://manpages.debian.org/man/irqbalance
+    says: It spreads hardware interrupts over the processors to improve performance.
+checked: 2027-01-02

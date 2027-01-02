@@ -1,0 +1,18 @@
+name: System
+process: [System, ntoskrnl.exe]
+aliases: [NT Kernel & System, Windows kernel]
+what: Runs the core of Windows and your device drivers, and does some of the reading and writing for your other programs.
+stop: no
+if_stopped: The rest of Windows is started from this core, so the computer can't run without it.
+try_first: If it stays busy, restart the computer. Then look under Settings > Windows Update for updates, also in the optional ones, where new drivers are.
+note: High disk use here can be work for other programs. Windows saves their files a little later and reads some in advance. Virus protection can count here too.
+sources:
+  - url: https://devblogs.microsoft.com/oldnewthing/20201126-00/?p=104488
+    says: The System process stands for work of drivers in the core of Windows, and for reading and writing that Windows does to make programs faster.
+  - url: https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-boot-issues-troubleshooting
+    says: ntoskrnl.exe is the core (kernel) of Windows, which loads drivers and starts the rest of the system.
+  - url: https://devblogs.microsoft.com/oldnewthing/20181112-00/?p=100185
+    says: In one case a faulty driver kept the System process busy, and a restart was expected to end it.
+  - url: https://support.microsoft.com/en-gb/windows/tips-to-improve-pc-performance-in-windows-b3b3ef5b-5953-fb6a-2528-4bbed82fba96
+    says: Updates, new drivers and a restart can help a slow computer, and where to find them.
+checked: 2027-01-02

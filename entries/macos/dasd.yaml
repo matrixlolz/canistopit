@@ -1,0 +1,9 @@
+name: dasd
+process: [dasd]
+what: Decides when apps may do their background work, such as syncing with iCloud.
+stop: no
+if_stopped: Apps that wait for its go-ahead don't get it, so their background work is left undone.
+sources:
+  - url: https://developer.apple.com/videos/play/wwdc2022/10119/
+    says: Syncing asks dasd whether now is a good time, and starts when dasd tells it to.
+checked: 2027-01-02

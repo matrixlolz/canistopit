@@ -1,0 +1,11 @@
+name: Host Process for Windows Tasks
+process: [taskhostw.exe, taskhost.exe]
+folder: [C:\Windows\System32]
+aliases: [Task Host Window]
+what: Runs some of the tasks that Windows starts on a schedule.
+stop: no
+if_stopped: The tasks that run inside it at that moment stop. Several tasks can share one copy.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/win32/taskschd/task-security-hardening
+    says: Task Scheduler runs one kind of task inside this process and can put several tasks in one copy. The page writes its name as taskhost.exe.
+checked: 2027-01-02

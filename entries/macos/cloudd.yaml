@@ -1,0 +1,10 @@
+name: cloudd
+process: [cloudd]
+aliases: [CloudKit]
+what: Sends the data that your apps keep in iCloud, and fetches what changed on your other devices.
+stop: no
+if_stopped: Apps that keep their data in iCloud stop syncing it.
+sources:
+  - url: https://developer.apple.com/videos/play/wwdc2022/10119/
+    says: Apps hand their changes to cloudd, which sends them to iCloud and fetches new ones.
+checked: 2027-01-02

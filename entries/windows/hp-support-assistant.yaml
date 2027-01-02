@@ -1,0 +1,10 @@
+name: HP Support Assistant
+process: [HPSF.exe]
+what: Installs updates for HP computers and printers, and helps to fix common problems.
+stop: no
+if_stopped: The computer may miss updates for its drivers and its firmware, which is the software inside the devices.
+try_first: If the updates come at a bad time, change its options so that it only tells you about them.
+sources:
+  - url: https://support.hp.com/us-en/help/hp-support-assistant
+    says: It brings updates for drivers and firmware and has tools to fix problems. People can choose to only be told about updates.
+checked: 2027-01-02

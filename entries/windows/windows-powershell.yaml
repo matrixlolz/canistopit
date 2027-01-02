@@ -1,0 +1,19 @@
+name: Windows PowerShell
+process: [powershell.exe]
+folder: [C:\Windows\System32\WindowsPowerShell\v1.0, C:\Windows\SysWOW64\WindowsPowerShell\v1.0]
+aliases: [Windows PowerShell 5.1]
+what: Runs typed commands and scripts that manage Windows and its programs. It's made mostly for people who look after computers.
+stop: depends
+if_stopped: The command or script that it is running ends early, so its work may be left half done.
+turn_off:
+  - Wait until the work in its window is finished. Then click on the window and press Alt + F4.
+turn_on:
+  - Open the Start menu, type its name, select it and choose Open.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/powershell
+    says: It's a place for commands and scripts, which helps experts to manage Windows and its programs.
+  - url: https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec
+    says: Alt + F4 closes the window that you are using.
+  - url: https://learn.microsoft.com/en-us/powershell/scripting/windows-powershell/starting-windows-powershell?view=powershell-7.6
+    says: How to open it from the Start menu, and that its usual program is powershell.exe.
+checked: 2027-01-02

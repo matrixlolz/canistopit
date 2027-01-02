@@ -1,0 +1,20 @@
+name: Intel Killer Network Service
+process: [KillerNetworkService.exe]
+aliases: [Killer Network Service, Rivet Bandwidth Control]
+what: Runs Intel's Killer software, which puts games and other apps in an order of importance on your network.
+stop: depends
+if_stopped: The Killer software stops working, so it no longer gives games and other chosen apps priority.
+turn_off:
+  - Open Services from the Start menu and double-click Intel Killer Network Service. It can also be called Rivet Bandwidth Control.
+  - Click Stop, then OK.
+turn_on:
+  - Open the same service in Services, set the startup type to Automatic, and click Start.
+note: It starts again when you restart the computer. Intel suggests this when an older version of the Killer software slows the computer down, and recommends a fresh install of the newest one afterwards.
+sources:
+  - url: https://www.intel.com/content/www/us/en/support/articles/000058995/ethernet-products/intel-killer-ethernet-products.html
+    says: How to stop this service when it keeps the processor busy, and to install the newest version afterwards.
+  - url: https://www.intel.com/content/www/us/en/support/articles/000058954/ethernet-products.html
+    says: How to start it again, and that the Killer software depends on it.
+  - url: https://www.intel.com/content/www/us/en/support/articles/000059812/wireless/intel-killer-wi-fi-products.html
+    says: The software gives each app a priority, with games first.
+checked: 2027-01-02

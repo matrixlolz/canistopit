@@ -1,0 +1,15 @@
+name: Shell Infrastructure Host
+process: [sihost.exe]
+folder: [C:\Windows\System32]
+what: Runs parts of the Windows desktop, and takes part when you share something from an app.
+stop: no
+if_stopped: Parts of the desktop can stop working, such as sharing something with another app.
+try_first: If it keeps your computer busy, install the latest Windows updates. Microsoft has fixed a problem like that in Windows 11.
+sources:
+  - url: https://support.microsoft.com/en-us/topic/kb5072911-explorer-the-start-menu-and-other-xaml-dependent-apps-might-not-start-or-close-unexpectedly-on-some-enterprise-devices-d2d30684-4e2b-47f5-9899-a00a8e0acb09
+    says: Parts of the Windows desktop depend on it, and pick up repaired packages when it restarts.
+  - url: https://blogs.windows.com/windows-insider/2021/04/21/announcing-windows-10-insider-preview-build-21364/
+    says: Microsoft fixed a crash of sihost.exe that came up when people used the Share option.
+  - url: https://blogs.windows.com/windows-insider/2022/08/23/releasing-windows-11-build-22621-457-to-the-release-preview-channel/
+    says: A build of Windows 11 fixed high processor use by sihost.exe.
+checked: 2027-01-02

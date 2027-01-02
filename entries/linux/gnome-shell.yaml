@@ -1,0 +1,9 @@
+name: GNOME Shell
+process: [gnome-shell]
+what: Runs the main parts of the GNOME desktop, such as switching between windows.
+stop: no
+if_stopped: You lose the parts of the desktop that you use to get around, such as switching between windows.
+sources:
+  - url: https://manpages.debian.org/man/gnome-shell
+    says: It provides the core parts of the GNOME desktop that people work with.
+checked: 2027-01-02

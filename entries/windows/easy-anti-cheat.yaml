@@ -1,0 +1,15 @@
+name: Easy Anti-Cheat
+process: [EasyAntiCheat.exe, EasyAntiCheat_EOS.exe]
+aliases: [EasyAntiCheat, EAC]
+what: Looks for cheating in the games that use it. It doesn't run unless you play one of them.
+stop: depends
+if_stopped: Games that use it need it while you play. When no such game is open, it isn't running and you lose nothing.
+turn_off:
+  - Close the game that uses it.
+turn_on:
+  - Start the game again.
+note: It comes with each game that uses it, and goes away when you uninstall that game.
+sources:
+  - url: https://www.epicgames.com/help/epic-games-store-c-32735058/error-messages-c-37477814/easy-anti-cheat-a26587191
+    says: The service only runs with a game that needs it, and is removed together with the game.
+checked: 2027-01-02

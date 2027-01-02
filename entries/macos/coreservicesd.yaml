@@ -1,0 +1,9 @@
+name: coreservicesd
+process: [coreservicesd]
+what: Runs services that apps share, such as the one that manages the open apps.
+stop: no
+if_stopped: Apps lose the shared services that they need from macOS.
+sources:
+  - url: https://developer.apple.com/library/archive/technotes/tn2083/_index.html
+    says: It is the CoreServices background program, and since Mac OS X 10.5 it manages the open apps.
+checked: 2027-01-02

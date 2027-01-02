@@ -1,5 +1,6 @@
 name: Local Security Authority
 process: [lsass.exe]
+folder: [C:\Windows\System32]
 aliases: [SamSs, KeyIso, Local Security Authority Process]
 what: Checks your password when you sign in and applies the computer's security rules.
 stop: no

@@ -1,0 +1,14 @@
+name: Windows Audio
+process: [svchost.exe]
+service: Audiosrv
+aliases: [AudioEndpointBuilder, Windows Audio Endpoint Builder]
+what: Manages the sound of your programs. Its partner, Windows Audio Endpoint Builder, looks after the sound devices.
+stop: no
+if_stopped: Your sound devices and sound effects don't work properly.
+try_first: If the sound is gone, restart it. Type services.msc in Start, right-click Windows Audio and choose Restart. Then do the same with Windows Audio Endpoint Builder.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft lists both as OK to disable for companies that don't need them, and says that sound doesn't work properly without them.
+  - url: https://support.microsoft.com/en-us/windows/hardware/audio/fix-audio-stops-working-after-a-windows-update-in-windows
+    says: How to restart both services when the sound is gone.
+checked: 2027-01-02

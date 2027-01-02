@@ -1,5 +1,6 @@
 name: Console Window Host
 process: [conhost.exe]
+folder: [C:\Windows\System32]
 what: Connects command-line programs to Windows, and can show the window that they run in. Several copies are normal.
 stop: no
 if_stopped: The command-line program that it belongs to can't show or read text any more.

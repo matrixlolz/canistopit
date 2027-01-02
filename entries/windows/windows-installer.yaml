@@ -1,0 +1,13 @@
+name: Windows Installer
+process: [msiexec.exe]
+service: msiserver
+folder: [C:\Windows\System32, C:\Windows\SysWOW64]
+what: Installs, changes and removes programs that come as an .msi file.
+stop: no
+if_stopped: Programs that come this way can't be installed, changed or removed.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft marks it as Don't disable, and says that it adds, changes and removes programs.
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/msiexec
+    says: msiexec is the command that installs and changes programs with Windows Installer.
+checked: 2027-01-02

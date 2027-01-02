@@ -1,0 +1,12 @@
+name: Hyper-V Host Compute Service
+process: [vmcompute.exe]
+folder: [C:\Windows\System32]
+what: Creates and looks after containers, which are closed-off spaces for programs. Docker uses it, for example.
+stop: no
+if_stopped: Windows containers, such as Docker's, and virtual machines in Hyper-V may not start.
+sources:
+  - url: https://learn.microsoft.com/en-us/virtualization/windowscontainers/deploy-containers/containerd
+    says: Tools for containers, Docker among them, work through this service to create and manage containers.
+  - url: https://learn.microsoft.com/en-US/troubleshoot/windows-client/virtualization/hyper-v-not-start-vm-after-upgrade
+    says: A case where virtual machines didn't start because vmcompute.exe kept crashing.
+checked: 2027-01-02

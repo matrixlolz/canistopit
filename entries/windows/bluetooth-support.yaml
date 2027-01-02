@@ -2,6 +2,7 @@ name: Bluetooth Support Service
 process: [svchost.exe]
 service: bthserv
 start: demand
+aliases: [Bluetooth]
 what: Finds Bluetooth devices and connects to them.
 stop: depends
 if_stopped: Bluetooth headphones, mice and keyboards stop working properly, and you can't add new ones.

@@ -1,0 +1,14 @@
+name: Usermode Font Driver Host
+process: [fontdrvhost.exe]
+folder: [C:\Windows\System32]
+aliases: [Font Driver Host]
+what: Reads the fonts that programs show text with. It's kept apart from the core of Windows, so a harmful font can do less.
+stop: no
+if_stopped: Windows can't read fonts through it any more, and nearly every program shows text.
+try_first: If it stops responding with a certain font, install the latest Windows updates. Microsoft has fixed a problem like that with one kind of font.
+sources:
+  - url: https://learn.microsoft.com/en-us/defender-endpoint/exploit-protection-reference
+    says: Since Windows 10 version 1607, Windows reads fonts in a closed-off space and not in its core, to lower the risk from harmful fonts.
+  - url: https://support.microsoft.com/en-us/servicing/os/windows-11/2024/02/february-13-2024-kb5034766-os-build-22000-2777
+    says: An update for Windows 11 fixed fontdrvhost.exe, which stopped responding with one kind of font.
+checked: 2027-01-02

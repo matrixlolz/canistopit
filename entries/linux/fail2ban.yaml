@@ -1,0 +1,10 @@
+name: Fail2Ban
+process: [fail2ban-server]
+aliases: [fail2ban]
+what: Looks for failed passwords in the log, and blocks the addresses that they came from.
+stop: no
+if_stopped: Addresses with failed passwords are no longer blocked.
+sources:
+  - url: https://manpages.debian.org/man/fail2ban-server
+    says: It reads failed passwords from a log and blocks those addresses in the firewall.
+checked: 2027-01-02

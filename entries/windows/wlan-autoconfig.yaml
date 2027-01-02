@@ -1,0 +1,12 @@
+name: WLAN AutoConfig
+process: [svchost.exe]
+service: WlanSvc
+aliases: [WLAN AutoConfig Service]
+what: Finds Wi-Fi networks and connects you to them.
+stop: no
+if_stopped: Windows can't show Wi-Fi networks or connect to them.
+note: Microsoft lists it as OK to disable only for computers without Wi-Fi.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft lists it as OK to disable, but advises against it on any computer that has Wi-Fi.
+checked: 2027-01-02

@@ -1,0 +1,16 @@
+name: Shell Hardware Detection
+process: [svchost.exe]
+service: ShellHWDetection
+start: auto
+aliases: [AutoPlay]
+what: Tells AutoPlay when you connect something to the computer, so that it can respond.
+stop: depends
+if_stopped: AutoPlay doesn't respond when you connect something.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft lists it as OK to disable, and says that it provides the notifications for AutoPlay.
+  - url: https://learn.microsoft.com/en-us/windows-server/security/windows-services/security-guidelines-for-disabling-system-services-in-windows-server
+    says: For Windows Server, Microsoft lists it as OK to disable too.
+  - url: https://learn.microsoft.com/en-us/archive/msdn-magazine/2001/november/autoplay-in-windows-xp-automatically-detect-and-react-to-new-devices-on-a-system
+    says: In an article from 2001, what AutoPlay is for, and that this service handles the hardware events behind it.
+checked: 2027-01-02

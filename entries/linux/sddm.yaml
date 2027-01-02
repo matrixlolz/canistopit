@@ -1,0 +1,9 @@
+name: SDDM
+process: [sddm]
+what: Shows the graphical sign-in screen.
+stop: no
+if_stopped: You lose the graphical sign-in screen.
+sources:
+  - url: https://manpages.debian.org/man/sddm
+    says: It is a display and login manager.
+checked: 2027-01-02

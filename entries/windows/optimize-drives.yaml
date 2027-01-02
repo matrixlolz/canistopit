@@ -1,0 +1,14 @@
+name: Optimize drives
+process: [svchost.exe]
+service: defragsvc
+aliases: [Disk Defragmenter]
+what: Optimizes your drives to help the computer run well, normally once a week.
+stop: no
+if_stopped: Your drives aren't optimized any more.
+try_first: If it runs at a bad time, change the schedule. In This PC, right-click a drive, then choose Properties > Tools > Optimize > Change settings.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft lists it as OK to disable for companies that don't need it, and says that it helps the computer run more efficiently.
+  - url: https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/speed-up-your-computer
+    says: On a page for Windows 8.1, Microsoft says that it runs every week, that it can help to make a computer faster, and that its schedule can be changed.
+checked: 2027-01-02

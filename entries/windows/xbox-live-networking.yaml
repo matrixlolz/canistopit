@@ -1,0 +1,13 @@
+name: Xbox Live Networking Service
+process: [svchost.exe]
+service: XboxNetApiSvc
+start: demand
+what: Helps games connect players with each other over Xbox Live.
+stop: depends
+if_stopped: Games that use Xbox Live for their connections may not play online, so leave it on if you play those.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft advises companies to disable it on the computers they manage, and names the part of Windows that it supports.
+  - url: https://learn.microsoft.com/en-us/uwp/api/windows.networking.xboxlive?view=winrt-28000
+    says: That part of Windows lets games connect players directly, and protects those connections.
+checked: 2027-01-02

@@ -1,0 +1,17 @@
+name: Epic Games Launcher
+process: [EpicGamesLauncher.exe]
+what: Runs the Epic Games Launcher, which can open by itself when your computer starts.
+stop: depends
+if_stopped: The launcher stays closed until you open it yourself.
+turn_off:
+  - Right-click the Epic icon in the system tray, near the clock, and choose Exit.
+  - If it opens with your computer, click the player icon at the top right of the launcher, choose Settings and turn off "Run When My Computer Starts".
+turn_on:
+  - Open the launcher, and turn "Run When My Computer Starts" on again in its settings if you used it.
+note: In the newer Preview launcher, click the Epic Games logo and open Settings > General. The setting is called "Run launcher on startup" there.
+sources:
+  - url: https://www.epicgames.com/help/en-US/epic-games-store-c-202300000001639/launcher-support-c-202300000001735/how-to-stop-the-epic-games-launcher-from-running-on-pc-startup-a202300000017760
+    says: How to stop the launcher from opening with the computer, for the older and the newer launcher.
+  - url: https://www.epicgames.com/help/en-US/c-Category_EpicGamesStore/c-EpicGamesStore_LauncherSupport/troubleshooting-the-epic-games-launcher-a000084770
+    says: How to close the launcher completely from the system tray.
+checked: 2027-01-02

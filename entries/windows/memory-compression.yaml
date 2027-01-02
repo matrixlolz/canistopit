@@ -1,0 +1,15 @@
+name: Memory Compression
+process: [Memory Compression]
+what: Holds memory that Windows has made smaller, so that more of your programs fit at the same time.
+stop: no
+if_stopped: It's a part of Windows that saves memory. Without it, Windows would have to move unused memory to the disk instead.
+try_first: If the computer is slow, close programs and browser tabs that you don't need. If that doesn't help, restart it.
+note: A high number here isn't a fault. It grows while Windows makes room for your other programs.
+sources:
+  - url: https://blogs.windows.com/windows-insider/2015/08/18/announcing-windows-10-insider-preview-build-10525/
+    says: Windows makes unused memory smaller instead of writing it to the disk, and the place that holds it grows when other programs need room.
+  - url: https://blogs.windows.com/windows-insider/2017/12/19/announcing-windows-10-insider-preview-build-17063-pc/
+    says: The Memory Compression process holds these smaller pieces of memory for the core of Windows.
+  - url: https://support.microsoft.com/en-gb/windows/tips-to-improve-pc-performance-in-windows-b3b3ef5b-5953-fb6a-2528-4bbed82fba96
+    says: Closing programs and tabs, and then a restart, can help a slow computer.
+checked: 2027-01-02

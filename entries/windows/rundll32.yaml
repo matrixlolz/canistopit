@@ -1,0 +1,12 @@
+name: Rundll32
+process: [rundll32.exe]
+folder: [C:\Windows\System32, C:\Windows\SysWOW64]
+aliases: [Windows host process (Rundll32)]
+what: Runs a job that is stored in a .dll file, which is a part that programs use. One example is a window for printers.
+stop: no
+if_stopped: The job that it is doing ends, such as a window with printer settings.
+note: Different .dll files can run this way, so the name alone doesn't tell you which one it is.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/rundll32
+    says: It loads and runs .dll files that are made for it, such as the one for the printer window, and has no settings of its own.
+checked: 2027-01-02

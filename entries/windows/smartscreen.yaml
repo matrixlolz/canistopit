@@ -1,0 +1,14 @@
+name: Microsoft Defender SmartScreen
+process: [smartscreen.exe]
+folder: [C:\Windows\System32]
+aliases: [Windows Defender SmartScreen]
+what: Checks the apps and files that you download, and warns you about ones that are harmful or that few people have.
+stop: no
+if_stopped: Windows can't warn you before you open a harmful download.
+note: The switch for it is under App & browser control in the Windows Security app. Leave it on.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/
+    says: It compares downloads with lists of harmful and of well-known files, and shows a warning.
+  - url: https://support.microsoft.com/en-us/windows/security/windows-security/app-browser-control-in-the-windows-security-app
+    says: Where its switch is, and that it helps against malware and fake websites.
+checked: 2027-01-02

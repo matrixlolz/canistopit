@@ -1,5 +1,6 @@
 name: Windows Search box
 process: [SearchHost.exe, SearchUI.exe]
+folder: [C:\Windows\SystemApps\*]
 what: Shows the search box of Windows and its results. It is SearchHost.exe on Windows 11 and SearchUI.exe on Windows 10.
 stop: yes
 if_stopped: Search closes, and starts again by itself the next time you search.

@@ -1,0 +1,10 @@
+name: SecurityAgent
+process: [SecurityAgent]
+aliases: [Security Agent]
+what: Shows the window that asks for your user name and password when macOS needs your permission.
+stop: no
+if_stopped: The window for your password can't appear, so the step that needs your permission can't go on.
+sources:
+  - url: https://developer.apple.com/library/archive/documentation/Security/Conceptual/Security_Overview/Architecture/Architecture.html
+    says: It is a separate program that shows the password window for securityd.
+checked: 2027-01-02

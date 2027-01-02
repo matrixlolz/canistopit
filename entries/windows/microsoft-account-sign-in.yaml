@@ -1,0 +1,12 @@
+name: Microsoft Account Sign-in Assistant
+process: [svchost.exe]
+service: wlidsvc
+what: Signs you in with your Microsoft account.
+stop: no
+if_stopped: You can't sign in to the computer with a Microsoft account, and Windows Update stops offering new versions of Windows.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft lists it as OK to disable for companies that don't need it, and says that people can't sign in with a Microsoft account without it.
+  - url: https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-accounts
+    says: Without it, Windows Update offers no feature updates, and activating Windows can fail.
+checked: 2027-01-02

@@ -1,6 +1,8 @@
 name: Software Protection
 process: [sppsvc.exe]
 service: sppsvc
+folder: [C:\Windows\System32]
+aliases: [Microsoft Software Protection Platform Service]
 what: Checks the licenses of Windows and of some apps.
 stop: no
 if_stopped: Windows and the apps that need a license show notices about it.

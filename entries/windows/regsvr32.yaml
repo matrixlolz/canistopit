@@ -1,0 +1,12 @@
+name: Regsvr32
+process: [regsvr32.exe]
+folder: [C:\Windows\System32, C:\Windows\SysWOW64]
+aliases: [Microsoft(C) Register Server]
+what: Registers a .dll file, which is a part that programs use, so that Windows knows about it.
+stop: no
+if_stopped: The part that it was working on may stay unregistered.
+note: It can run without showing any message.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/regsvr32
+    says: It registers .dll files in the registry, and has an option that keeps its messages hidden.
+checked: 2027-01-02

@@ -1,0 +1,12 @@
+name: Mozilla Maintenance Service
+process: [maintenanceservice.exe]
+what: Lets Firefox and Thunderbird install their updates without asking for your permission in Windows each time.
+stop: no
+if_stopped: Windows asks for your permission before an update is installed.
+note: It only runs for an update and quits by itself. Mozilla calls it optional, and you can uninstall it like any other program.
+sources:
+  - url: https://support.mozilla.org/en-US/kb/what-mozilla-maintenance-service
+    says: What it does for updates, that it doesn't run at other times, and that it is optional and can be uninstalled.
+  - url: https://source.firefox.dev/docs/toolkit/mozapps/update/docs/MaintenanceServiceTests.html
+    says: Mozilla's notes for developers name maintenanceservice.exe and its folder.
+checked: 2027-01-02

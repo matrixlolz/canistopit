@@ -1,0 +1,13 @@
+name: WMI Performance Adapter
+process: [WmiApSrv.exe]
+service: wmiApSrv
+folder: [C:\Windows\System32\wbem]
+aliases: [WMI Performance Reverse Adapter]
+what: Passes on figures about how the computer performs to programs that ask for them.
+stop: no
+if_stopped: Tools that measure the computer may miss some figures.
+note: It doesn't run all the time, so it's normal to see it come and go.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft marks it as Don't disable, and says what it provides and when it runs.
+checked: 2027-01-02

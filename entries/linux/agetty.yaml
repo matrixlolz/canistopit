@@ -1,0 +1,10 @@
+name: agetty
+process: [agetty]
+aliases: [getty]
+what: Shows the sign-in prompt on a text screen.
+stop: no
+if_stopped: There is no sign-in prompt on that text screen until it runs again.
+sources:
+  - url: https://manpages.debian.org/man/agetty
+    says: It asks for a name to sign in with, and is normally started by the system.
+checked: 2027-01-02

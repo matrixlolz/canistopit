@@ -1,0 +1,16 @@
+name: Logi Options+
+process: [logioptionsplus_agent.exe]
+what: Runs in the background for Logi Options+, the app that customizes Logitech mice and keyboards.
+stop: depends
+if_stopped: Buttons that you customized may go back to normal until you open the app again, because the mouse or keyboard doesn't store those changes.
+turn_off:
+  - Close Logi Options+. Then open Task Manager and end every process of Logi Options+.
+turn_on:
+  - Open Logi Options+ again.
+note: If the app gets stuck while it opens, this background program has probably not started.
+sources:
+  - url: https://support.logi.com/hc/en-us/articles/41419620559639-Troubleshooting-Logi-Options-launch-errors
+    says: Logitech names this background agent, and explains how to end it and start it again.
+  - url: https://support.logi.com/hc/en-us/articles/1500006416522-What-is-Logi-Options-what-features-does-it-include-and-how-do-I-set-up-configure-and-troubleshoot-it
+    says: Button changes aren't stored on the device itself.
+checked: 2027-01-02

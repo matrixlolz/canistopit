@@ -1,0 +1,10 @@
+name: DCOM Server Process Launcher
+process: [svchost.exe]
+service: DcomLaunch
+what: Starts parts of programs when another program asks for them.
+stop: no
+if_stopped: Programs that rely on those parts stop working properly.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft marks it as Don't disable, and says that programs don't work properly without it.
+checked: 2027-01-02

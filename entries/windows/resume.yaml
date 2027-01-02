@@ -1,0 +1,15 @@
+name: Resume
+process: [CrossDeviceResume.exe]
+folder: [C:\Windows\SystemApps\*]
+aliases: [Cross Device Resume]
+what: Lets you carry on with something from your phone on your computer, such as a song in Spotify or a web page in Edge.
+stop: no
+if_stopped: The taskbar may not offer to carry on with what you were doing on your phone.
+try_first: If you don't use it, turn it off under Settings > Apps > Resume. You can also turn it off for single apps there.
+note: The setting turns off the offers. Microsoft doesn't say that the program closes too, so you may still see it.
+sources:
+  - url: https://support.microsoft.com/en-us/windows/cross-device-resume-feature-9ada0c0b-f70f-4806-abac-b7126fa6a053
+    says: What Resume does, which apps use it, and where to turn it off.
+  - url: https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-connectivity
+    says: Microsoft also calls this feature CrossDeviceResume. Once a company turns it off, its computers get no such offers.
+checked: 2027-01-02

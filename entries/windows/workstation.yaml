@@ -1,0 +1,15 @@
+name: Workstation
+process: [svchost.exe]
+service: LanmanWorkstation
+what: Connects you to folders and printers that other computers on your network share.
+stop: no
+if_stopped: You can't open shared folders and network drives, and services that depend on it don't start.
+note: On a computer that belongs to a company network, signing in relies on it too.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft marks it as Don't disable, and says that connections to other computers' shared files need it.
+  - url: https://learn.microsoft.com/en-us/windows-server/security/windows-services/security-guidelines-for-disabling-system-services-in-windows-server
+    says: For Windows Server, Microsoft gives no advice either way, which means leaving it as it is.
+  - url: https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/service-overview-and-network-port-requirements
+    says: Microsoft says that the service for signing in to a company network relies on it.
+checked: 2027-01-02

@@ -1,0 +1,10 @@
+name: Cryptographic Services
+process: [svchost.exe]
+service: CryptSvc
+what: Checks that files are signed by who they say, and looks after the certificates that secure websites need.
+stop: no
+if_stopped: New programs may not install, secure connections can fail, and services that depend on it don't start.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft marks it as Don't disable, and says that installing programs and secure connections rely on it.
+checked: 2027-01-02

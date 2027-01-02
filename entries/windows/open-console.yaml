@@ -1,0 +1,12 @@
+name: OpenConsole
+process: [OpenConsole.exe]
+aliases: [Console Window and PTY Host (Open Source)]
+what: Connects command-line programs to Windows. It's the Console Window Host in a copy that comes with some Microsoft apps.
+stop: no
+if_stopped: The command-line program that it belongs to can't show or read text any more.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/console/ecosystem-roadmap
+    says: openconsole.exe is the open source form of conhost.exe, and some Microsoft products bring a newer copy.
+  - url: https://learn.microsoft.com/en-us/windows/console/definitions
+    says: The console host keeps serving command-line programs, even when another app shows their window.
+checked: 2027-01-02

@@ -1,0 +1,13 @@
+name: Microsoft Office Click-to-Run
+process: [OfficeClickToRun.exe]
+service: ClickToRunSvc
+aliases: [Click-to-Run, Microsoft Office Click-to-Run Service]
+what: Installs Microsoft Office and keeps it up to date.
+stop: no
+if_stopped: Word, Excel and the other Office apps get no updates, security fixes included. Installing Office can fail too.
+sources:
+  - url: https://learn.microsoft.com/en-us/microsoft-365-apps/privacy/essential-services
+    says: Click-to-Run installs Office on Windows, looks for new versions, and installs them, security updates included.
+  - url: https://support.microsoft.com/en-us/office/error-code-30068-when-installing-office-963ca3e4-217a-4c16-9c02-ff946548357b
+    says: When installing Office fails with this error, Microsoft tells people to turn this service back on if it is disabled.
+checked: 2027-01-02

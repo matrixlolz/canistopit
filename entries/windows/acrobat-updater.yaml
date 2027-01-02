@@ -1,0 +1,20 @@
+name: Adobe Acrobat Update Service
+process: [armsvc.exe, AdobeARM.exe]
+service: AdobeARMservice
+aliases: [Adobe Acrobat Updater, Acrobat Refresh Manager]
+what: Checks for updates to Adobe Acrobat and Acrobat Reader, and installs them.
+stop: no
+if_stopped: Acrobat stops getting updates by itself, and those keep it secure.
+note: Acrobat has a setting for this under Menu > Preferences > Updater. If you turn it off there, look for updates yourself under Help > Check for updates.
+sources:
+  - url: https://helpx.adobe.com/acrobat/desktop/get-started/access-the-app/update-automatic.html
+    says: Acrobat finds and installs important updates by itself, which keeps it secure.
+  - url: https://helpx.adobe.com/acrobat/desktop/get-started/preferences-and-settings/update-settings.html
+    says: Where the setting for automatic updates is, and that it is on by default.
+  - url: https://adobe.com/devnet-docs/acrobatetk/tools/PrefRef/Windows/Updater-Win.html
+    says: Adobe names AdobeARM.exe as the updater, which checks every few days.
+  - url: https://helpx.adobe.com/acrobat/kb/install-error-1923.html
+    says: Adobe gives the name of the service, AdobeARMService.
+  - url: https://www.adobe.com/devnet-docs/acrobatetk/tools/ReleaseNotes/10/10.1.html
+    says: Adobe names ARMsvc.exe as the service that makes automatic updates possible.
+checked: 2027-01-02
