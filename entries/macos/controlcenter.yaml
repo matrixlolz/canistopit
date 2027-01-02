@@ -1,0 +1,10 @@
+name: Control Center
+process: [ControlCenter]
+aliases: [Control Centre]
+what: Gives you quick access to settings such as Wi-Fi, AirDrop and Focus from the menu bar.
+stop: no
+if_stopped: You can't change these settings from the menu bar.
+sources:
+  - url: https://support.apple.com/guide/mac-help/quickly-change-settings-mchl50f94f8f/mac
+    says: It opens from the menu bar, and its items can be kept there too.
+checked: 2027-01-02

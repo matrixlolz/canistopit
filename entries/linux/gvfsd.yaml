@@ -1,0 +1,12 @@
+name: GVfs
+process: [gvfsd, gvfsd-fuse]
+aliases: [gvfs]
+what: Lets programs open places that aren't normal folders, such as the trash and folders on other computers.
+stop: no
+if_stopped: Programs lose the places that are open through it. It starts again by itself when one needs it.
+sources:
+  - url: https://manpages.debian.org/testing/gvfs-common/gvfs.7.en.html
+    says: It lets programs reach files over the network, and it handles the trash.
+  - url: https://manpages.debian.org/man/gvfsd
+    says: It is the main part, keeps track of what is open, and is started by programs that need it.
+checked: 2027-01-02

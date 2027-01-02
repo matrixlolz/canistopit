@@ -1,0 +1,10 @@
+name: Windows License Manager Service
+process: [svchost.exe]
+service: LicenseManager
+what: Supports the Microsoft Store and what you got from it. Windows starts it when it is needed.
+stop: no
+if_stopped: Apps and other things from the Microsoft Store don't work properly.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft lists it as OK to disable for companies that don't need it, and says that content from the Store doesn't work properly without it.
+checked: 2027-01-02

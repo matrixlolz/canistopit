@@ -1,0 +1,13 @@
+name: rpcbind
+process: [rpcbind]
+units: [rpcbind.service, rpcbind.socket]
+what: Tells other computers where to find the RPC services on this one, such as shared folders that use version 3 of NFS.
+stop: depends
+if_stopped: Shared folders that use version 3 of NFS may stop working, and other computers can't find RPC services on this one. Version 4 of NFS doesn't need it.
+note: After you turn it back on, restart the computer, because the services that rely on it have to start again too.
+sources:
+  - url: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/configuring_and_using_network_file_services/deploying-an-nfs-server_configuring-and-using-network-file-services
+    says: Only version 3 of NFS uses it, and its steps for a server with only version 4 turn it off.
+  - url: https://manpages.debian.org/man/rpcbind
+    says: It must be running for others to use RPC services on this computer, and those must start again when it does.
+checked: 2027-01-02

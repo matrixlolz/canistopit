@@ -1,0 +1,15 @@
+name: Application Layer Gateway Service
+process: [alg.exe]
+service: ALG
+start: demand
+what: Helps some kinds of connections, such as FTP file transfers, to work when this computer shares its internet connection.
+stop: depends
+if_stopped: FTP file transfers may fail on devices that get their internet from this computer.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft lists it as OK to disable, and says that it supports Internet Connection Sharing.
+  - url: https://learn.microsoft.com/en-us/windows-server/security/windows-services/security-guidelines-for-disabling-system-services-in-windows-server
+    says: For Windows Server, Microsoft gives no guidance and would leave it as it is.
+  - url: https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/service-overview-and-network-port-requirements
+    says: It lets some kinds of connections pass a shared internet connection, and FTP is the one that Windows Server brings along.
+checked: 2027-01-02

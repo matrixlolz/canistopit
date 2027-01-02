@@ -1,0 +1,13 @@
+name: System interrupts
+process: [System interrupts]
+what: Shows the time that the processor spends answering your hardware, such as a network card.
+stop: no
+if_stopped: Devices get the processor's attention this way, so it's part of how the computer works.
+try_first: If it stays high, a device or its driver often has a problem. Look there first, and not at your programs.
+note: Programs have to wait while it is busy, so sound or video can suffer.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-hardware/test/wpt/cpu-analysis
+    says: Devices interrupt the processor when they need it, and a lot of this work often points to a hardware or software problem.
+  - url: https://learn.microsoft.com/en-us/sysinternals/resources/archive/v06n01
+    says: Microsoft's Process Explorer lists interrupts like a process, which helps to find a faulty driver or device.
+checked: 2027-01-02

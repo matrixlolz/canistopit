@@ -1,0 +1,13 @@
+name: Background Intelligent Transfer Service
+process: [svchost.exe]
+service: BITS
+aliases: [Background Transfer Service]
+what: Downloads files in the background, using network speed that nothing else needs at that moment.
+stop: no
+if_stopped: Windows Update and other programs that rely on it can't download on their own any more.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft lists it as OK to disable on Windows IoT Enterprise, but adds that Windows Update can't download by itself without it.
+  - url: https://learn.microsoft.com/en-us/windows-server/security/windows-services/security-guidelines-for-disabling-system-services-in-windows-server
+    says: For Windows Server, Microsoft gives no advice either way, which means leaving it as it is.
+checked: 2027-01-02

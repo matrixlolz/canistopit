@@ -1,0 +1,21 @@
+name: Microsoft Edge
+process: [msedge.exe]
+aliases: [Startup boost]
+what: Runs the Edge browser. Parts of it can start when you sign in, and stay open after you close the last window.
+stop: depends
+if_stopped: Edge can take longer to open, and apps that run in Edge stop when you close it.
+try_first: If Edge shows an icon near the clock, you can close it from there.
+turn_off:
+  - In Edge, type edge://settings/system/manageSystem in the address bar and press Enter.
+  - Turn off Startup boost.
+  - If Edge is set to keep running background apps after you close it, turn that off too. Then close Edge.
+turn_on:
+  - Go back to the same page in Edge and turn Startup boost on, and background apps if you used them.
+sources:
+  - url: https://support.microsoft.com/en-us/edge/get-help-with-startup-boost
+    says: What startup boost does, and the address in Edge where you turn it on and off.
+  - url: https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/backgroundmodeenabled
+    says: Edge can keep running after you close it, you choose that in its settings, and an icon shows while it does.
+  - url: https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/startupboostenabled
+    says: Startup boost starts parts of Edge when you sign in, and you choose that in its settings.
+checked: 2027-01-02

@@ -1,0 +1,15 @@
+name: WAP Push Message Routing Service
+process: [svchost.exe]
+service: dmwappushservice
+aliases: [dmwappushsvc, Device Management Wireless Application Protocol (WAP) Push message Routing Service]
+what: Passes on messages that organizations use to manage their computers.
+stop: no
+if_stopped: If an organization manages this computer with Microsoft Intune, it can't sync any more.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft gives no advice either way, which means leaving it as it is.
+  - url: https://learn.microsoft.com/en-us/troubleshoot/mem/intune/device-management/cannot-sync-windows-10-devices
+    says: Computers that are managed with Intune need it, and can't sync without it.
+  - url: https://learn.microsoft.com/en-us/windows-server/security/windows-services/security-guidelines-for-disabling-system-services-in-windows-server
+    says: For Windows Server, Microsoft lists it as OK to disable, because managed computers need it and servers don't.
+checked: 2027-01-02

@@ -1,0 +1,11 @@
+name: Docker Desktop helper service
+process: [com.docker.service]
+aliases: [Docker privileged helper]
+what: Does the jobs for Docker Desktop that need administrator rights, such as starting its virtual machine in Hyper-V.
+stop: no
+if_stopped: Docker Desktop can't run Windows containers, or Linux containers that use Hyper-V.
+note: With Linux containers on WSL 2 it isn't needed, so it normally doesn't start together with Windows.
+sources:
+  - url: https://docs.docker.com/desktop/setup/install/windows-permission-requirements/
+    says: What it does, and for which kinds of containers it runs all the time.
+checked: 2027-01-02

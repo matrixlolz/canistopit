@@ -1,0 +1,13 @@
+name: Microsoft Passport
+process: [svchost.exe]
+service: NgcSvc
+aliases: [NgcCtnrSvc, Microsoft Passport Container]
+what: Keeps the keys safe that sign you in to the computer, apps and websites.
+stop: no
+if_stopped: You can't sign in with a PIN or Windows Hello. Apps and websites that use these keys can't sign you in either.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft lists both parts as OK to disable for companies that don't need them, but also advises against changing how they are set up.
+  - url: https://learn.microsoft.com/en-us/windows-server/security/windows-services/security-guidelines-for-disabling-system-services-in-windows-server
+    says: Signing in with a PIN or Windows Hello needs it. Windows Server doesn't have those, so there it is OK to disable.
+checked: 2027-01-02

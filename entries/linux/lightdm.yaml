@@ -1,0 +1,11 @@
+name: LightDM
+process: [lightdm]
+what: Starts the graphical sign-in screen, and then your session.
+stop: no
+if_stopped: You lose the graphical sign-in screen.
+sources:
+  - url: https://wiki.freedesktop.org/Software/LightDM/Design/
+    says: It starts the X server and the program that asks you to sign in, and manages people's sessions.
+  - url: https://manpages.debian.org/man/lightdm
+    says: It is a display manager.
+checked: 2027-01-02

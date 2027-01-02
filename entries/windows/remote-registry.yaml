@@ -1,0 +1,12 @@
+name: Remote Registry
+process: [svchost.exe]
+service: RemoteRegistry
+what: Lets people on other computers change this computer's registry, where Windows keeps its settings.
+stop: no
+if_stopped: Only people on this computer can change its registry, not an administrator on another one.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft marks it as Don't disable, and says that only people on the computer itself can change the registry without it.
+  - url: https://learn.microsoft.com/en-us/windows-server/security/windows-services/security-guidelines-for-disabling-system-services-in-windows-server
+    says: For Windows Server, Microsoft says not to disable it either.
+checked: 2027-01-02

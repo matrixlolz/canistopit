@@ -1,0 +1,14 @@
+name: Firefox
+process: [firefox.exe]
+what: Runs the Firefox browser. You can see more than one of them at a time.
+stop: depends
+if_stopped: Firefox closes. If you end it in Task Manager, all its windows close at once, without asking you first.
+turn_off:
+  - Close Firefox's windows. If it stays open, right-click Firefox in Task Manager and choose End task.
+turn_on:
+  - Start Firefox as usual.
+note: This helps when Firefox says that it is already running but doesn't respond.
+sources:
+  - url: https://support.mozilla.org/en-US/kb/firefox-already-running-not-responding
+    says: How to end Firefox in Task Manager when it is stuck, and that its windows then close without a question.
+checked: 2027-01-02

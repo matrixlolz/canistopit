@@ -1,0 +1,10 @@
+name: apsd
+process: [apsd]
+aliases: [Apple Push Notification service, push notifications]
+what: Receives notifications over the internet and passes them on to your apps.
+stop: no
+if_stopped: Your apps don't get these notifications. Syncing also uses them to hear about changes from your other devices.
+sources:
+  - url: https://developer.apple.com/videos/play/wwdc2022/10119/
+    says: It receives push notifications and forwards them to the app, also when iCloud has something new.
+checked: 2027-01-02

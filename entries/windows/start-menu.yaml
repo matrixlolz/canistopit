@@ -1,0 +1,15 @@
+name: Start menu
+process: [StartMenuExperienceHost.exe]
+what: Shows the Start menu. Everyone who is signed in has their own copy.
+stop: no
+if_stopped: The Start menu doesn't open, and Windows often shows a critical error.
+try_first: If the Start menu doesn't work, check first that Windows has the latest updates.
+note: On Windows 10 version 1809 and older, ShellExperienceHost.exe does this job.
+sources:
+  - url: https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/troubleshoot-start-menu-errors
+    says: Each person who is signed in should have this process, and the latest updates are the first thing to check when Start fails.
+  - url: https://learn.microsoft.com/en-us/windows-insider/archive/new-in-19h1
+    says: Microsoft moved the Start menu out of ShellExperienceHost.exe into this process of its own, to make it more reliable.
+  - url: https://support.microsoft.com/en-us/topic/kb5072911-explorer-the-start-menu-and-other-xaml-dependent-apps-might-not-start-or-close-unexpectedly-on-some-enterprise-devices-d2d30684-4e2b-47f5-9899-a00a8e0acb09
+    says: When this process fails, the Start menu doesn't open and often shows a critical error.
+checked: 2027-01-02

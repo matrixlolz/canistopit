@@ -1,0 +1,10 @@
+name: ReportCrash
+process: [ReportCrash]
+aliases: [crash reporter]
+what: Starts when a program crashes and writes the crash report.
+stop: no
+if_stopped: There is no report to show why a program crashed.
+sources:
+  - url: https://developer.apple.com/library/archive/technotes/tn2083/_index.html
+    says: macOS starts it by itself in response to a crash.
+checked: 2027-01-02

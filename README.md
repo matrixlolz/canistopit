@@ -4,7 +4,7 @@
 
 **Can I stop this process?** Look up a name from Task Manager, Activity Monitor or `top`, and get a checked answer.
 
-[Look one up on the website](https://matrixlolz.github.io/canistopit/), or use the command:
+[Look one up on the website](https://matrixlolz.github.io/canistopit/), [check your whole computer](https://matrixlolz.github.io/canistopit/check/) by pasting the list of what is running, or use the command:
 
 ```console
 $ canistopit spoolsv.exe
@@ -15,9 +15,9 @@ Print Spooler (spoolsv.exe, Windows)
 
   If you stop it: You can't print, and Windows doesn't show your printers.
 
-  Run these in Terminal as an administrator.
+  Right-click the Start button and choose Terminal (Admin), or Windows PowerShell (Admin) on Windows 10. Say yes when Windows asks. Then paste one line at a time and press Enter.
 
-  # See how it starts now, and write down START_TYPE in case yours is unusual
+  # See how it starts now, and write down START_TYPE. It is usually AUTO_START. DISABLED means that it is off already
   sc.exe qc Spooler
 
   Turn it off
@@ -27,7 +27,7 @@ Print Spooler (spoolsv.exe, Windows)
   net stop Spooler
 
   Turn it back on
-  # Let it start as usual
+  # Let it start as usual. If START_TYPE was AUTO_START (DELAYED), write delayed-auto in place of auto. If it was DEMAND_START, write demand
   sc.exe config Spooler start= auto
   # Start it now
   net start Spooler
@@ -42,7 +42,7 @@ It covers 55 processes and services on Windows, macOS and Linux so far. Adding o
 
 ## Try it
 
-You need Node.js 20 or newer.
+You need [Git](https://git-scm.com/downloads) and [Node.js](https://nodejs.org/en/download) 20 or newer.
 
 ```sh
 npx github:matrixlolz/canistopit SearchIndexer.exe
@@ -53,7 +53,7 @@ In this table, `canistopit` is short for `npx github:matrixlolz/canistopit`.
 | Command | What it does |
 | --- | --- |
 | `canistopit <name>` | Looks up a process or a Windows service |
-| `canistopit --running` | Explains what is running on your computer now |
+| `canistopit --running` | Explains what is running on your computer now. On Windows, it also lists programs that run from another folder than the real one |
 | `canistopit --missing` | Lists what is running and has no entry yet |
 | `canistopit --list` | Lists every entry |
 
@@ -104,9 +104,9 @@ steps(entry).off[0].run; // 'sc.exe config Spooler start= disabled'
 
 ## What it can't tell you
 
-- **Whether a program is genuine.** Malware can use any name. In Windows, right-click the process in Task Manager, choose Open file location, and check the file's digital signature.
+- **Whether a program is genuine.** Malware can use any name. For some Windows programs the answer says where the real one is, so a copy in another folder stands out. The right folder isn't proof. In Task Manager, right-click the process and choose Open file location. The file's Properties may name who signed it, and Windows Security can scan it.
 - **What your computer depends on.** A program that you installed may need a service that most people don't.
-- **Whether the steps work on your version.** GitHub's Windows Server and Ubuntu machines turn the services that they have off and on again with every change. Your computer may behave differently, so please [tell us](https://github.com/matrixlolz/canistopit/issues/new/choose) how it went.
+- **Whether the steps work on your version.** GitHub's Windows and Ubuntu machines turn the services that they have off and on again with every change. Your computer may behave differently, so please [tell us](https://github.com/matrixlolz/canistopit/issues/new/choose) how it went.
 
 ## If an answer is wrong
 

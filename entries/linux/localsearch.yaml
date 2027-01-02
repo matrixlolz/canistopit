@@ -1,0 +1,22 @@
+name: GNOME file search (LocalSearch, formerly Tracker)
+process: [localsearch-3, tracker-miner-fs-3, tracker-extract-3]
+aliases: [localsearch, tracker, tracker-miners, tracker-miner-fs, tracker-extract]
+what: Keeps an index of the files in your folders, so that GNOME can find them quickly.
+stop: depends
+if_stopped: Searches in GNOME leave out the files in the folders that you turned off.
+turn_off:
+  - In Settings, open Search > Search Locations and write down which folders are on.
+  - Turn off every folder there.
+turn_on:
+  - In Settings, open Search > Search Locations and turn the same folders back on.
+note: Leave the program itself in place. GNOME relies on it, and some things may not work as expected without it.
+sources:
+  - url: https://tracker.gnome.org/faq/
+    says: The simplest way to stop the indexing is to leave it no folders, and then it should use nothing.
+  - url: https://help.gnome.org/gnome-help/files-search.html
+    says: It shows where the settings have a switch for each folder that is searched.
+  - url: https://ubuntu.com/project/docs/maintainers/test-plans/desktop-team/Localsearch/
+    says: Files in a folder that is off there don't show up in a search, and they do once it's back on.
+  - url: https://man.archlinux.org/man/localsearch-3.1.en
+    says: It indexes files, and starts by itself when you sign in.
+checked: 2027-01-02

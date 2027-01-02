@@ -1,0 +1,17 @@
+name: WebClient
+process: [svchost.exe]
+service: WebClient
+start: demand
+aliases: [Web Client, WebDAV]
+what: Lets Windows open and change files that are kept on a website (WebDAV).
+stop: depends
+if_stopped: File Explorer can't open folders that are kept on a website, such as a SharePoint library at work.
+note: Microsoft no longer develops it, and Windows doesn't start it by default.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft lists it as OK to disable, and says that programs can't open or change files on the internet this way without it.
+  - url: https://learn.microsoft.com/en-us/windows/whats-new/deprecated-features
+    says: Microsoft no longer develops it, and says that it isn't started by default.
+  - url: https://learn.microsoft.com/en-us/troubleshoot/sharepoint/lists-and-libraries/troubleshoot-issues-using-open-with-explorer
+    says: Microsoft says that the button that opens a SharePoint folder in File Explorer doesn't work properly when it is disabled.
+checked: 2027-01-02

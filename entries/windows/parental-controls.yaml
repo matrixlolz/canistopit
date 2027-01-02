@@ -1,0 +1,10 @@
+name: Parental Controls
+process: [svchost.exe]
+service: WpcMonSvc
+what: Applies the limits that parents set for a child's account in Windows.
+stop: no
+if_stopped: The limits for children's accounts don't apply any more.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft lists it as OK to disable for companies that don't need it, and says that parental controls aren't enforced without it.
+checked: 2027-01-02

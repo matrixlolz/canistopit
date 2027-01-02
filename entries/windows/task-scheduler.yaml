@@ -1,0 +1,11 @@
+name: Task Scheduler
+process: [svchost.exe]
+service: Schedule
+aliases: [taskschd]
+what: Starts tasks at the times they are set for, including several that Windows itself can't do without.
+stop: no
+if_stopped: Those tasks don't run at their times, and services that depend on it don't start.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft marks it as Don't disable, and says that critical Windows tasks run through it.
+checked: 2027-01-02

@@ -1,0 +1,12 @@
+name: DHCP Client
+process: [svchost.exe]
+service: Dhcp
+what: Gets your computer an address on the network, so that it can go online.
+stop: no
+if_stopped: Your computer no longer gets a network address by itself, and services that depend on it don't start.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft marks it as Don't disable, and says that the computer gets no automatic address without it.
+  - url: https://learn.microsoft.com/en-us/windows-server/security/windows-services/security-guidelines-for-disabling-system-services-in-windows-server
+    says: For Windows Server, Microsoft gives no advice either way, which means leaving it as it is.
+checked: 2027-01-02

@@ -1,0 +1,10 @@
+name: Dock
+process: [Dock]
+what: Shows the bar with your apps at the edge of the screen.
+stop: no
+if_stopped: You can't open apps from that bar.
+try_first: If it's in your way, open System Settings > Desktop & Dock, where you can hide it or move it to the left or right edge.
+sources:
+  - url: https://support.apple.com/guide/mac-help/open-apps-from-the-dock-mh35859/mac
+    says: The Dock is for the apps that you use every day, and a setting hides or moves it.
+checked: 2027-01-02

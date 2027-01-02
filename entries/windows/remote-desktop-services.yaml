@@ -1,0 +1,17 @@
+name: Remote Desktop Services
+process: [svchost.exe]
+service: TermService
+aliases: [SessionEnv, Remote Desktop Configuration, UmRdpService, Remote Desktop Services UserMode Port Redirector]
+what: Lets people use this computer from another one with Remote Desktop.
+stop: no
+if_stopped: Nobody can connect to this computer with Remote Desktop.
+try_first: To keep others out, turn Remote Desktop off under Settings > System > Remote Desktop.
+note: Windows Home doesn't accept Remote Desktop connections. It can only connect to other computers.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft marks it and the two services that help it as Don't disable.
+  - url: https://learn.microsoft.com/en-us/windows-server/security/windows-services/security-guidelines-for-disabling-system-services-in-windows-server
+    says: For Windows Server, Microsoft says not to disable them either.
+  - url: https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/remotepc/remote-desktop-allow-access
+    says: Microsoft shows where the switch is, and says that Windows Home can't be controlled this way.
+checked: 2027-01-02

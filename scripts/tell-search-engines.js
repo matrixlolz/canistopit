@@ -9,7 +9,7 @@ export const KEY = '9b6a906291bf3374f3321b642a7f5d65';
 
 /** The pages to tell about. `before` holds the website's entries from before this update, or null to tell about every page. */
 export function changed(before, after) {
-  if (!before) return [SITE, `${SITE}add/`, `${SITE}tasks/`, ...after.map((e) => `${SITE}${e.id}/`)];
+  if (!before) return [SITE, `${SITE}check/`, `${SITE}add/`, `${SITE}tasks/`, ...after.map((e) => `${SITE}${e.id}/`)];
   const old = new Map(before.map((e) => [e.id, JSON.stringify(e)]));
   const ids = after.filter((e) => old.get(e.id) !== JSON.stringify(e)).map((e) => e.id);
   const gone = before.filter((e) => !after.some((now) => now.id === e.id)).map((e) => e.id);

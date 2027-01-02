@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { cpSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -107,6 +107,29 @@ test('an entry that lets you stop something says how to go back', () => {
   assert.match(problems({ service: undefined, start: undefined, turn_off: ['Quit it.'] }), /go together/);
   assert.match(problems({ stop: 'no' }), /leave out start/);
   assert.match(problems({ if_stopped: undefined }), /"if_stopped" is missing/);
+});
+
+test('a service names its program, and not itself, in "process"', () => {
+  assert.match(problems({ process: ['Example'] }), /"process" must be the program that runs the service/);
+  assert.equal(problems({ process: ['com.example.service'] }), '');
+  assert.equal(problems({ process: ['Example'], service: undefined, start: undefined, stop: 'no' }), '');
+});
+
+test('the folder of the real one is a whole path on Windows', () => {
+  for (const folder of [['C:\\Windows\\System32', 'C:\\Windows\\SysWOW64'], ['C:\\Program Files (x86)\\Some App'], ['C:\\Program Files\\WindowsApps\\Microsoft.YourPhone_*'], ['C:\\Users\\*\\AppData\\Local\\App']]) assert.equal(problems({ folder }), '', folder[0]);
+  for (const folder of ['D:\\App', 'c:\\App', 'C:\\App\\', 'C:\\', 'C:/App', 'App', '%ProgramFiles%\\App', 'C:\\App\\..\\Other', '"C:\\App"', "C:\\It's", 'C:\\\\App', `C:\\${'a'.repeat(160)}`]) assert.match(problems({ folder: [folder] }), /"folder" must be a whole path/, folder);
+  for (const folder of ['C:\\Users\\sam\\AppData', 'C:\\Users\\sam']) assert.match(problems({ folder: [folder] }), /anyone's own name/, folder);
+  assert.match(problems({ folder: 'C:\\Windows' }), /must be a list/);
+  assert.match(problems({ process: ['svchost.exe'], folder: ['C:\\Windows\\System32'] }), /svchost\.exe has its own entry/);
+  assert.match(problems({ system: 'linux', service: undefined, start: undefined, stop: 'no', folder: ['C:\\Windows'] }), /"folder" is for Windows/);
+});
+
+test('a colon without quotes gets a hint', (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'canistopit-colon-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  mkdirSync(join(dir, 'linux'));
+  writeFileSync(join(dir, 'linux/a.yaml'), 'what: Chat: calls and games\n');
+  assert.match(load(dir).errors[0], /^entries\/linux\/a\.yaml: Put quotes around text that has a colon in it\./);
 });
 
 test('commands cannot be slipped in', () => {

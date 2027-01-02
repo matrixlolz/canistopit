@@ -1,0 +1,13 @@
+name: Volume Shadow Copy
+process: [VSSVC.exe]
+service: VSS
+aliases: [swprv, Microsoft Software Shadow Copy Provider]
+what: Takes snapshots of your files for backups and for System Restore.
+stop: no
+if_stopped: Backups can fail. System Restore uses it too.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft lists it as OK to disable for companies that don't need it, and says that backups might fail without it.
+  - url: https://learn.microsoft.com/en-us/windows-server/storage/file-server/volume-shadow-copy-service
+    says: What a shadow copy is, and that System Restore uses this service.
+checked: 2027-01-02

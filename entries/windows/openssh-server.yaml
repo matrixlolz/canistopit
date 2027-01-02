@@ -1,0 +1,15 @@
+name: OpenSSH SSH Server
+process: [sshd.exe]
+service: sshd
+start: demand
+aliases: [OpenSSH Server]
+what: Lets people sign in to this computer from another one over SSH, an encrypted connection.
+stop: depends
+if_stopped: Nobody can sign in to this computer over SSH.
+note: On Windows 10 and 11, people add it under Optional features in Settings. If you never use it, you can remove it there.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh_install_firstuse
+    says: Microsoft explains what it does, and how to add it, start it automatically, disable it and remove it.
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh_keymanagement
+    says: Microsoft says that it starts manually unless you change that.
+checked: 2027-01-02

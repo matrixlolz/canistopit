@@ -1,0 +1,10 @@
+name: RealtimeKit
+process: [rtkit-daemon]
+aliases: [rtkit]
+what: Gives ordinary programs a safe way to run with real-time priority.
+stop: no
+if_stopped: Programs can't get that priority from it.
+sources:
+  - url: https://manpages.debian.org/bullseye/rtkit/rtkitctl.8.en.html
+    says: It changes the priority of programs, and is meant as a safe way for ordinary programs to get it.
+checked: 2027-01-02

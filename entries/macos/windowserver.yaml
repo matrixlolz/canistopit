@@ -1,0 +1,10 @@
+name: WindowServer
+process: [WindowServer]
+aliases: [window server]
+what: Connects every app to the screen, so that windows can be shown.
+stop: no
+if_stopped: Every app that shows a window closes at once, and you lose unsaved work.
+sources:
+  - url: https://developer.apple.com/library/archive/technotes/tn2083/_index.html
+    says: All apps go through the window server, and every program connected to it ends when it quits.
+checked: 2027-01-02

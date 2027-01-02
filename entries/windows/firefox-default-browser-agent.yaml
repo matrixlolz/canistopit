@@ -1,0 +1,19 @@
+name: Firefox Default Browser Agent
+process: [default-browser-agent.exe]
+what: Tells Mozilla once a day which browser is the default on your computer.
+stop: depends
+if_stopped: Mozilla no longer learns which browser is your default.
+turn_off:
+  - In Firefox, type about:config in the address bar, press Enter and click Accept the Risk and Continue.
+  - Search for default-browser-agent.enabled and click Toggle, so that it says false.
+turn_on:
+  - Open the same page, search for the same name and click Toggle, so that it says true.
+note: Windows may still start it once a day, but it looks at this setting first. Don't change anything else on that page, because that can harm Firefox.
+sources:
+  - url: https://source.firefox.dev/docs/toolkit/mozapps/defaultagent/default-browser-agent/index.html
+    says: What it sends, that it runs every 24 hours, and that this setting turns the whole agent on or off.
+  - url: https://support.mozilla.org/en-US/kb/telemetry-collection-windows-default-browser-trend
+    says: It runs once a day to collect the default browser, the language and the version of Windows, and people can opt out.
+  - url: https://support.mozilla.org/en-US/kb/about-config-editor-firefox
+    says: How to open this page, search for a setting and change it, with a warning to be careful.
+checked: 2027-01-02

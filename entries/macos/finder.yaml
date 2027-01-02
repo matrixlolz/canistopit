@@ -1,0 +1,12 @@
+name: Finder
+process: [Finder]
+what: Shows your files and folders, and the windows that you open them from.
+stop: no
+if_stopped: You can't open your files and folders from its windows.
+try_first: If it doesn't respond, press Option, Command and Esc together, choose Finder, and click Relaunch.
+sources:
+  - url: https://support.apple.com/guide/mac-help/organize-your-files-in-the-finder-mchlp2605/mac
+    says: The Finder is where you view, open and organize almost everything on a Mac.
+  - url: https://support.apple.com/en-us/102586
+    says: The keys that open the Force Quit window, where a stuck app can be closed or relaunched.
+checked: 2027-01-02

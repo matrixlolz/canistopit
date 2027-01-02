@@ -1,0 +1,10 @@
+name: Base Filtering Engine
+process: [svchost.exe]
+service: BFE
+what: Manages the rules that the firewall uses to decide which network traffic may pass.
+stop: no
+if_stopped: The computer is less protected, and the firewall and some secure connections can act in unexpected ways.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft marks it as Don't disable, and says that security drops without it.
+checked: 2027-01-02

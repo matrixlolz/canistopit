@@ -1,0 +1,12 @@
+name: User Account Control prompt
+process: [consent.exe]
+aliases: [UAC, Consent UI for administrative applications]
+what: Shows the question whether an app may get administrator rights.
+stop: no
+if_stopped: Windows uses it to ask you first, so the question would go away before you answer it.
+sources:
+  - url: https://devblogs.microsoft.com/oldnewthing/20200429-00/?p=103715
+    says: A Microsoft developer talks about consent.exe as the program behind this question, and says that this could change.
+  - url: https://learn.microsoft.com/en-us/windows/security/application-security/application-control/user-account-control/architecture
+    says: The user may be asked to agree before an app starts with administrator rights.
+checked: 2027-01-02

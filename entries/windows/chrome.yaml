@@ -1,0 +1,18 @@
+name: Google Chrome
+process: [chrome.exe]
+what: Runs the Chrome browser. With background apps turned on, it starts when you sign in and keeps running after you close the last window.
+stop: depends
+if_stopped: Chrome and all its windows close. Its background apps stop too, and wait until you open Chrome again.
+turn_off:
+  - Close Chrome's windows. If its icon is still in the system tray, near the clock, close Chrome from there.
+  - If it stays open, click Google Chrome in Task Manager and choose End task.
+  - To stop it from staying on, open Chrome's settings and turn off "Continue running background apps when Google Chrome is closed".
+turn_on:
+  - Open Chrome, and turn the same setting on again if you want its background apps back.
+note: The setting is off at first. If your work or school manages Chrome, you may not be able to change it.
+sources:
+  - url: https://chromeenterprise.google/policies/background-mode-enabled/
+    says: What keeps running after the last window closes, that it can always be closed from the system tray, and who can change the setting.
+  - url: https://support.google.com/chrome/answer/142063?hl=en-GB&co=GENIE.Platform%3DDesktop
+    says: Chrome can run in the background, and Task Manager can close it. Google names chrome.exe here.
+checked: 2027-01-02

@@ -1,0 +1,20 @@
+name: EPSON Status Monitor 3
+process: [EPSON Status Monitor 3]
+aliases: [EPSON Status Monitor, Epson Status Monitor]
+what: Watches your Epson printer, and tells you when it has a problem.
+stop: depends
+if_stopped: This computer no longer shows you the printer's status and errors.
+turn_off:
+  - Right-click the printer's icon near the clock and choose its settings. You can also right-click the printer in Windows and choose Printing Preferences.
+  - On the Maintenance tab, click Speed & Progress, check "Disable EPSON Status Monitor 3" and click OK.
+  - For some printers, the button is called Extended Settings. There, uncheck "Enable EPSON Status Monitor 3".
+turn_on:
+  - Open the same settings, change that box back, and click OK.
+sources:
+  - url: https://epson.com/faq/SPT_C11CB54201~faq-185833
+    says: How to turn it off under Speed & Progress.
+  - url: https://epson.com/faq/SPT_C11CE82201~faq-285944
+    says: How to turn it off under Extended Settings, for another printer.
+  - url: https://files.support.epson.com/htmldocs/lx350_/lx350_ug/html/soft_5.htm
+    says: It shows the printer's status and tells people about errors.
+checked: 2027-01-02

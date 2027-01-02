@@ -1,0 +1,16 @@
+name: Remote Procedure Call (RPC)
+process: [svchost.exe]
+service: RpcSs
+aliases: [RPC, RpcEptMapper, RPC Endpoint Mapper]
+what: Lets programs and parts of Windows talk to each other.
+stop: no
+if_stopped: Many parts of Windows don't start, and programs stop working properly.
+note: Despite its name, it also connects programs on the same computer.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft marks it and the RPC Endpoint Mapper as Don't disable.
+  - url: https://learn.microsoft.com/en-us/windows-server/security/windows-services/security-guidelines-for-disabling-system-services-in-windows-server
+    says: Microsoft strongly recommends leaving it running.
+  - url: https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/service-overview-and-network-port-requirements
+    says: Microsoft says that many services need it to start.
+checked: 2027-01-02

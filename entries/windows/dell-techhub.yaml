@@ -1,0 +1,13 @@
+name: Dell TechHub
+process: [Dell.TechHub.exe]
+aliases: [Dell Core Services]
+what: Connects the background programs that come with Dell's apps.
+stop: no
+if_stopped: Hardware scans in Dell SupportAssist can fail, and other Dell software relies on it too.
+try_first: If a hardware scan fails, open Services from the Start menu and restart Dell TechHub.
+sources:
+  - url: https://www.dell.com/support/kbdoc/en-ca/000270242/dell-core-services
+    says: It is the shared base that Dell's background programs and other software work with.
+  - url: https://www.dell.com/support/kbdoc/en-us/000317292/resolution-for-common-issues-in-supportassist-for-home-pcs
+    says: Dell tells people to check and restart this service when a hardware scan fails.
+checked: 2027-01-02

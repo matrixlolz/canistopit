@@ -1,0 +1,10 @@
+name: Dell SupportAssist
+process: [SupportAssistAgent.exe]
+what: Watches the health, performance and security of a Dell computer.
+stop: no
+if_stopped: Dell's app no longer watches for hardware problems or removes viruses it finds.
+note: If you don't want SupportAssist at all, Dell's page shows how to uninstall it under Settings > Apps > Installed apps.
+sources:
+  - url: https://www.dell.com/support/kbdoc/en-gb/000130387/dell-supportassist-formerly-dell-system-detect-overview-and-common-questions
+    says: What SupportAssist watches for, and how to uninstall it.
+checked: 2027-01-02

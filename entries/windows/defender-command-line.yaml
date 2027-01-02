@@ -1,0 +1,9 @@
+name: Microsoft Defender command-line tool
+process: [MpCmdRun.exe]
+what: Runs virus scans and fetches the newest virus definitions for Microsoft Defender Antivirus.
+stop: no
+if_stopped: The scan or the update that it is working on doesn't finish.
+sources:
+  - url: https://learn.microsoft.com/en-us/defender-endpoint/command-line-arguments-microsoft-defender-antivirus
+    says: Microsoft explains what this tool does, and that scheduled tasks can use it.
+checked: 2027-01-02

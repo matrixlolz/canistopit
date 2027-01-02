@@ -1,0 +1,10 @@
+name: SSH server (OpenSSH)
+process: [sshd]
+aliases: [ssh, openssh]
+what: Waits for other computers that connect to this one over SSH, to sign in or to copy files.
+stop: no
+if_stopped: Nobody can connect to this computer over SSH. If that is how you reach it, you lock yourself out.
+sources:
+  - url: https://ubuntu.com/server/docs/how-to/security/openssh-server/
+    says: It listens for connections all the time, and losing it can mean losing your way to reach a server.
+checked: 2027-01-02

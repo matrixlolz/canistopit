@@ -1,0 +1,13 @@
+name: Apple Mobile Device Service
+process: [AppleMobileDeviceService.exe, AppleMobileDeviceProcess.exe]
+aliases: [AMDS]
+what: Lets iTunes recognize an iPhone that you connect to this computer.
+stop: no
+if_stopped: iTunes can't use your iPhone, and says that the service isn't started.
+try_first: If iTunes doesn't see your iPhone, close iTunes and unplug the phone. Then open Services, stop Apple Mobile Device Service, start it, and restart the computer.
+sources:
+  - url: https://support.apple.com/en-us/102018
+    says: What it does, and that people shouldn't disable it, even when iTunes is closed.
+  - url: https://support.apple.com/en-us/102347
+    says: How to restart it, and which message you see when it isn't running.
+checked: 2027-01-02

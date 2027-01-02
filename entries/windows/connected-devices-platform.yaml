@@ -1,0 +1,16 @@
+name: Connected Devices Platform Service
+process: [svchost.exe]
+service: CDPSvc
+aliases: [CDPUserSvc, Connected Devices Platform User Service]
+what: Lets you connect the computer with other devices, such as phones and an Xbox, and share files with computers nearby.
+stop: no
+if_stopped: Features that link your devices, such as nearby sharing, may not work.
+try_first: To choose who can share with you, go to Settings > System > Nearby sharing.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft lists both parts as OK to disable for companies that don't need them, and gives nearby sharing as an example of what they do.
+  - url: https://learn.microsoft.com/en-us/windows-server/security/windows-services/security-guidelines-for-disabling-system-services-in-windows-server
+    says: For Windows Server, Microsoft gives no advice either way on CDPSvc, which means leaving it as it is.
+  - url: https://support.microsoft.com/en-us/windows/experience/connectivity-networking/share-things-with-nearby-devices-in-windows
+    says: What nearby sharing does, and where its settings are.
+checked: 2027-01-02

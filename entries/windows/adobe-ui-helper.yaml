@@ -1,0 +1,12 @@
+name: Creative Cloud UI Helper
+process: [Creative Cloud UI Helper.exe, Adobe CEF Helper.exe]
+what: Shows the parts of the Creative Cloud app's window, such as its tabs. Several copies run at once.
+stop: no
+if_stopped: The part of the Creative Cloud app that it shows stops working.
+note: Each copy shows one part of the app, so that a problem in one doesn't affect the others. Older versions call it Adobe CEF Helper.
+sources:
+  - url: https://helpx.adobe.com/x-productkb/global/adobe-background-processes.html
+    says: What it shows, why there are several copies, and what its old name was.
+  - url: https://helpx.adobe.com/creative-cloud/apps/troubleshoot/background-processes-issues/content-synchronizer-high-cpu-usage-on-windows.html
+    says: Adobe lists it under its old name among the programs of Creative Cloud.
+checked: 2027-01-02

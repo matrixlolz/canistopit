@@ -1,0 +1,13 @@
+name: Sync Host
+process: [svchost.exe]
+service: OneSyncSvc
+what: Syncs mail, contacts, calendars and other personal data.
+stop: no
+if_stopped: Mail and other apps that rely on it don't work properly.
+note: Windows makes a copy when someone signs in and adds a code to its name, such as Sync Host_443f50.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft lists it as OK to disable for companies that don't need it, and says that mail apps don't work properly without it.
+  - url: https://learn.microsoft.com/en-us/windows/application-management/per-user-services-in-windows
+    says: Each person who signs in gets a copy, and turning it off means editing the registry.
+checked: 2027-01-02

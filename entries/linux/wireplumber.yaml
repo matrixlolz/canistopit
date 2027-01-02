@@ -1,0 +1,9 @@
+name: WirePlumber
+process: [wireplumber]
+what: Sets up devices for PipeWire and links the streams between them and your programs.
+stop: no
+if_stopped: Nothing sets up those devices or links their streams until it runs again.
+sources:
+  - url: https://manpages.debian.org/man/wireplumber
+    says: It manages sessions for PipeWire, which includes setting up devices and linking streams.
+checked: 2027-01-02

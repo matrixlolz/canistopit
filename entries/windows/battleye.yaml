@@ -1,0 +1,14 @@
+name: BattlEye
+process: [BEService.exe]
+aliases: [BattlEye Service]
+what: Protects the games that use BattlEye while you play them. It doesn't run at any other time.
+stop: depends
+if_stopped: You can't play on servers that need BattlEye.
+turn_off:
+  - Close the game that uses it. BattlEye only runs while you play.
+turn_on:
+  - Start the game again.
+sources:
+  - url: https://www.battleye.com/support/faq/
+    says: It is only active during a protected game, and servers that use BattlEye need it.
+checked: 2027-01-02

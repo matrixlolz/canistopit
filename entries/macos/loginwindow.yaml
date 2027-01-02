@@ -1,0 +1,10 @@
+name: loginwindow
+process: [loginwindow]
+aliases: [login window]
+what: Starts your session when you log in, and closes your apps when you log out.
+stop: no
+if_stopped: You can't log in or out.
+sources:
+  - url: https://developer.apple.com/library/archive/technotes/tn2083/_index.html
+    says: It sets up the session at login with WindowServer, and asks each app to quit at logout.
+checked: 2027-01-02

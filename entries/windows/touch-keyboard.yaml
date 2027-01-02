@@ -1,0 +1,12 @@
+name: Touch Keyboard and Handwriting Panel Service
+process: [svchost.exe]
+service: TabletInputService
+what: Runs the keyboard on the screen for touch, and the panel for writing with a pen.
+stop: no
+if_stopped: The touch keyboard and writing with a pen don't work.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft lists it as OK to disable for companies that don't need it.
+  - url: https://learn.microsoft.com/en-us/windows-server/security/windows-services/security-guidelines-for-disabling-system-services-in-windows-server
+    says: For Windows Server, Microsoft says not to disable it on computers that have the normal Windows desktop.
+checked: 2027-01-02

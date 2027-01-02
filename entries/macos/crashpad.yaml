@@ -1,0 +1,11 @@
+name: Crashpad
+process: [crashpad_handler]
+aliases: [crashpad handler]
+what: Waits beside an app and writes a report if that app crashes. It can send the report to the app's maker if the app allows that.
+stop: no
+if_stopped: The app that it belongs to can't write a report when it crashes.
+try_first: Close the app that it belongs to. It then stops by itself.
+sources:
+  - url: https://chromium.googlesource.com/crashpad/crashpad/+/HEAD/handler/crashpad_handler.md
+    says: It catches crashes and writes the reports, is normally started by the app, and ends when no app uses it any more.
+checked: 2027-01-02

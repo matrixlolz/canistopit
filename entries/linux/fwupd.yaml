@@ -1,0 +1,9 @@
+name: Firmware updates (fwupd)
+process: [fwupd]
+what: Checks and installs firmware updates, which it usually finds through an online service.
+stop: no
+if_stopped: Firmware updates aren't checked or installed.
+sources:
+  - url: https://manpages.debian.org/testing/fwupd/fwupdmgr.1.en.html
+    says: It gets the list of firmware updates from an online service, and checks and installs them.
+checked: 2027-01-02

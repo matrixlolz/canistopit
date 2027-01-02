@@ -1,0 +1,20 @@
+name: Dropbox
+process: [Dropbox]
+what: Syncs the files in your Dropbox folder with your account online.
+stop: depends
+if_stopped: Changes don't sync between this Mac and your Dropbox account until you open it again.
+turn_off:
+  - Click the Dropbox icon in the menu bar, then your picture or initials in the bottom-left corner, then Quit.
+turn_on:
+  - Open the Dropbox app again.
+note: To choose whether it opens together with the Mac, open its Preferences and look for Open Dropbox upon startup on the General tab.
+sources:
+  - url: https://help.dropbox.com/installs/desktop-application-overview
+    says: You can close the app completely, and your files stop syncing then.
+  - url: https://help.dropbox.com/installs/uninstall-dropbox
+    says: The steps to quit it on a Mac.
+  - url: https://help.dropbox.com/account-settings/view-preferences
+    says: It has to run to sync, and a setting opens it with the computer.
+  - url: https://help.dropbox.com/installs/configuring-firewall
+    says: Dropbox names its program on a Mac, which is called Dropbox.
+checked: 2027-01-02

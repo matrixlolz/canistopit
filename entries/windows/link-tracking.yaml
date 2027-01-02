@@ -1,0 +1,15 @@
+name: Distributed Link Tracking Client
+process: [svchost.exe]
+service: TrkWks
+start: auto
+what: Helps shortcuts find their file again after it was moved.
+stop: depends
+if_stopped: Windows is less able to repair a shortcut when its file was moved, so some shortcuts can stop working.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft lists it as OK to disable, and says that it keeps links between files.
+  - url: https://learn.microsoft.com/en-us/windows/win32/fileio/distributed-link-tracking-and-object-identifiers
+    says: It tracks the files behind shortcuts, so that a broken shortcut can be repaired.
+  - url: https://learn.microsoft.com/en-us/windows-server/security/windows-services/security-guidelines-for-disabling-system-services-in-windows-server
+    says: For Windows Server, Microsoft gives no advice either way, which means leaving it as it is.
+checked: 2027-01-02

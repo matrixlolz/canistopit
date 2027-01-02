@@ -1,0 +1,12 @@
+name: Windows Shell Experience Host
+process: [ShellExperienceHost.exe]
+what: Shows parts of the Windows desktop. On Windows 10 version 1809 and older, the Start menu is one of them.
+stop: no
+if_stopped: The parts that it shows stop working until it runs again. On Windows 10 version 1809 and older, the Start menu doesn't open.
+try_first: If the Start menu doesn't work, check first that Windows has the latest updates.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-insider/archive/new-in-19h1
+    says: It hosted the Start menu and other parts of Windows, until Microsoft gave the Start menu a process of its own.
+  - url: https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/troubleshoot-start-menu-errors
+    says: On Windows 10 version 1809 and older, this is the process to check when the Start menu fails.
+checked: 2027-01-02

@@ -1,0 +1,17 @@
+name: Intel Driver & Support Assistant
+process: [DSAService.exe]
+service: DSAService
+aliases: [Intel DSA]
+what: Looks for new drivers and software from Intel for your computer.
+stop: no
+if_stopped: It no longer looks for new Intel drivers and software for you, so you have to look for them yourself.
+try_first: If it says that something went wrong, open Services from the Start menu, right-click Intel Driver & Support Assistant and choose Restart.
+note: Intel's page also shows how to turn it off in Services, by stopping it and changing its startup type from Automatic to Manual. You can uninstall it like any other program too.
+sources:
+  - url: https://www.intel.com/content/www/us/en/support/articles/000092905/software/software-applications.html
+    says: Intel explains how to turn the service off, and doesn't say what that does to updates.
+  - url: https://www.intel.com/content/www/us/en/support/articles/000026895/software/software-applications.html
+    says: Intel names the service DSAService, and tells people to check that it runs, or to restart it, when the app shows an error.
+  - url: https://www.intel.com/content/www/us/en/support/topics/idsa-faq.html
+    says: It scans for updates to drivers and software from Intel, and can be uninstalled in Windows settings.
+checked: 2027-01-02

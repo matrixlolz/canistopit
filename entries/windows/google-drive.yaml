@@ -1,0 +1,18 @@
+name: Google Drive for desktop
+process: [GoogleDriveFS.exe]
+aliases: [Google Drive, Drive for desktop]
+what: Syncs files between this computer and Google Drive, and can back up photos to Google Photos.
+stop: depends
+if_stopped: Files don't sync and photos aren't backed up until you open it again. If it streams your files, you can't open them until then either.
+try_first: To stop only the syncing, click the Drive for desktop menu, then Settings, then Pause syncing. Resume syncing is in the same place.
+turn_off:
+  - Click the Drive for desktop menu, then Settings, then Quit.
+turn_on:
+  - Open Drive for desktop again.
+note: It opens by itself when you sign in to the computer. The setting for that is in its Preferences, under Advanced Settings.
+sources:
+  - url: https://support.google.com/drive/answer/13470231?hl=en
+    says: How to pause it, quit it and choose whether it starts with the computer, and what stops while it is paused.
+  - url: https://support.google.com/drive/answer/13401938?hl=en
+    says: Streamed files can only be opened while Drive for desktop runs. Mirrored files always can.
+checked: 2027-01-02

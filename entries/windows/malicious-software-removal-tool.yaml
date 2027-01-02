@@ -1,0 +1,12 @@
+name: Windows Malicious Software Removal Tool
+process: [MRT.exe]
+aliases: [MSRT, KB890830]
+what: Looks for certain widespread malware about once a month and removes it.
+stop: no
+if_stopped: Malware that it would have found stays on the computer.
+try_first: It works quietly in the background, so let it finish.
+note: It doesn't replace an antivirus.
+sources:
+  - url: https://support.microsoft.com/en-us/servicing/os/windows/2021/01/remove-specific-prevalent-malware-with-windows-malicious-software-removal-tool-kb890830
+    says: What the tool removes, how often it comes with Windows Update, and that it stays quiet unless it finds something.
+checked: 2027-01-02

@@ -1,0 +1,13 @@
+name: Network Connection Broker
+process: [svchost.exe]
+service: NcbService
+start: demand
+what: Lets apps from the Microsoft Store get notifications from the internet.
+stop: depends
+if_stopped: Apps from the Microsoft Store may not get notifications, and sharing with nearby devices may stop working.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft lists it as OK to disable, and says that the service for nearby devices depends on it.
+  - url: https://learn.microsoft.com/en-us/windows-server/security/windows-services/security-guidelines-for-disabling-system-services-in-windows-server
+    says: For Windows Server, Microsoft lists it as OK to disable too.
+checked: 2027-01-02

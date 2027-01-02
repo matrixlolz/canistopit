@@ -1,0 +1,11 @@
+name: Splwow64
+process: [splwow64.exe]
+aliases: [Print driver host for applications, Print driver host for 32bit applications]
+what: Helps 32-bit programs print on 64-bit Windows.
+stop: no
+if_stopped: A page that such a program is printing may not come out.
+try_first: Wait about three minutes after you print. It stays that long on purpose, and then ends by itself.
+sources:
+  - url: https://learn.microsoft.com/en-us/troubleshoot/windows-server/remote/rd-or-remoteapp-session-not-terminate
+    says: It links 32-bit programs to 64-bit printing, and waits three minutes before it ends.
+checked: 2027-01-02

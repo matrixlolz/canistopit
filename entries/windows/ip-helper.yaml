@@ -1,0 +1,16 @@
+name: IP Helper
+process: [svchost.exe]
+service: iphlpsvc
+start: auto
+what: Carries newer internet traffic (IPv6) over networks that only know the older kind.
+stop: depends
+if_stopped: Programs that use Teredo, port proxy or another IPv6 tunnel lose that connection.
+note: Current versions of Windows have most of these tunnels switched off by default.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft lists it as OK to disable, and names the kinds of tunnels that stop without it.
+  - url: https://learn.microsoft.com/en-us/windows-server/security/windows-services/security-guidelines-for-disabling-system-services-in-windows-server
+    says: For Windows Server, Microsoft gives no advice either way, which means leaving it as it is.
+  - url: https://learn.microsoft.com/en-us/windows/whats-new/deprecated-features
+    says: Microsoft says that Teredo, 6to4 and ISATAP are switched off by default in current Windows.
+checked: 2027-01-02

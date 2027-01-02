@@ -1,0 +1,10 @@
+name: AVG AntiVirus
+process: [AVGSvc.exe, AVGUI.exe]
+aliases: [AVG Service]
+what: Runs the AVG antivirus.
+stop: no
+if_stopped: The AVG antivirus stops working on this computer.
+sources:
+  - url: https://support.avg.com/SupportArticleView?l=en&urlname=AVG-Windows-user-mode-process-dump
+    says: AVG names both programs as parts of its antivirus.
+checked: 2027-01-02

@@ -1,0 +1,15 @@
+name: Remote Access Connection Manager
+process: [svchost.exe]
+service: RasMan
+start: demand
+what: Makes VPN and dial-up connections.
+stop: depends
+if_stopped: VPN connections that you set up in Windows, and dial-up internet, stop working. Some VPN apps may need it too.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft lists it as OK to disable, and says that it manages VPN and dial-up connections.
+  - url: https://learn.microsoft.com/en-us/windows-server/security/windows-services/security-guidelines-for-disabling-system-services-in-windows-server
+    says: For Windows Server, Microsoft gives no advice either way, which means leaving it as it is.
+  - url: https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/vpn/vpn-connection-type
+    says: Microsoft says that the VPN in Windows and some VPN apps are built on the same part of Windows.
+checked: 2027-01-02

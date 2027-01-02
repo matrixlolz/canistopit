@@ -1,13 +1,67 @@
 # Sites that count as an official source: the maker's own pages, or the manual that ships with the program.
-# To add an app's maker, add its site here in the same pull request.
+# An address can name a part of a site, in small letters, which keeps out the forum next to it.
+# To add an app's maker, add its site here in the same pull request, with the narrowest address that fits.
 windows:
   - learn.microsoft.com
   - support.microsoft.com
   - devblogs.microsoft.com
+  - blogs.windows.com/windows-insider/ # Microsoft's blog about new builds of Windows
+  - techcommunity.microsoft.com/blog/askperf/ # blog of Microsoft's performance team. The forums here are under /discussions/
+  - techcommunity.microsoft.com/blog/microsoft-security-blog/ # blog of Microsoft's security team
+  - adobe.com/devnet-docs/acrobatetk/ # Adobe's manual for companies that install Acrobat
+  - support.apple.com/en-us/ # Apple's help, for its programs on Windows
+  - support.apple.com/guide/icloud-windows/ # Apple's manual for iCloud on Windows
+  - support.avast.com/en-us/article/ # Avast's help
+  - support.avg.com/supportarticleview # AVG's help
+  - battleye.com/support/ # BattlEye's help
+  - cdrdv2-public.intel.com/841935/ # Intel's guide about Intel AMT
+  - chromeenterprise.google/policies/ # Google's list of Chrome settings
+  - chromium.googlesource.com/chromium/src/+/head/docs/updater/ # the manual of Google's updater
+  - chromium.googlesource.com/chromium/src/+/main/docs/updater/ # the same folder, by its other name
+  - chromium.googlesource.com/crashpad/crashpad/+/head/handler/ # the manual of Crashpad
+  - dell.com/support/kbdoc/ # Dell's help. Its forum is under /community/
+  - support.discord.com/hc/en-us/articles/ # Discord's help. Its forum is under /community/
+  - docs.docker.com/desktop/
+  - download.lenovo.com/pccbbs/thinkvantage_en/ # Lenovo's manuals for Vantage
+  - help.dropbox.com
+  - epicgames.com/help/ # Epic's help
+  - epson.com/faq/ # Epson's help
+  - files.support.epson.com/htmldocs/ # Epson's manuals
+  - support.google.com/chrome/a/answer/ # Google's help for companies that use Chrome
+  - support.google.com/chrome/answer/ # Google's help for Chrome. Its forum is under /chrome/thread/
+  - support.google.com/drive/answer/ # Google's help for Drive. Its forum is under /drive/thread/
+  - helpx.adobe.com/acrobat/ # Adobe's help
+  - helpx.adobe.com/creative-cloud/
+  - helpx.adobe.com/genuine/
+  - helpx.adobe.com/x-productkb/global/
+  - support.hp.com/us-en/help/ # HP's help
+  - ij.manual.canon/ij/webmanual/ # Canon's manuals
+  - intel.com/content/www/us/en/docs/dynamic-application-loader/ # Intel's developer guide
+  - intel.com/content/www/us/en/support/ # Intel's help
+  - java.com/en/download/help/ # Oracle's help for Java
+  - knowledge.broadcom.com/external/article/ # Broadcom makes VMware Workstation
+  - support.logi.com/hc/en-001/articles/ # Logitech's help. Its forum is under /community/
+  - support.logi.com/hc/en-gb/articles/
+  - support.logi.com/hc/en-us/articles/
+  - support.mozilla.org/en-us/kb/ # Mozilla's help. Questions from users are under /questions/
+  - mysupport.razer.com/app/answers/ # Razer's help
+  - docs.oracle.com/javase/
+  - support.riotgames.com/en-us/ # Riot's help
+  - riotgames.com/en/news/
+  - slack.com/help/articles/ # Slack's help
+  - software.intel.com/sites/manageability/amt_implementation_and_reference_guide/ # Intel's guide for Intel AMT
+  - source.firefox.dev/docs/ # the manual that ships with Firefox's code
+  - support.threatdown.com/hc/en-us/articles/ # Malwarebytes' help for its business version
+  - virtualbox.org/manual/ # the manual of VirtualBox
+  - support.zoom.com/hc/en/article # Zoom's help
 macos:
   - support.apple.com
   - developer.apple.com
   - github.com/apple-oss-distributions/ # Apple's own code for macOS, with the manuals of many background programs
+  - chromium.googlesource.com/chromium/src/+/head/docs/updater/ # the manual of Google's updater
+  - chromium.googlesource.com/crashpad/crashpad/+/head/handler/ # the manual of Crashpad
+  - help.dropbox.com
+  - support.google.com/chrome/answer/ # Google's help for Chrome. Its forum is under /chrome/thread/
 linux:
   - freedesktop.org
   - docs.kernel.org
@@ -19,6 +73,11 @@ linux:
   - networkmanager.dev
   - docs.fedoraproject.org
   - docs.redhat.com
+  - chromium.googlesource.com/crashpad/crashpad/+/head/handler/ # the manual of Crashpad
+  - docs.docker.com/desktop/
+  - docs.docker.com/engine/
+  - help.gnome.org/gnome-help/
+  - tracker.gnome.org/faq/
 # Forums on those sites. Anyone can post there, so they don't count.
 not_these:
   - learn.microsoft.com/en-us/answers/

@@ -13,8 +13,17 @@ test('a path, a missing .exe and upper case all name the same process', () => {
   assert.equal(normalize('/usr/sbin/cupsd'), 'cupsd');
 });
 
+test('names are found the way that Task Manager and systemd write them', () => {
+  for (const name of ['Service Host: SysMain', 'Service Host: SysMain (3)', 'Service Host: SysMain_4a3b2']) assert.deepEqual(ids(find(name, entries, 'windows')), ['windows/sysmain'], name);
+  for (const name of ['OneDrive (32 bit)', 'OneDrive (2)', 'OneDrive (32 bit) (2)']) assert.deepEqual(ids(find(name, entries, 'windows')), ['windows/onedrive'], name);
+  assert.deepEqual(ids(find('Service Host', entries, 'windows')), ['windows/service-host']);
+  for (const name of ['cups.service', 'cups.socket']) assert.deepEqual(ids(find(name, entries, 'linux')), ['linux/cups'], name);
+  assert.deepEqual(ids(find('systemd-journald.service', entries, 'linux')), ['linux/systemd-journald']);
+  assert.equal(normalize('com.docker.service'), normalize('C:\\Docker\\com.docker.service'));
+});
+
 test('kernel threads are found by the part before the slash', () => {
-  for (const name of ['kworker/0:1-events', '[kworker/u16:2]', 'kworker']) assert.deepEqual(ids(find(name, entries, 'linux')), ['linux/kworker'], name);
+  for (const name of ['kworker/0:1-events', 'kworker/R-rcu_gp', '[kworker/u16:2]', 'kworker']) assert.deepEqual(ids(find(name, entries, 'linux')), ['linux/kworker'], name);
   for (const name of ['jbd2/sda1-8', 'jbd2/nvme0n1p2-', '[jbd2/dm-0-8]']) assert.deepEqual(ids(find(name, entries, 'linux')), ['linux/jbd2'], name);
   assert.equal(normalize('ksoftirqd/0'), 'ksoftirqd');
 });
@@ -52,6 +61,12 @@ test('what is running is sorted into known and unknown', () => {
   const { known, unknown } = explain(now, entries, 'windows');
   assert.deepEqual(ids(known).sort(), ['windows/print-spooler', 'windows/service-host', 'windows/sysmain']);
   assert.deepEqual(unknown, ['MyApp.exe', 'svchost.exe (BthAvctpSvc)']);
+});
+
+test('threads of the Linux kernel count only when they have an entry', () => {
+  const { known, unknown } = explain([{ name: 'kworker/0:1', kernel: true }, { name: 'rcu_preempt', kernel: true }, { name: 'my-tool', kernel: false }], entries, 'linux');
+  assert.deepEqual(ids(known), ['linux/kworker']);
+  assert.deepEqual(unknown, ['my-tool']);
 });
 
 test('answers for another system are not mixed in', () => {

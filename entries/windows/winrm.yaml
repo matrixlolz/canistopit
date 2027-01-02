@@ -1,0 +1,16 @@
+name: Windows Remote Management
+process: [svchost.exe]
+service: WinRM
+aliases: [Windows Remote Management (WS-Management), WS-Management]
+what: Lets administrators manage this computer from another one.
+stop: no
+if_stopped: The computer can't be managed this way, and it can't collect event records over the network.
+note: Until someone sets it up, it doesn't accept requests from other computers, even while it runs.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft marks it as Don't disable, and says that collecting events needs it.
+  - url: https://learn.microsoft.com/en-us/windows-server/security/windows-services/security-guidelines-for-disabling-system-services-in-windows-server
+    says: For Windows Server, Microsoft says not to disable it, because remote management needs it.
+  - url: https://learn.microsoft.com/en-us/windows/win32/winrm/installation-and-configuration-for-windows-remote-management
+    says: Microsoft says that it doesn't accept requests until someone sets it up.
+checked: 2027-01-02

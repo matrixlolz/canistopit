@@ -1,0 +1,9 @@
+name: firewalld
+process: [firewalld]
+what: Manages the firewall, and how far each network connection is trusted.
+stop: no
+if_stopped: Nothing manages the firewall or the trust level of your connections.
+sources:
+  - url: https://manpages.debian.org/man/firewalld
+    says: It manages the firewall, with a trust level for each connection.
+checked: 2027-01-02

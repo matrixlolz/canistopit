@@ -1,0 +1,10 @@
+name: Accounts Service
+process: [accounts-daemon]
+aliases: [accountsservice]
+what: Gives programs the list of people who have an account on this computer, with the details of each account.
+stop: no
+if_stopped: Programs that ask it for the accounts on this computer get no answer.
+sources:
+  - url: https://wiki.freedesktop.org/Software/AccountsService/
+    says: It is a service for reading the list of user accounts and what belongs to them.
+checked: 2027-01-02

@@ -1,0 +1,12 @@
+name: fseventsd
+process: [fseventsd]
+aliases: [file system events]
+what: Keeps a record of which folders changed and tells the programs that want to know.
+stop: no
+if_stopped: Programs that wait for changes to your files, such as backups, don't hear about them.
+sources:
+  - url: https://developer.apple.com/library/archive/documentation/Darwin/Conceptual/FSEvents_ProgGuide/TechnologyOverview/TechnologyOverview.html
+    says: A background program sends out news of changed files, and Apple's own backup builds on it.
+  - url: https://developer.apple.com/library/archive/documentation/Darwin/Conceptual/FSEvents_ProgGuide/FileSystemEventSecurity/FileSystemEventSecurity.html
+    says: The record is stored in a folder named .fseventsd on each disk, and programs shouldn't touch it.
+checked: 2027-01-02

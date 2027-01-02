@@ -1,10 +1,10 @@
 name: steps
-# Turns each service off and on again on a real machine that is thrown away afterwards
+# Compares the Windows entries with real machines, and turns each service off and on again there. The machines are thrown away afterwards
 on:
   push:
     branches: [main]
   pull_request:
-    paths: ['entries/**', 'src/steps.js', 'scripts/try-steps.js', '.github/workflows/steps.yml']
+    paths: ['entries/**', 'src/steps.js', 'src/where.js', 'src/running.js', 'src/parse.js', 'scripts/try-steps.js', 'scripts/try-facts.js', '.github/workflows/steps.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -13,9 +13,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        os: [ubuntu-latest, windows-latest, windows-11-arm]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,5 +26,9 @@ jobs:
       - run: npm ci
       - name: Install the services that the Linux entries cover
         if: runner.os == 'Linux'
-        run: sudo apt-get update -q && sudo apt-get install -y -q avahi-daemon bluez cups cups-browsed modemmanager
-      - run: node scripts/try-steps.js
+        run: sudo apt-get update -q && sudo apt-get install -y -q avahi-daemon bluez cups cups-browsed modemmanager rpcbind
+      # Before the next step, which changes how services start
+      - if: runner.os == 'Windows'
+        run: node scripts/try-facts.js
+      - if: ${{ !cancelled() }}
+        run: node scripts/try-steps.js

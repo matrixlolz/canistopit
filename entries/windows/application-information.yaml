@@ -1,0 +1,12 @@
+name: Application Information
+process: [svchost.exe]
+service: Appinfo
+what: Starts programs as an administrator when they need it.
+stop: no
+if_stopped: You can't start programs that need administrator rights.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft marks it as Don't disable.
+  - url: https://learn.microsoft.com/en-us/windows/security/application-security/application-control/user-account-control/architecture
+    says: How it starts a program with administrator rights.
+checked: 2027-01-02

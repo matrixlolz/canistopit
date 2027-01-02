@@ -1,0 +1,17 @@
+name: Discord
+process: [Discord.exe]
+what: Runs the Discord app, which can open by itself when your computer starts.
+stop: depends
+if_stopped: Messages and calls on Discord don't reach this computer until you open it again.
+turn_off:
+  - If it opens with your computer, open User Settings > Windows Settings in Discord and turn off "Open Discord".
+  - Close Discord from its icon in the system tray, near the clock.
+turn_on:
+  - Open Discord, and turn "Open Discord" on again under User Settings > Windows Settings if you used it.
+note: You can also disable Discord on the Startup tab of Task Manager. If some of it stays open after you close it, end it in Task Manager.
+sources:
+  - url: https://support.discord.com/hc/en-us/articles/211339918-How-do-I-disable-auto-start-on-launch
+    says: Two ways to stop Discord from opening with the computer, in its own settings or in Task Manager.
+  - url: https://support.discord.com/hc/en-us/articles/115004307527--Windows-Corrupt-Installation
+    says: Discord can be closed in the system tray, and Task Manager shows what is left of it.
+checked: 2027-01-02

@@ -1,0 +1,23 @@
+name: Microsoft Teams
+process: [ms-teams.exe]
+aliases: [Teams]
+what: Runs Microsoft Teams. It can start with the computer and keep running after you close its window.
+stop: depends
+if_stopped: Teams can't tell you about new messages or calls on this computer until you open it.
+turn_off:
+  - In Teams, open Settings and more > Settings > General. Under System, clear the box next to Auto-start Teams.
+  - Right-click the Teams icon near the clock and choose Quit Teams.
+turn_on:
+  - Open Teams.
+  - Go back to the same place in its settings and check the box next to Auto-start Teams.
+note: Closing the window isn't enough, because Teams keeps running. You can change that in its settings too.
+sources:
+  - url: https://support.microsoft.com/en-us/office/change-settings-in-microsoft-teams-b506e8f1-1a96-4cf1-8c6b-b6ed4f424bc7
+    says: Teams opens with the computer and stays on after you close it. You can change both, and the page shows where Auto-start Teams is.
+  - url: https://support.microsoft.com/en-us/teams/notifications-settings/take-quick-actions-in-microsoft-teams
+    says: How to quit Teams from its icon near the clock.
+  - url: https://learn.microsoft.com/en-us/troubleshoot/microsoftteams/teams-administration/include-exclude-teams-from-antivirus-dlp
+    says: ms-teams.exe is one of the programs of the new Teams app.
+  - url: https://support.microsoft.com/en-us/windows/privacy/windows-background-apps-and-your-privacy
+    says: Apps in the background can send notifications while you aren't using them.
+checked: 2027-01-02

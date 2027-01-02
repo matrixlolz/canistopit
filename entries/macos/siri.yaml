@@ -1,0 +1,12 @@
+name: Siri
+process: [Siri]
+what: Answers when you ask Siri for something, such as the weather, a timer or a reminder.
+stop: no
+if_stopped: Siri doesn't answer.
+try_first: If you don't use Siri, open System Settings, click Siri, and then click Turn Off Siri.
+sources:
+  - url: https://support.apple.com/guide/mac-help/turn-on-and-activate-siri-mchlb66b4ad6/mac
+    says: How to turn Siri on and off in System Settings.
+  - url: https://support.apple.com/en-bw/guide/mac-help/mchl6b029310/mac
+    says: What you can ask Siri for on a Mac.
+checked: 2027-01-02

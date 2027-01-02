@@ -1,0 +1,13 @@
+name: TCP/IP NetBIOS Helper
+process: [svchost.exe]
+service: lmhosts
+what: Helps computers on a local network find each other by name, so that they can share files and printers.
+stop: no
+if_stopped: Sharing files, printing over the network and signing in to a network may stop working.
+note: Microsoft lists it as OK to disable, but only for companies that don't use any of this.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft lists it as OK to disable, and says that file sharing, printing and network sign-in use it.
+  - url: https://learn.microsoft.com/en-us/windows-server/security/windows-services/security-guidelines-for-disabling-system-services-in-windows-server
+    says: For Windows Server, Microsoft gives no advice either way, which means leaving it as it is.
+checked: 2027-01-02

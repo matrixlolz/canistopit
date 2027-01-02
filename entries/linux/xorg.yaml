@@ -1,0 +1,12 @@
+name: Xorg
+process: [Xorg]
+aliases: [X.Org]
+what: Runs the X server that a graphical sign-in screen and desktop are shown on.
+stop: no
+if_stopped: You can lose the sign-in screen and the desktop, because they run on an X server.
+sources:
+  - url: https://manpages.debian.org/man/Xorg
+    says: It is a full X server that runs on many kinds of computers.
+  - url: https://manpages.debian.org/man/gdm3
+    says: GNOME's sign-in program starts an X server for each display and then shows the sign-in screen.
+checked: 2027-01-02

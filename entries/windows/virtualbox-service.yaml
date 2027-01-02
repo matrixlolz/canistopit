@@ -1,0 +1,13 @@
+name: VirtualBox service process
+process: [VBoxSVC.exe]
+what: Keeps track of your virtual machines while VirtualBox is open.
+stop: no
+if_stopped: VirtualBox can't keep track of your virtual machines, and its parts can't talk to each other.
+try_first: Close your virtual machines and all VirtualBox windows. It ends by itself a short time later.
+note: After a virtual machine crashes, it can stay open for about 10 minutes. VirtualBox's manual then tells you to end it in Task Manager.
+sources:
+  - url: https://www.virtualbox.org/manual/ch10.html
+    says: What it keeps track of, and that it ends by itself after the last VirtualBox program closes.
+  - url: https://www.virtualbox.org/manual/ch12.html
+    says: The manual names VBoxSVC.exe, and says when to end it in Task Manager.
+checked: 2027-01-02

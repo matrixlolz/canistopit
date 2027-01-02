@@ -1,0 +1,10 @@
+name: IBus
+process: [ibus-daemon]
+aliases: [ibus]
+what: Runs IBus, which provides the input methods that you type with.
+stop: no
+if_stopped: Input methods that run through IBus stop working.
+sources:
+  - url: https://manpages.debian.org/man/ibus-daemon
+    says: IBus is a system for input methods, and this program starts its parts.
+checked: 2027-01-02

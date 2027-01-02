@@ -1,0 +1,12 @@
+name: Distributed Transaction Coordinator
+process: [msdtc.exe]
+service: MSDTC
+what: Helps programs make one change across several databases or file systems at the same time.
+stop: no
+if_stopped: Programs that make changes like that can't finish them.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft lists it as OK to disable for companies that don't need it, and says that changes across several databases or file systems fail without it.
+  - url: https://learn.microsoft.com/en-us/windows-server/security/windows-services/security-guidelines-for-disabling-system-services-in-windows-server
+    says: For Windows Server, Microsoft gives no advice either way, which means leaving it as it is.
+checked: 2027-01-02

@@ -1,0 +1,11 @@
+name: Xbox Live Auth Manager
+process: [svchost.exe]
+service: XblAuthManager
+start: demand
+what: Signs you in to Xbox Live when a game or an app asks for it.
+stop: depends
+if_stopped: Some games and apps that sign in to Xbox Live don't work properly, so leave it on if you use any.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft advises companies to disable it on the computers they manage, and says that some apps don't work properly without it.
+checked: 2027-01-02

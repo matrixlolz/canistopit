@@ -1,0 +1,11 @@
+name: Bonjour Service
+process: [mDNSResponder.exe]
+aliases: [Bonjour for Windows, Apple Bonjour]
+what: Lets iTunes find things on your local network, such as shared music and an Apple TV.
+stop: no
+if_stopped: iTunes can't find shared music or an Apple TV on your network.
+note: Apple advises against turning it off, even when iTunes is closed.
+sources:
+  - url: https://support.apple.com/en-us/102018
+    says: What it finds for iTunes, and that people shouldn't disable it.
+checked: 2027-01-02

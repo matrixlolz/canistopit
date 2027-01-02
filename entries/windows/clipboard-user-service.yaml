@@ -1,0 +1,16 @@
+name: Clipboard User Service
+process: [svchost.exe]
+service: cbdhsvc
+what: Looks after the clipboard, such as its history and the copies that it can send to your other devices.
+stop: no
+if_stopped: Windows uses it for the clipboard history and for syncing what you copied, so these may not work.
+try_first: To remove what it has saved, go to Settings > System > Clipboard and choose Clear under Clear clipboard data.
+note: Windows makes a copy when someone signs in and adds a code to its name, such as _443f50.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft lists it as OK to disable for companies that don't need it.
+  - url: https://learn.microsoft.com/en-us/windows/application-management/per-user-services-in-windows
+    says: Each person who signs in gets a copy, and turning it off means editing the registry.
+  - url: https://support.microsoft.com/en-us/windows/using-the-clipboard-30375039-ce71-9fe4-5b30-21b7aab6b13f
+    says: How the clipboard syncs, and how to clear it.
+checked: 2027-01-02

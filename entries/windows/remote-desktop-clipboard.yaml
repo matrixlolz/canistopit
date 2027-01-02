@@ -1,0 +1,11 @@
+name: Remote Desktop clipboard
+process: [rdpclip.exe]
+aliases: [RDP Clip Monitor]
+what: Lets you copy and paste between your own computer and one that you use through Remote Desktop.
+stop: no
+if_stopped: Copy and paste between the two computers stops working.
+try_first: If copy and paste doesn't work, end rdpclip.exe in Task Manager on the other computer. Then open Command Prompt there and type rdpclip.
+sources:
+  - url: https://techcommunity.microsoft.com/blog/microsoft-security-blog/why-does-my-shared-clipboard-not-work-part-1/246464
+    says: It passes copied things on between the two computers, and can be ended and started again when that fails.
+checked: 2027-01-02

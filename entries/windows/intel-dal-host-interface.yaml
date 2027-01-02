@@ -1,0 +1,10 @@
+name: Intel Dynamic Application Loader Host Interface Service
+process: [jhi_service.exe]
+aliases: [Intel DAL, JHI]
+what: Passes messages between programs in Windows and small trusted programs that run in Intel's firmware.
+stop: no
+if_stopped: Programs that use this Intel feature can't reach it and get an error.
+sources:
+  - url: https://www.intel.com/content/www/us/en/docs/dynamic-application-loader/developer-guide/1-0/host-interface-service.html
+    says: What the service connects, and the error that programs get when it isn't available.
+checked: 2027-01-02

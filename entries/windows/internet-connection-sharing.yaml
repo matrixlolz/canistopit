@@ -1,0 +1,16 @@
+name: Internet Connection Sharing
+process: [svchost.exe]
+service: SharedAccess
+start: demand
+aliases: [ICS, Internet Connection Sharing (ICS)]
+what: Shares this computer's internet connection with other devices.
+stop: depends
+if_stopped: You can't use this computer as a hotspot, show its screen on a wireless display (Miracast), or run Linux on Windows (WSL 2).
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft lists it as OK to disable.
+  - url: https://learn.microsoft.com/en-us/windows-server/security/windows-services/security-guidelines-for-disabling-system-services-in-windows-server
+    says: For Windows Server, Microsoft lists it as OK to disable too, and says that hotspots and Miracast need it.
+  - url: https://learn.microsoft.com/en-us/windows/wsl/troubleshooting
+    says: Microsoft says that WSL 2 doesn't work without it, and advises people who use WSL 2 to leave it on.
+checked: 2027-01-02

@@ -1,0 +1,9 @@
+name: GNOME Display Manager
+process: [gdm3, gdm]
+what: Shows the graphical sign-in screen of the GNOME desktop.
+stop: no
+if_stopped: You lose the graphical sign-in screen.
+sources:
+  - url: https://manpages.debian.org/man/gdm3
+    says: It is GNOME's sign-in prompt, and it checks who signs in.
+checked: 2027-01-02

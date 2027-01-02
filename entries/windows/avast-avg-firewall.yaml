@@ -1,0 +1,12 @@
+name: Avast or AVG firewall
+process: [afwServ.exe]
+aliases: [Avast Firewall Service, AVG firewall service]
+what: Runs the firewall that comes with Avast or AVG.
+stop: no
+if_stopped: The firewall of Avast or AVG stops working.
+sources:
+  - url: https://support.avast.com/en-us/article/windows-process-dump
+    says: Avast names it as the firewall service of Avast Premium Security.
+  - url: https://support.avg.com/SupportArticleView?l=en&urlname=AVG-Windows-user-mode-process-dump
+    says: AVG uses the same name for its own firewall service.
+checked: 2027-01-02

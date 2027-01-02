@@ -1,0 +1,13 @@
+name: Microsoft Defender for Endpoint
+process: [MsSense.exe]
+service: Sense
+aliases: [Windows Defender Advanced Threat Protection, EDR sensor]
+what: Watches for attacks on computers that a company or school looks after.
+stop: no
+if_stopped: The people who look after the computer can't see attacks on it.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft marks the service as Don't disable, and says that it helps against break-in attempts.
+  - url: https://support.microsoft.com/en-us/servicing/management-tools/microsoft-defender/update/microsoft-defender-for-endpoint-update-for-edr-sensor
+    says: Microsoft names this process as the sensor of Defender for Endpoint, and keeps it up to date.
+checked: 2027-01-02

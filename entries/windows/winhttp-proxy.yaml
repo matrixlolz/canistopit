@@ -1,0 +1,13 @@
+name: WinHTTP Web Proxy Auto-Discovery Service
+process: [svchost.exe]
+service: WinHttpAutoProxySvc
+aliases: [WPAD, Web Proxy Auto-Discovery]
+what: Finds out whether your network sends web traffic through a proxy, and tells programs how to use it.
+stop: no
+if_stopped: Programs can lose their connection to the internet.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft marks it as Don't disable, and says that anything on the network can depend on it.
+  - url: https://learn.microsoft.com/en-us/windows-server/security/windows-services/security-guidelines-for-disabling-system-services-in-windows-server
+    says: For Windows Server, Microsoft says not to disable it either.
+checked: 2027-01-02

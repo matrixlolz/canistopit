@@ -1,0 +1,11 @@
+name: BitLocker Drive Encryption Service
+process: [svchost.exe]
+service: BDESVC
+aliases: [BitLocker]
+what: Unlocks drives that are encrypted with BitLocker, and asks you for what it needs to do that.
+stop: no
+if_stopped: You can't use BitLocker, which includes unlocking encrypted drives automatically.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft marks it as Don't disable, and says that people can't use BitLocker's functions without it.
+checked: 2027-01-02

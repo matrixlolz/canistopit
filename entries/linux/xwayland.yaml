@@ -1,0 +1,9 @@
+name: Xwayland
+process: [Xwayland]
+what: Lets older programs that were made for X run on a Wayland desktop.
+stop: no
+if_stopped: Programs that don't support Wayland can't run on a Wayland desktop.
+sources:
+  - url: https://manpages.debian.org/man/Xwayland
+    says: It stands between older X programs and the Wayland desktop, which usually starts it by itself.
+checked: 2027-01-02

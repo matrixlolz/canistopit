@@ -1,0 +1,18 @@
+name: iCloud for Windows
+process: [iCloudServices.exe, iCloudDrive.exe, iCloudPhotos.exe]
+aliases: [iCloud, iCloud Drive, iCloud Photos]
+what: Shows what you keep in iCloud on your Windows computer, and keeps it up to date with your Apple devices.
+stop: depends
+if_stopped: When you sign out, your iCloud information is removed from this computer. You still have it on your other devices and on iCloud.com.
+try_first: If only one part bothers you, turn off that feature in iCloud for Windows and stay signed in.
+turn_off:
+  - If you need your iCloud files on this computer, make a copy of them first and save it on the computer.
+  - Open iCloud for Windows, click Account Details, then Sign Out, and follow the steps on the screen.
+turn_on:
+  - Open iCloud for Windows and sign in with the same Apple Account again.
+sources:
+  - url: https://support.apple.com/guide/icloud-windows/sign-out-or-uninstall-icw4adfaaff0/icloud
+    says: How to sign out, what is removed from the computer, and that people can turn off single features or sign in again.
+  - url: https://support.apple.com/guide/icloud-windows/set-up-icloud-for-windows-icwee190673a/icloud
+    says: What it is for, and how to sign in.
+checked: 2027-01-02

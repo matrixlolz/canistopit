@@ -3,13 +3,15 @@
 import { isHosted, keysForName, names, normalize } from './lookup.js';
 
 const FIELDS = {
-  name: 'text', process: 'list', service: 'text', start: 'text', units: 'list', aliases: 'list', what: 'text', stop: 'text', if_stopped: 'text',
+  name: 'text', process: 'list', service: 'text', start: 'text', units: 'list', folder: 'list', aliases: 'list', what: 'text', stop: 'text', if_stopped: 'text',
   try_first: 'text', turn_off: 'list', turn_on: 'list', note: 'text', sources: 'sources', checked: 'text', by: 'list',
 };
 const REQUIRED = ['name', 'process', 'what', 'stop', 'if_stopped', 'sources', 'checked'];
 const TEXT = ['what', 'if_stopped', 'try_first', 'note'];
 const WAYS = ['start', 'units', 'turn_off', 'turn_on'];
 const START = ['auto', 'delayed-auto', 'demand'];
+// From C:\ on, without a backslash at the end and without signs that Windows doesn't allow. "*" stands for any text inside one name.
+const FOLDER = /^C:(\\[^\\/:"'<>|?]+)+$/;
 // Commands belong between backticks, where they are compared with rules/commands.yaml
 const COMMAND = /\b(sudo|rm -|del \/|reg (add|delete)|sc(\.exe)? (config|delete|stop)|net (stop|start)|taskkill|kill(all)? -|powershell|curl|wget|chmod|launchctl|systemctl|Set-Service|Stop-Service|Stop-Process)\b/i;
 
@@ -17,7 +19,7 @@ const isText = (v) => typeof v === 'string' && v.trim() !== '';
 
 /** True when the address is on the site, or on a part of it when the rule names a path. */
 function onSite(url, rule) {
-  const [host, ...path] = rule.split('/');
+  const [host, ...path] = rule.toLowerCase().split('/');
   const sameHost = url.hostname === host || url.hostname.endsWith(`.${host}`);
   return sameHost && `${url.pathname}/`.toLowerCase().startsWith(path.length ? `/${path.join('/')}` : '/');
 }
@@ -65,7 +67,19 @@ export function check(entries, rules, today = new Date().toISOString().slice(0, 
       } else if (!e.turn_off || !e.turn_on) bad('"turn_off" and "turn_on" go together, so that people can go back');
     }
     if (e.service && !/^[\w.-]{1,80}$/.test(e.service)) bad('"service" must be the short service name, such as WSearch');
+    // A service's own name has no ending, and its program has one. With the name in "process", nobody would see which program it is
+    if (e.service && e.process.some((p) => !/\.\w+$/.test(p))) bad('"process" must be the program that runs the service, such as svchost.exe');
     for (const u of e.units ?? []) if (!/^[\w@.-]{1,80}\.(service|socket|path|timer)$/.test(u)) bad(`"${u}" is not a unit name, such as cups.service`);
+
+    // The folder of the genuine file
+    if (e.folder) {
+      if (e.system !== 'windows') bad('"folder" is for Windows');
+      if (isHosted(e)) bad('leave out "folder", because svchost.exe has its own entry');
+      for (const f of e.folder) {
+        if (f.length >= 160 || f.includes('..') || !FOLDER.test(f)) bad(`"folder" must be a whole path without the file, such as C:\\Windows\\System32, not ${f}`);
+        else if (/^C:\\Users\\(?!\*\\)/i.test(f)) bad(`"folder" must not hold anyone's own name. Write C:\\Users\\* and the rest`);
+      }
+    }
 
     // The words
     for (const name of e.by ?? []) if (!/^[a-z\d](-?[a-z\d]){0,38}$/i.test(name)) bad(`"by" must be a GitHub name, such as octocat, not ${name}`);

@@ -1,0 +1,11 @@
+name: Windows Search helpers
+process: [SearchProtocolHost.exe, SearchFilterHost.exe]
+aliases: [Microsoft Windows Search Protocol Host, Microsoft Windows Search Filter Host]
+what: Opens and reads your files for the Windows Search indexer, so that you can search for them.
+stop: no
+if_stopped: Searches in Windows may miss the files that they were reading.
+note: It's normal to see them from time to time. They belong to the Windows Search indexer.
+sources:
+  - url: https://devblogs.microsoft.com/windows-search-platform/whats-in-my-index/
+    says: The team behind Windows Search explains that one starts for the items to index, and the other reads the text in them.
+checked: 2027-01-02

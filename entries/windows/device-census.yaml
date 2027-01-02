@@ -1,0 +1,12 @@
+name: Device Census
+process: [DeviceCensus.exe]
+aliases: [Census]
+what: Sends Microsoft facts about the computer, such as its memory, its screens and its version of Windows.
+stop: no
+if_stopped: Microsoft doesn't get these facts, which it says it uses to keep Windows secure and up to date.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/deployment/update/wufb-reports-configuration-manual
+    says: Microsoft names this program, and says that it must run regularly for its update reports.
+  - url: https://learn.microsoft.com/en-us/windows/privacy/required-diagnostic-events-fields-windows-11-22h2
+    says: Microsoft lists each fact that the Census part sends, and what it is for.
+checked: 2027-01-02

@@ -1,0 +1,13 @@
+name: Data Usage
+process: [svchost.exe]
+service: DusmSvc
+what: Keeps track of how much data each network uses, and looks after data limits and metered connections.
+stop: no
+if_stopped: Windows uses it for data limits and for holding back apps on a metered connection, so these may not work.
+try_first: To see what was used, or to remove a limit, go to Settings > Network & internet > Advanced network settings > Data usage.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft marks it as Don't disable.
+  - url: https://support.microsoft.com/en-us/windows/experience/connectivity-networking/metered-connections-in-windows
+    says: What a metered connection is, and where to find data usage and limits.
+checked: 2027-01-02

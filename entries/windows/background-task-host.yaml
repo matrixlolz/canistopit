@@ -1,0 +1,14 @@
+name: Background Task Host
+process: [backgroundTaskHost.exe]
+what: Runs small jobs for your apps while the apps themselves aren't open. Mail and chat apps can use it, for example.
+stop: no
+if_stopped: The job that it runs for an app stops. An app that isn't open may depend on it.
+try_first: If you don't want an app to do this, open Settings > Apps > Installed apps, choose Advanced options next to the app, and set "Let this app run in background" to Never.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/uwp/launch-resume/support-your-app-with-background-tasks
+    says: Windows runs background tasks of apps in this process, so that an app can do things while it isn't running.
+  - url: https://learn.microsoft.com/en-us/windows/uwp/launch-resume/guidelines-for-background-tasks
+    says: People can deny an app its background tasks in the settings.
+  - url: https://support.microsoft.com/en-us/windows/privacy/windows-background-apps-and-your-privacy
+    says: Where the setting for each app is, and that Never stops it from running in the background.
+checked: 2027-01-02

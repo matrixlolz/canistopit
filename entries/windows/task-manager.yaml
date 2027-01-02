@@ -1,0 +1,17 @@
+name: Task Manager
+process: [Taskmgr.exe]
+what: Shows how busy your computer is and which programs start with it, and can end programs that don't respond.
+stop: depends
+if_stopped: Its window closes, and you can open it again at any time.
+turn_off:
+  - Close its window.
+  - If a copy stays in the list, open the Processes tab, select Task Manager and click End task.
+turn_on:
+  - Press Ctrl + Shift + Esc.
+note: If you find many copies, install Windows updates. Some updates from October 2025 left it running after you closed it, and Microsoft fixed that in November 2025.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-11-25H2
+    says: Closing the window could leave copies running after an update in October 2025, how to end them, and which update fixed it.
+  - url: https://support.microsoft.com/en-us/windows/experience/system-configuration-tools-in-windows
+    says: What Task Manager is for, and the keys that open it.
+checked: 2027-01-02

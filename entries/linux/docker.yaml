@@ -1,0 +1,19 @@
+name: Docker
+process: [dockerd, containerd]
+units: [docker.service, docker.socket, containerd.service]
+what: Runs your Docker containers in the background. On Debian and Ubuntu, it starts with the computer.
+stop: depends
+if_stopped: Your containers stop, along with the programs in them, and you can't use Docker. Kubernetes can stop too, because it can use containerd.
+note: After you turn it back on, some containers stay off until you start them yourself. Docker Desktop has its own copy of Docker, so this doesn't turn that off.
+sources:
+  - url: https://docs.docker.com/desktop/setup/install/linux/
+    says: It names the three parts to turn off, and advises doing so while you use Docker Desktop, which has its own.
+  - url: https://docs.docker.com/engine/daemon/live-restore/
+    says: Unless you changed a setting, running containers are shut down when Docker stops.
+  - url: https://docs.docker.com/engine/containers/start-containers-automatically/
+    says: Each container has a setting for starting again by itself, which is off unless you chose it.
+  - url: https://docs.docker.com/engine/install/linux-postinstall/
+    says: It starts with the computer on Debian and Ubuntu, and people can turn that off.
+  - url: https://ubuntu.com/server/docs/explanation/virtualisation/container-tools-in-the-ubuntu-space/
+    says: Both Docker and Kubernetes can use containerd to run containers.
+checked: 2027-01-02

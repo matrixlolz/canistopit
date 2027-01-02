@@ -1,0 +1,10 @@
+name: Power
+process: [svchost.exe]
+service: Power
+what: Looks after the power settings, and tells other parts of Windows when they change.
+stop: no
+if_stopped: Windows can't manage its power settings.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft marks it as Don't disable.
+checked: 2027-01-02

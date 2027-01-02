@@ -1,0 +1,13 @@
+name: Diagnostic Policy Service
+process: [svchost.exe]
+service: DPS
+aliases: [WdiServiceHost, WdiSystemHost, Diagnostic Service Host, Diagnostic System Host]
+what: Finds problems with parts of Windows and helps to fix them.
+stop: no
+if_stopped: The checks that Windows uses to find and fix its own problems don't work.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft marks DPS and WdiSystemHost as Don't disable.
+  - url: https://learn.microsoft.com/en-us/windows-server/security/windows-services/security-guidelines-for-disabling-system-services-in-windows-server
+    says: For Windows Server, Microsoft gives no advice either way on DPS and its two helpers, which means leaving them as they are.
+checked: 2027-01-02

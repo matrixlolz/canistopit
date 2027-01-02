@@ -1,0 +1,11 @@
+name: Xbox Accessory Management Service
+process: [svchost.exe]
+service: XboxGipSvc
+start: demand
+what: Manages the Xbox accessories that you connect to the computer.
+stop: depends
+if_stopped: Windows no longer manages Xbox accessories that you connect, so leave it on if you use one.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft advises companies to disable it on the computers they manage, and says that it manages connected Xbox accessories.
+checked: 2027-01-02

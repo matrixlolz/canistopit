@@ -1,0 +1,18 @@
+name: Google Updater
+process: [updater.exe, GoogleUpdate.exe]
+aliases: [GoogleUpdater, Google Update]
+what: Checks for new versions of Chrome and other Google programs, and installs them.
+stop: no
+if_stopped: Chrome and other Google programs can miss security fixes.
+try_first: If you have removed every Google program, leave it alone. It removes itself when it has nothing left to update.
+note: Programs from other companies can have an updater.exe too. Google's own runs from a folder called Google\GoogleUpdater.
+sources:
+  - url: https://support.google.com/chrome/answer/14697318?hl=en
+    says: It checks for updates regularly and installs them, security fixes included.
+  - url: https://support.google.com/chrome/a/answer/6350036?hl=en
+    says: Google advises against turning off updates, and says that people are then at risk of security problems.
+  - url: https://chromium.googlesource.com/chromium/src/+/HEAD/docs/updater/user_manual.md
+    says: Which folder it runs from, and that it removes itself when no program needs it.
+  - url: https://chromium.googlesource.com/chromium/src/+/main/docs/updater/design_doc.md
+    says: Other companies can adapt it to update their own software.
+checked: 2027-01-02

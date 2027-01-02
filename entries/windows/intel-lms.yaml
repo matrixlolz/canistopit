@@ -1,0 +1,14 @@
+name: Intel Local Manageability Service
+process: [LMS.exe]
+service: LMS
+aliases: [Intel Local Management Service]
+what: Lets programs on this computer reach Intel AMT, the management feature in some Intel computers, and writes its alerts to the event log of Windows.
+stop: no
+if_stopped: Programs on this computer can't reach Intel AMT, and its alerts no longer show up in the event log.
+note: In 2017, Intel told companies to turn it off on computers with a security hole in Intel AMT until an update was ready.
+sources:
+  - url: https://software.intel.com/sites/manageability/AMT_Implementation_and_Reference_Guide/WordDocuments/localmanageabilityservice.htm
+    says: It comes with computers that have Intel AMT 9.0 or newer, receives its alerts and logs them in Windows.
+  - url: https://cdrdv2-public.intel.com/841935/intc-sa-00075_mitigation_guide-r1.2.pdf
+    says: Intel names LMS.exe and what it passes on, and gives the advice from 2017.
+checked: 2027-01-02

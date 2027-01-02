@@ -1,0 +1,12 @@
+name: Human Interface Device Service
+process: [svchost.exe]
+service: hidserv
+what: Makes the hot buttons on keyboards, remote controls and other media devices work.
+stop: no
+if_stopped: Those buttons can stop working.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft marks it as Don't disable.
+  - url: https://learn.microsoft.com/en-us/windows-server/security/windows-services/security-guidelines-for-disabling-system-services-in-windows-server
+    says: For Windows Server, Microsoft recommends keeping it running.
+checked: 2027-01-02

@@ -1,0 +1,18 @@
+name: New Outlook for Windows
+process: [olk.exe]
+aliases: [Outlook (new), New Outlook]
+what: Runs the new Outlook for mail and calendar. It can stay active in the background to remind you of calendar events.
+stop: depends
+if_stopped: You get no calendar reminders from Outlook on this computer while it's closed.
+turn_off:
+  - In the new Outlook, open Settings > Notifications, and turn off "Send notifications when Outlook is closed" under Notifications in Outlook.
+  - In Windows, open Settings > Apps > Installed apps, choose the three dots next to Outlook (new), then Advanced options.
+  - Set "Let this app run in background" to Never.
+turn_on:
+  - Go back to the same two places. Turn the notifications on, and set "Let this app run in background" back to what it was. The reminders need Always.
+sources:
+  - url: https://support.microsoft.com/en-us/outlook/getstarted/what-s-new-in-new-outlook-for-windows
+    says: Outlook can show calendar reminders while it is closed, and which settings in Outlook and Windows that needs.
+  - url: https://support.microsoft.com/en-us/windows/privacy/windows-background-apps-and-your-privacy
+    says: How to stop an app from running in the background, and how to allow it again.
+checked: 2027-01-02

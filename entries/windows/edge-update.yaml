@@ -1,0 +1,14 @@
+name: Microsoft Edge Update
+process: [MicrosoftEdgeUpdate.exe]
+service: edgeupdate
+aliases: [edgeupdatem, Microsoft Edge Update Service]
+what: Keeps Edge and other Microsoft software up to date.
+stop: no
+if_stopped: That software gets no updates any more, security fixes included.
+note: It removes itself once no Microsoft software on the computer uses it.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/optimize/services
+    says: Microsoft marks both of its services as Don't disable, and says that security problems can't be fixed without them.
+  - url: https://learn.microsoft.com/en-us/deployedge/deploy-edge-with-windows-10-updates
+    says: Microsoft uses this program to bring Edge up to date.
+checked: 2027-01-02

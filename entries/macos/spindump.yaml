@@ -1,0 +1,9 @@
+name: spindump
+process: [spindump]
+what: Writes a report about an app that stopped responding and had to be force quit.
+stop: no
+if_stopped: There is no report to show why the app got stuck.
+sources:
+  - url: https://support.apple.com/guide/activity-monitor/run-system-diagnostics-actmntr2225/mac
+    says: A spindump is a report about unresponsive apps that were force quit.
+checked: 2027-01-02

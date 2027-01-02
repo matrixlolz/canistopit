@@ -1,0 +1,23 @@
+name: Riot Vanguard
+process: [vgtray.exe, vgc.exe]
+what: Guards Riot's games, such as VALORANT and League of Legends, against cheating. It normally starts with your computer.
+stop: depends
+if_stopped: Most of Riot's games won't start, VALORANT and League of Legends included, until Vanguard runs again.
+turn_off:
+  - Close the game, and then close the Riot Client so that its icon leaves the system tray, near the clock.
+  - Right-click the red Vanguard icon in the system tray, choose Exit Vanguard and then Yes.
+turn_on:
+  - Restart your computer. Vanguard starts with it.
+note: If your computer has Windows 11 25H2 or newer and meets Riot's security requirements, you can choose to have Vanguard start only when you play.
+sources:
+  - url: https://support.riotgames.com/en-us/riot/performance/uninstall-and-disable-vanguard
+    says: How to exit Vanguard, and that most of Riot's games need it.
+  - url: https://support.riotgames.com/en-us/riot/performance/what-is-vanguard
+    says: What its parts are, and that you have to restart the computer before you play again.
+  - url: https://support.riotgames.com/en-us/league-of-legends/performance/riot-vanguard-faq-league-of-legends
+    says: You can't play League of Legends while Vanguard is off.
+  - url: https://www.riotgames.com/en/news/vanguard-on-demand
+    says: Which computers can run Vanguard only during a game.
+  - url: https://support.riotgames.com/en-us/riot/security/configure-your-firewall
+    says: Riot gives the place of vgc.exe, in the folder Riot Vanguard.
+checked: 2027-01-02

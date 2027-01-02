@@ -1,5 +1,5 @@
-import { answer, el } from './answer.js';
-import { newEntryUrl } from './links.js';
+import { answer, dot, el, thisSystem } from './answer.js';
+import { ASK, newEntryUrl } from './links.js';
 import { find, hosted, shownAs, suggest } from './lookup.js';
 import { SYSTEM } from './words.js';
 
@@ -7,7 +7,7 @@ const input = document.querySelector('#q');
 const out = document.querySelector('#out');
 
 const links = (list) => el('ul', { className: 'links' }, ...list.map((e) => el('li', {},
-  el('a', { href: `${e.id}/` }, el('span', { className: `dot ${e.stop}` }), `${e.name} (${SYSTEM[e.system]}) `, el('span', { className: 'proc', textContent: shownAs(e) })))));
+  el('a', { href: `${e.id}/` }, dot(e.stop), `${e.name} (${SYSTEM[e.system]}) `, el('span', { className: 'proc', textContent: shownAs(e) })))));
 
 const found = (e) => answer(e, el('p', {}, el('a', { href: `${e.id}/`, textContent: e.stop === 'no' ? 'See the source and what to try instead' : 'See how to turn it off and back on' })));
 
@@ -23,7 +23,8 @@ function show(entries) {
   return out.replaceChildren(...[
     close.length > 0 && el('h3', { textContent: 'Close matches' }),
     close.length > 0 && links(close),
-    el('p', {}, 'No entry for that exact name yet. If you know the program, ', el('a', { href: newEntryUrl(query), textContent: 'add it' }), '. A form writes the file for you.'),
+    el('p', {}, 'No entry for that exact name yet. If you know the program, ', el('a', { href: newEntryUrl(query, thisSystem()), textContent: 'add it' }), '. A form writes the file for you.'),
+    el('p', {}, "Don't know it? ", el('a', { href: ASK, textContent: 'Ask for it' }), ', so that someone who does can write it.'),
   ].filter(Boolean));
 }
 

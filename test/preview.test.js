@@ -19,7 +19,7 @@ test('preview never generates steps for an unchecked draft and preserves valid p
   preview.append(new Element());
   const fields = {
     system: 'windows', name: 'Synthetic preview fixture', process: 'synthetic-preview-fixture.exe', service: 'Invalid service name', start: 'auto',
-    what: 'A synthetic process used only in the test.', stop: 'depends', if_stopped: 'No real process is affected.', units: '', turn_off: '', turn_on: '', url: '', says: '',
+    what: 'A synthetic process used only in the test.', stop: 'depends', if_stopped: 'No real process is affected.', units: '', turn_off: '', turn_on: '', url: '', says: '', try_first: 'Pause it first.', folder: 'C:\\Windows\\System32',
     note: 'Synthetic fixture information.', by: 'fixture-user',
   };
   form.elements = Object.fromEntries(Object.entries(fields).map(([key, value]) => [key, { value }]));
@@ -53,6 +53,8 @@ test('preview never generates steps for an unchecked draft and preserves valid p
   assert.match(text(preview), /Before you start/);
   assert.match(text(preview), /Turn it off/);
   assert.match(text(preview), /Turn it back on/);
+  assert.match(text(preview), /Try this first: +Pause it first\./);
+  assert.match(text(preview), /Where the real one is: +C:\\Windows\\System32\./);
   assert.match(text(preview), /Written by @fixture-user/);
   set({ service: 'Invalid service name' });
   unchecked();

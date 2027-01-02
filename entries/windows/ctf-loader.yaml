@@ -1,0 +1,13 @@
+name: CTF Loader
+process: [ctfmon.exe]
+aliases: [Text Services Framework]
+what: Manages the text services of Windows on your desktop, and shows the language bar.
+stop: no
+if_stopped: Nothing manages the text services of Windows any more, and the language bar isn't shown.
+try_first: If it uses more and more memory, install the latest Windows updates. Microsoft has fixed a problem like that in one of them.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/win32/tsf/64-bit-platform-considerations
+    says: It manages the Text Services Framework and provides the language bar.
+  - url: https://support.microsoft.com/en-us/servicing/os/windows-11/2024/02/february-13-2024-kb5034766-os-build-22000-2777
+    says: An update for Windows 11 fixed a memory leak in ctfmon.exe.
+checked: 2027-01-02

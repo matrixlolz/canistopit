@@ -27,7 +27,7 @@ export function load(dir = join(ROOT, 'entries')) {
         if (!doc || typeof doc !== 'object' || Array.isArray(doc)) throw new Error('the file is empty or is a list');
         entries.push({ ...doc, id: `${system}/${file.slice(0, -5)}`, system });
       } catch (e) {
-        errors.push(`${shown}: ${e.message}`);
+        errors.push(`${shown}: ${/^Nested mappings/.test(e.message) ? 'Put quotes around text that has a colon in it. ' : ''}${e.message}`);
       }
     }
   }

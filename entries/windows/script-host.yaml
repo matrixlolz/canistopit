@@ -1,0 +1,13 @@
+name: Windows Script Host
+process: [wscript.exe, cscript.exe]
+aliases: [Microsoft Windows Based Script Host, Microsoft Console Based Script Host]
+what: Runs scripts, which are files with a list of tasks. Their names usually end in .vbs, .js or .wsf.
+stop: no
+if_stopped: The script that it is running ends early, so its work may be left half done.
+note: It can stay for a long time, because a script has no time limit unless someone sets one.
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wscript
+    says: It gives scripts a place to run, and they have no time limit by default.
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/cscript
+    says: cscript runs a script in a command-line window.
+checked: 2027-01-02
