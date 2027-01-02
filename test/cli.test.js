@@ -15,13 +15,13 @@ const cli = (...args) => cliWith({}, ...args);
 
 test('a Windows service gets the commands that Microsoft documents, and goes back to its own start type', () => {
   const s = steps(entry('windows/searchindexer'));
-  assert.deepEqual(s.off.map((x) => x.run), ['sc.exe config WSearch start= disabled', 'net stop WSearch']);
+  assert.deepEqual(s.off.map((x) => x.run), ['net stop WSearch', 'sc.exe config WSearch start= disabled']);
   assert.deepEqual(s.on.map((x) => x.run), ['sc.exe config WSearch start= delayed-auto', 'net start WSearch']);
 });
 
 test('the steps explain what START_TYPE means, in the words that the command takes', () => {
   const s = steps(entry('windows/searchindexer'));
-  assert.match(s.before.why, /START_TYPE\. It is usually AUTO_START \(DELAYED\)\. DISABLED means/);
+  assert.match(s.before.why, /START_TYPE\. It is usually AUTO_START \(DELAYED\)\. If it is DISABLED, unreadable, or not AUTO_START, AUTO_START \(DELAYED\), or DEMAND_START, stop here/);
   assert.match(s.on[0].why, /If START_TYPE was AUTO_START, write auto in place of delayed-auto\. If it was DEMAND_START, write demand$/);
 });
 

@@ -87,7 +87,7 @@ const [entry] = lookup('spoolsv.exe', { system: 'windows' });
 entry.stop;              // 'depends': people can stop it if they don't use it. The others are 'yes' and 'no'.
 entry.if_stopped;        // "You can't print, and Windows doesn't show your printers."
 entry.sources[0].url;    // the maker's own page
-steps(entry).off[0].run; // 'sc.exe config Spooler start= disabled'
+steps(entry).off[0].run; // 'net stop Spooler' (stop if Windows asks to stop dependent services)
 ```
 
 `lookup` returns a list, which is empty when there is no entry. A Windows service that runs inside `svchost.exe` goes by its service name, such as `WSearch`. `steps` returns `null` when the answer is to leave it running. `entries` holds them all. It has no dependencies, never runs a command itself, and works in browsers too.

@@ -9,15 +9,15 @@ export function steps(e) {
   if (e.service) {
     const [one, two] = Object.keys(START_TYPE).filter((k) => k !== e.start);
     return {
-      where: 'Right-click the Start button and choose Terminal (Admin), or Windows PowerShell (Admin) on Windows 10. Say yes when Windows asks. Then paste one line at a time and press Enter.',
-      before: { run: `sc.exe qc ${e.service}`, why: `See how it starts now, and write down START_TYPE. It is usually ${START_TYPE[e.start]}. DISABLED means that it is off already` },
+      where: 'Right-click the Start button and choose Terminal (Admin), or Windows PowerShell (Admin) on Windows 10. Confirm the administrator prompt. Read each step before running the command; stop if a step fails.',
+      before: { run: `sc.exe qc ${e.service}`, why: `See how it starts now, and write down START_TYPE. It is usually ${START_TYPE[e.start]}. If it is DISABLED, unreadable, or not AUTO_START, AUTO_START (DELAYED), or DEMAND_START, stop here; these steps do not cover that original setting` },
       off: [
-        { run: `sc.exe config ${e.service} start= disabled`, why: 'Keep it from starting again' },
-        { run: `net stop ${e.service}`, why: 'Stop it now. If Windows asks about services that depend on it, press Y and Enter to stop those too' },
+        { run: `net stop ${e.service}`, why: 'Stop it now. If Windows asks to stop dependent services, choose N and stop here. Review those services before trying again' },
+        { run: `sc.exe config ${e.service} start= disabled`, why: 'Only if the previous step succeeded without stopping dependent services, keep it from starting again' },
       ],
       on: [
         { run: `sc.exe config ${e.service} start= ${e.start}`, why: `Let it start as usual. If START_TYPE was ${START_TYPE[one]}, write ${one} in place of ${e.start}. If it was ${START_TYPE[two]}, write ${two}` },
-        { run: `net start ${e.service}`, why: 'Start it now. Services that stopped with it come back when you restart the computer' },
+        { run: `net start ${e.service}`, why: 'Start it now. Check that the features you need are working again' },
       ],
     };
   }
